@@ -131,10 +131,11 @@ calendar* does it. An event you edited in Google goes back to what the plan says
 | The Google login and client file | The same place. The login is encrypted | To Google only |
 | The key for both | Windows Credential Manager or macOS Keychain | Never |
 | Garmin's exercise list, for strength | The same place. Downloaded from Garmin's website without your login, when strength is first used and again after 30 days | Nothing of yours is sent |
+| The number of the latest version | The same place. Asked from GitHub once a day, unless you switch it off in Settings | Nothing of yours is sent. GitHub sees your internet address |
 | Which computer has the plan open | `workspace.lock` in the data folder, with the computer's and the user's name | Only if you put that folder in the cloud |
 | Your Garmin password | Nowhere | To Garmin, once |
 
-No server is involved other than Garmin's and Google's. If you connect an AI, what it reads goes to that AI's
+No server is involved other than Garmin's and Google's, and GitHub's for the number of the latest version. If you connect an AI, what it reads goes to that AI's
 company: see [Using an AI](ai-access.md). The app has no account and collects nothing.
 
 ## Not tried yet on a watch
@@ -159,7 +160,7 @@ If you try one, send a single session first, look at it in Garmin Connect, then 
 | Garmin couldn't give the content of a workout for the backup | Nothing was changed. Try again later. If it goes on, delete that workout in Garmin Connect |
 | The list is out of date | The plan or Garmin changed since the check. Start it again |
 | A session isn't sent, with a reason | The others are. Fix that one in the calendar |
-| Nothing works since today | Garmin may have changed something. Look for a new version of the app or of `python-garminconnect` |
+| Nothing works since today | Garmin may have changed something. Look for a new version of the app (*Settings › New versions*) or of `python-garminconnect` |
 | Google: the calendar isn't there any more | Check that this computer has the same client file as the first one, before you create a new calendar |
 | Google's answer never came when you created the calendar | Look in Google Calendar. If the calendar is there, delete it, then create it again |
 | Google asks to connect every week | Your project is still in "Testing". Publish it |

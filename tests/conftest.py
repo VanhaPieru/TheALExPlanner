@@ -109,6 +109,7 @@ class RealExerciseFetch(BaseException):
 def no_real_exercise_list(monkeypatch):
     """WP17 M2a: a test never reads Garmin's exercise list from Garmin's website. The environment variable switches the
     reader off (subprocesses included), and an HTTPS connection of the standard library to garmin.com fails the test.
+    The same for the update check and api.github.com (``alex/updates.py``).
     Tests give ``garmin_exercises.read`` a made-up list (``FakeExerciseList``)."""
     import http.client
     hits = []
@@ -116,16 +117,17 @@ def no_real_exercise_list(monkeypatch):
 
     def guarded_connect(self, *args, **kwargs):
         host = (getattr(self, "_tunnel_host", None) or self.host or "").lower()
-        if host == "garmin.com" or host.endswith(".garmin.com"):
+        if host in ("garmin.com", "api.github.com") or host.endswith(".garmin.com"):
             hits.append(host)
             raise RealExerciseFetch(f"a test tried to reach {host} for real")
         return real_connect(self, *args, **kwargs)
 
     monkeypatch.setenv("ALEX_PLANNER_NO_EXERCISE_FETCH", "1")
+    monkeypatch.setenv("ALEX_PLANNER_NO_UPDATE_CHECK", "1")
     monkeypatch.setattr(http.client.HTTPSConnection, "connect", guarded_connect)
     yield
     if hits:
-        pytest.fail(f"real call(s) to Garmin's website in this test: {hits}", pytrace=False)
+        pytest.fail(f"real call(s) to Garmin's website or GitHub in this test: {hits}", pytrace=False)
 
 
 #: QoL-21: the hosts of Google's sign-in and Calendar API; a test never reaches them (``no_real_google``).

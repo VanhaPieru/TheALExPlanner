@@ -15,6 +15,7 @@ import { h, render } from "./components/dom.js";
 import { toast, openDialog, confirmDialog, leaveDialogs, unsavedIn } from "./components/dialog.js";
 import { issueList } from "./components/issues.js";
 import { banner } from "./components/banner.js";
+import { startUpdateCheck, updateBanner } from "./views/updates.js";
 import { startActivityPrompt } from "./views/activities-read.js";        // QoL-18 (D-W269): the start prompt, never a read by itself
 import {
   takeSwitchedMessage, mountAthleteMenu, setLeaveGuard, currentAthlete, reloadForOtherWindow, openUnlockDialog,
@@ -314,6 +315,8 @@ function drawBanners() {
       }));
     }
   }
+  const update = updateBanner();
+  if (update) items.push(update);
   if (state.loadError) items.push(banner({ id: "load", kind: "danger", message: state.loadError }));
   render(box, items);
 }
@@ -546,6 +549,7 @@ async function start() {
   window.addEventListener("focus", () => pollLock());          // QoL-22: back from Claude, the AI's change shows at once
   const switched = takeSwitchedMessage();          // after an athlete switch (QoL-23, D-W243)
   if (switched) toast(switched, { kind: "ok" });
+  startUpdateCheck(drawBanners);                   // "Version X is available", at most one look a day
   startActivityPrompt();                           // QoL-18: "Read activities from Garmin since <date>?" when one is due
   document.documentElement.dataset.ready = "1";
 }

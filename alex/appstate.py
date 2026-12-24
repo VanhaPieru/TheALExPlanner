@@ -72,6 +72,8 @@ class AppState:
         #: WP17: how Garmin's exercise list is fetched (``alex.garmin_exercises.Fetch``; None = over HTTPS). Tests give a
         #: made-up list.
         self.exercise_fetch: Optional[Any] = None
+        #: How the update check asks GitHub (``alex.updates.Fetch``; None = over HTTPS). Tests give a made-up answer.
+        self.update_fetch: Optional[Any] = None
         #: QoL-22 (D-W280): the ``act_N`` ids of the recent activity list answers (``ai_activities.ActivityIds``, made on
         #: first use; memory only; an athlete switch forgets them) and the times of the recent ``get_activity`` answers
         #: (at most 10 a minute)

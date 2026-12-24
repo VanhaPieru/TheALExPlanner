@@ -109,10 +109,15 @@ In the same change as the code. A document says what the app does now: no dates,
 ## Release
 
 1. The whole suite passes, the browser tests included, on Windows.
-2. Raise `__version__` in `alex/__init__.py`, and add its entry to [CHANGELOG.md](CHANGELOG.md).
+2. Raise `__version__` in `alex/__init__.py`, and turn *Unreleased* in [CHANGELOG.md](CHANGELOG.md) into that version. The release page
+   shows that text, and the app sends people there.
 3. Open an old plan with the new version, on a copy.
-4. Tag the commit. If you give someone a zip, make it with `git archive --format=zip -o alex-planner.zip HEAD`, never by zipping the
-   folder: a working folder can hold a plan.
+4. `python dev/release.py v0.9.0` says whether the commit is ready.
+5. Once it is on `main`, tag it with `v` and the version, and push the tag. GitHub checks it again, runs the whole suite, and publishes the
+   release with `ALEX-Planner.zip`. If something fails, nothing is published.
+
+If you give someone a zip yourself, make it with `git archive --format=zip -o alex-planner.zip HEAD`, never by zipping the
+folder: a working folder can hold a plan.
 
 ## Security
 

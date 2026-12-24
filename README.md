@@ -30,7 +30,8 @@ Running is in real use. **Strength, bike, swim and multisport are new: the app h
 You need Windows or macOS, and a screen at least 960 pixels wide. There is no phone version. The app is made and tested on Windows.
 
 1. **Install [Python](https://www.python.org/downloads/) 3.12 or later.** "Install for me only" is enough.
-2. **Download this repository** (*Code › Download ZIP*, or `git clone`) and unzip it where it can stay.
+2. **Download `ALEX-Planner.zip`** from the [latest release](https://github.com/VanhaPieru/TheALEXPlanner/releases/latest), and unzip it where it
+   can stay.
 3. **Double-click `Start ALEX Planner.bat`**, or `start.command` on a Mac. The first start installs the libraries and takes a few minutes. If a
    Mac refuses, run `chmod +x start.command` once in that folder.
 4. **Follow the setup page** in your browser: your name, a folder for your plan, then your units, sports and paces. The examples include a plan,
@@ -40,13 +41,15 @@ Then open **Plans**, pick one, and *Apply* it to your race date. You can log in 
 
 On Linux, `bash start.command` does the same. It isn't tested there.
 
-**To update,** download the new version over the old folder. Your plan isn't in it: it is in the data folder you chose.
+**To update,** close the app and unzip the new version over the old folder. Your plan isn't in it: it is in the data folder you chose. The
+app tells you when there is a new version, and never installs one by itself.
 
 ## Your data
 
 Your plan is one file in a folder you choose. Your Garmin and Google logins are encrypted, on your computer. The app works with your
 Garmin and Google accounts only when you ask it to, yourself or through an AI you allowed. If you use strength, it also downloads Garmin's
-public exercise list now and then. It sends nothing to anyone else. [What is stored where](docs/garmin-and-google.md#what-is-stored-where).
+public exercise list now and then. Once a day, it asks GitHub whether there is a new version: you can switch that off in Settings. It
+sends nothing to anyone else. [What is stored where](docs/garmin-and-google.md#what-is-stored-where).
 
 ## Documents
 

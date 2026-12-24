@@ -60,6 +60,7 @@ from alex import matching, planned_done        # QoL-18 B3
 from alex import race_day                       # WP17 M8: the race day form
 from alex import multisport_ops                 # WP17 M8: several sessions joined into one
 from alex import ui_language                    # QoL-17
+from alex import updates
 from alex import phases                         # WP17 M3b
 from alex import quick_add                      # QoL-11 (Tier B)
 from alex import workout_template as wtemplate  # QoL-20
@@ -4120,6 +4121,49 @@ def put_ui_language(body: UiLanguage, request: Request):
     with state.write_lock:
         ui_language.set_language(body.language, state.cfg_dir)
     return UiLanguage(language=ui_language.get_language(state.cfg_dir))
+
+
+class UpdateState(OutModel):
+    enabled: bool = Field(description="Look for a new version once a day (config.json, per PC)")
+    version: str = Field(description="The version that is running")
+    latest: Optional[str] = Field(None, description="The latest release at the last check; null = none, or never checked")
+    newer: bool = Field(description="``latest`` is newer than ``version``")
+    url: Optional[str] = Field(None, description="The page of that release: what changed and the download")
+    checked_at: Optional[str] = Field(None, description="The last check that got an answer")
+    failed: bool = Field(description="The last check got no answer")
+    due: bool = Field(description="On, and a day has passed since the last try")
+
+
+class UpdateChoice(ApiModel):
+    enabled: bool
+
+
+class UpdateCheckRequest(ApiModel):
+    if_due: bool = Field(False, description="true: only when it is on and a day has passed since the last try")
+
+
+@router.get("/api/updates", response_model=UpdateState, tags=["settings (WP4/WP6)"],
+            summary="The update check: the choice of this PC and what the last check found. Asks nobody")
+def get_updates(request: Request):
+    state = get_state(request)
+    return updates.state(athletes_mod.cfg_path(state.cfg_dir), state.clock())
+
+
+@router.put("/api/updates", response_model=UpdateState, tags=["settings (WP4/WP6)"],
+            summary="Look for a new version once a day, or not. config.json only, never the plan; not undoable")
+def put_updates(body: UpdateChoice, request: Request):
+    state = get_state(request)
+    cfg = athletes_mod.cfg_path(state.cfg_dir)
+    with state.write_lock:
+        updates.set_enabled(body.enabled, cfg)
+    return updates.state(cfg, state.clock())
+
+
+@router.post("/api/updates/check", response_model=UpdateState, tags=["settings (WP4/WP6)"],
+             summary="Ask GitHub for the number of the latest release. 200 with 'failed' when there is no answer")
+def check_updates(body: UpdateCheckRequest, request: Request):
+    state = get_state(request)
+    return updates.check(athletes_mod.cfg_path(state.cfg_dir), state.clock(), state.update_fetch, body.if_due)
 
 
 class AiConversion(OutModel):

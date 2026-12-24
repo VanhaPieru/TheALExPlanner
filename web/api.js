@@ -59,7 +59,7 @@ export function setEtag(value) {
  * (it changes Garmin, never the workspace: a restored workout is linked at the next push) and reading one workout's
  * steps from Garmin (library/{id}/read). QoL-21: the Google preview, the client file, connect and disconnect never touch the
  * workspace either (calendar, options and apply do: they record a system change). A Garmin delete stays a write (it clears the open plan's links, D-W221). */
-const READ_POSTS = /\/api\/(preview\/|impact$|profile\/(estimate|pace-methods)$|fitness\/predict$|zones\/preview$|exercise-catalogue\/read$|exercises\/paste$|garmin\/(dry-run|pull$|backup$|backups\/inspect|restore\/dry-run$|restore$|delete\/dry-run$|library\/refresh$|library\/[^/]+\/read$)|google\/(preview|client|connect|disconnect)$|plans\/[^/]+\/preview-apply$|plans\/[^/]+\/preview-save-from-instance$|calendar\/instances\/[^/]+\/preview-(shift|update-from-plan)$|exchange\/export$|excel\/export$)/;
+const READ_POSTS = /\/api\/(preview\/|impact$|profile\/(estimate|pace-methods)$|fitness\/predict$|zones\/preview$|exercise-catalogue\/read$|updates\/check$|exercises\/paste$|garmin\/(dry-run|pull$|backup$|backups\/inspect|restore\/dry-run$|restore$|delete\/dry-run$|library\/refresh$|library\/[^/]+\/read$)|google\/(preview|client|connect|disconnect)$|plans\/[^/]+\/preview-apply$|plans\/[^/]+\/preview-save-from-instance$|calendar\/instances\/[^/]+\/preview-(shift|update-from-plan)$|exchange\/export$|excel\/export$)/;
 
 /** POST /api/exchange/import with `apply: false` is the import preview (a read); with `apply: true` it writes (D-W203). */
 const IMPORT_PATH = /\/api\/exchange\/import$/;

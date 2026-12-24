@@ -65,6 +65,7 @@ commit them.
 | The API | `test_api_app`, `test_api_core`, `test_api_calendar`, `test_api_plans`, `test_api_previews`, `test_api_stubs` |
 | Messages and languages | `test_api_messages`, `test_qol17_language`, `test_web_e2e_french`, `test_web_e2e_french_api` |
 | Units | `test_units`, `test_units_quick_add`, `test_web_e2e_imperial` |
+| New versions, and releases | `test_updates`, `test_web_e2e_updates` |
 | Athletes and logins | `test_athletes_*`, `test_config_unreadable`, `test_web_e2e_athletes` |
 | Calendar | `test_wp9_api`, `test_wp10c_doubles`, `test_week_notes`, `test_tierb_find_replace`, `test_tierb_this_week`, `test_web_e2e_calendar`, `test_web_e2e_notes`, `test_web_e2e_this_week`, `test_web_e2e_tierb_find_replace`, `test_web_e2e_volume_print` |
 | Drafts, typing, clicks and keys | `test_web_e2e_changed_elsewhere`, `test_web_e2e_typing`, `test_web_e2e_forms`, `test_web_e2e_clicks` |

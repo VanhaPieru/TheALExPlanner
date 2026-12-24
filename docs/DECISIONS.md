@@ -559,6 +559,7 @@ The first list had plain numbers. Comments cite some as "decision 9".
 | D-W542 | **A comma in a number box is a decimal sign.** With the app in English, one to three digits, a comma and three digits ("1,000", "42,195") can mean two numbers: it is refused, never guessed. |  |
 | D-W543 | **The button of a dialog with a preview stays off until the preview of the current choices is there**: apply, shift or update a plan, find and replace, copy a past block. |  |
 | D-W544 | **A value that a box refuses stops the save at that box.** It is never left out in silence. |  |
+| D-W545 | **The app says that there is a new version, and never installs it.** It asks GitHub for the latest release's number once a day, on unless switched off, and sends nothing about the user or their version. A failure is silent, and the address of the release is made by the app, never taken from the answer. |  |
 
 ## D-V
 

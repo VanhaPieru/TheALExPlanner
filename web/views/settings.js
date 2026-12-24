@@ -18,6 +18,7 @@ import { getTheme, setTheme, changeLanguage } from "../app.js";
 import { openManageDialog, currentAthlete } from "./athletes-menu.js";
 import { openShareDialog } from "./share-export.js";
 import { openImportDialog } from "./share-import.js";
+import { updatesSection } from "./updates.js";
 import { unitsChoice, openUnitsSwitchDialog } from "./units-switch.js";        // QoL-15
 import { mountPanels, profileSport } from "../sports/index.js";
 import { sportName, wording } from "./sports-common.js";
@@ -55,6 +56,7 @@ export async function mount(el, route) {
         options: ["system", "light", "dark"].map((m) => ({ value: m, label: t(`common.theme_${m}`) })),
       }),
     }),
+    updatesSection(),
     h("h3", null, t("settings.shortcuts.title")),
     h("table", { class: "small" }, h("tbody", null,
       [["Ctrl+Z", "settings.shortcuts.undo"], ["Ctrl+Y", "settings.shortcuts.redo"], ["Esc", "settings.shortcuts.close"]]

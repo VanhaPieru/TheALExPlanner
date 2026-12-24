@@ -5,6 +5,8 @@ minor version can change anything. A newer version always opens the plan of an o
 
 ## Unreleased
 
+- **New versions:** once a day, the app asks GitHub whether there is one, and tells you. It never installs anything. You can switch it off in
+  Settings.
 - **Progression:** it always reaches its target pace. Coming sessions with one may show as changed since the push.
 - **Bike:** *none after the last* leaves out a recovery only. A set that ends with an effort keeps it, and a warning says so.
 - **Push:** the old workout stays on Garmin until the new one is there. If something fails, the app names the day; push again to finish. A

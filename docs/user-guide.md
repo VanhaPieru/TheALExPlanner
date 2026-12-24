@@ -251,6 +251,15 @@ PDF. It is the plan at a glance, without the steps of each day.
 - **AI access:** whether an AI on this computer can read your plan, change it, or push. See [ai-access.md](ai-access.md).
 - **Backups** and the **keyboard shortcuts**.
 
+### New versions
+
+When it opens, the app asks GitHub for the number of the latest version, at most once a day. If it is newer than yours, a line at the top says
+so, with a button that opens its page: what changed, and the download. Close the line, and it stays away until the next version. **The app never
+installs anything by itself**: close it, unzip the new version over the old folder, and start it again.
+
+Nothing about you or your plan is sent. GitHub sees your internet address, like any website you visit. *Settings › New versions* switches the
+daily look off, and *Check now* looks at once. It is a choice of this computer.
+
 ## Saving, undo and backups
 
 What you do on the calendar itself is saved at once. So are Profile, Settings and the two options of a push on the Sync screen; if you leave while

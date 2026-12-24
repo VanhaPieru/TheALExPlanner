@@ -1,0 +1,57 @@
+# Publishes a release when a version tag is pushed (CONTRIBUTING.md#release): checks the version and the change log, runs
+# the whole test suite, then puts the zip and the notes on the Releases page. The app's update check reads that page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Version and change log
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: The tag is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: The version and the change log
+        run: python3 dev/release.py "$GITHUB_REF_NAME"
+
+  tests:
+    name: Tests
+    needs: check
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    name: Publish
+    needs: [check, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Always the same names, so that a new version unzips over the old one and the README can link to the latest zip.
+      - name: Make the zip and the notes
+        run: |
+          python3 dev/release.py "$GITHUB_REF_NAME" --notes "$RUNNER_TEMP/notes.txt"
+          git archive --format=zip --prefix="ALEX Planner/" -o "$RUNNER_TEMP/ALEX-Planner.zip" HEAD
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/ALEX-Planner.zip" --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "ALEX Planner ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.txt"

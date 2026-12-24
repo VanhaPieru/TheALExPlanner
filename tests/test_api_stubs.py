@@ -125,6 +125,8 @@ ALL = ALL + QOL22_ADDED
 #: QoL-17: the screen language of this PC.
 QOL17_ADDED = [("GET", "/api/ui-language"), ("PUT", "/api/ui-language")]
 ALL = ALL + QOL17_ADDED
+#: The update check (alex/updates.py).
+ALL = ALL + [("GET", "/api/updates"), ("PUT", "/api/updates"), ("POST", "/api/updates/check")]
 #: QoL-18 B2 (docs/planned-vs-done.md, D-W269): read the completed activities (a range, or a backfill batch),
 #: Cancel it, and Forget activity details.
 QOL18_B2_ADDED = [("POST", "/api/activities/read"), ("POST", "/api/activities/read/cancel"),

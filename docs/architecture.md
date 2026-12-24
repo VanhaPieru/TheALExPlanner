@@ -47,6 +47,7 @@ There is no build step and no Node.js: the front end is plain ES modules.
 | Done activities | `activities.py`, `activities_read.py`, `matching.py`, `planned_done.py`, `fitness.py`, `hr_readings.py` |
 | AI access | `mcp_server.py`, `alex/mcp_server.py`, `ai_access.py`, `ai_activities.py`, `ai_push.py` |
 | Texts and units | `messages.py`, `ui_language.py`, `units.py` ([language-and-units.md](language-and-units.md)) |
+| The update check | `updates.py` |
 | Command line | `plan.py`, `python -m alex.garmin_tools`, `python -m alex.exchange` |
 
 "Pure" means no file, no network and no clock: today's date is passed in. A test checks it for the engine.
@@ -105,7 +106,8 @@ undo of one never touches the other.
   garmin-cache/                 the workout library as last read, and what was read of done activities
 
 <config folder>/                one per computer user
-  config.json                   the athletes, the open one, language, AI access
+  config.json                   the athletes, the open one, language, AI access, the update check's switch
+  update_check.json             what the last update check found
   config-unreadable-<date>.json a copy of a config.json that couldn't be read
   garmin/<athlete id>/          the Garmin login, encrypted
   google/                       the Google app's own file, and <athlete id>/ with each login, encrypted
