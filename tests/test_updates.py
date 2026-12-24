@@ -2,6 +2,7 @@
 (dev/release.py)."""
 import datetime as dt
 import json
+import re
 import sys
 import urllib.error
 
@@ -9,6 +10,7 @@ import pytest
 
 import golden_lib as G
 from alex import __version__, updates
+from conftest import part_of
 
 sys.path.insert(0, str(G.ROOT / "dev"))
 import release  # noqa: E402
@@ -161,6 +163,15 @@ def test_the_request_names_nobody_and_stays_on_github(monkeypatch):
     for url in ("https://example.com/x", "http://api.github.com/x"):
         with pytest.raises(urllib.error.HTTPError):
             updates._SameHost().redirect_request(seen[0], None, 302, "Found", {}, url)
+
+
+# ----------------------------------------------------------------------------- the tests on GitHub
+def test_githubs_machines_run_every_test_once():
+    flow = (G.ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+    jobs = re.findall(r"marker: ([\w ]+), part: (\d+/\d+),", flow)
+    for marker in ("not slow", "slow"):
+        parts = [p for m, p in jobs if m == marker]
+        assert sorted(x for p in parts for x in part_of(list(range(100)), p)) == list(range(100)), marker
 
 
 # ----------------------------------------------------------------------------- a release

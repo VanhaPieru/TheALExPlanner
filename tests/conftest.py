@@ -260,6 +260,19 @@ def pytest_configure(config):
                                        "ALEX_SCREENSHOTS set (python dev/screenshots.py <folder>)")
 
 
+def pytest_addoption(parser):
+    parser.addoption("--part", metavar="K/N", help="run one of N equal parts of the chosen tests (GitHub's machines share them)")
+
+
+def part_of(items, part):
+    """Every Nth item from the Kth on, for "K/N": each item is in exactly one of the N parts."""
+    k, n = (int(x) for x in part.split("/"))
+    if not 1 <= k <= n:
+        raise pytest.UsageError(f"--part {part}: use 1/{n} to {n}/{n}")
+    return items[k - 1::n]
+
+
+@pytest.hookimpl(wrapper=True)
 def pytest_collection_modifyitems(config, items):
     for item in items:                          # the browser tests are about half the run's time
         if item.fspath.basename.startswith("test_web_e2e"):
@@ -269,6 +282,13 @@ def pytest_collection_modifyitems(config, items):
         if shots:
             config.hook.pytest_deselected(items=shots)
             items[:] = [i for i in items if not i.get_closest_marker("screenshots")]
+    result = yield                              # -m and -k leave out theirs here, so the parts are equal
+    if config.getoption("part"):
+        mine = part_of(items, config.getoption("part"))
+        kept = set(mine)
+        config.hook.pytest_deselected(items=[i for i in items if i not in kept])
+        items[:] = mine
+    return result
 
 
 def sample_workspace():

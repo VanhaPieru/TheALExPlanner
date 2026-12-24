@@ -39,7 +39,7 @@ python -m pytest tests/test_wp17_bike.py -q               # one file
   read its difference, and say in the pull request which numbers change and why
   ([how](tests/README.md#the-sample-season)).
 - **One test always skips for you**: the same comparison on a real season, which is private. Nothing else should skip.
-- GitHub runs the suite on each pull request.
+- GitHub runs the suite on each pull request, shared between several machines.
 - **In a browser test**, never give `wait_for_function` an async function: Playwright takes its promise for a yes and waits for nothing. Wait with
   `page.wait_for_timeout`, not `time.sleep`, which also holds up the page's own requests.
 - A fix comes with a test that fails without it. A new screen gets a browser test, at 1920 and 960 pixels.

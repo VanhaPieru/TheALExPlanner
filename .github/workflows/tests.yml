@@ -18,21 +18,23 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
+# Seven machines share the tests: each test runs on one of them (--part, tests/conftest.py).
 jobs:
   tests:
     name: ${{ matrix.name }}
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: Quick
-            marker: not slow
-            browser: false
-          - name: Browser
-            marker: slow
-            browser: true
+          - { name: Quick 1, marker: not slow, part: 1/3, browser: false }
+          - { name: Quick 2, marker: not slow, part: 2/3, browser: false }
+          - { name: Quick 3, marker: not slow, part: 3/3, browser: false }
+          - { name: Browser 1, marker: slow, part: 1/4, browser: true }
+          - { name: Browser 2, marker: slow, part: 2/4, browser: true }
+          - { name: Browser 3, marker: slow, part: 3/4, browser: true }
+          - { name: Browser 4, marker: slow, part: 4/4, browser: true }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,4 +55,4 @@ jobs:
 
       # -rs lists each skipped test and why, so what this run did not check can be read in the log.
       - name: Run the tests
-        run: python -m pytest tests -q -rs -n auto -m "${{ matrix.marker }}"
+        run: python -m pytest tests -q -rs -n auto -m "${{ matrix.marker }}" --part ${{ matrix.part }}
