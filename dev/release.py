@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
+FILES = "https://github.com/VanhaPieru/TheALEXPlanner/blob"
 
 
 def version_of(init_py: str) -> str:
@@ -26,6 +27,12 @@ def sections(changelog: str) -> List[Tuple[str, str]]:
     """(title, text) of each "## " part, in order."""
     parts = re.split(r"^## +(.+?) *$", changelog.replace("\r\n", "\n"), flags=re.M)[1:]
     return [(title, text.strip()) for title, text in zip(parts[::2], parts[1::2])]
+
+
+def for_the_page(notes: str, tag: str) -> str:
+    """The notes as GitHub's release page needs them: it shows every line break, and knows no link to a file."""
+    joined = re.sub(r"(?<=\S)\n *(?![\s#|-])", " ", notes)
+    return re.sub(r"\]\((?!https?:|#)([^)]+)\)", rf"]({FILES}/{tag}/\1)", joined)
 
 
 def check(tag: str, version: str, changelog: str) -> Tuple[List[str], str]:
@@ -58,7 +65,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if wrong:
         return 1
     if a.notes:
-        a.notes.write_text(notes + "\n", encoding="utf-8")
+        a.notes.write_text(for_the_page(notes, a.tag) + "\n", encoding="utf-8")
     print(f"{a.tag} is ready.")
     return 0
 

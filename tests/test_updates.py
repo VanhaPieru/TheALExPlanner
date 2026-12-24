@@ -183,6 +183,13 @@ def test_a_release_that_is_not_ready_says_why(tag, version, log, says):
     assert len(wrong) == 1 and says in wrong[0]
 
 
+def test_the_notes_are_written_for_the_release_page():
+    text = "First\nline.\n\n- One, on\n  two lines.\n- [Two](docs/ROADMAP.md),\n  [three](https://x.org).\n\n### Part\n\n- Four."
+    files = f"https://github.com/{updates.REPOSITORY}/blob/v0.9.0"
+    assert release.for_the_page(text, "v0.9.0") == (
+        f"First line.\n\n- One, on two lines.\n- [Two]({files}/docs/ROADMAP.md), [three](https://x.org).\n\n### Part\n\n- Four.")
+
+
 def test_the_release_tool_reads_the_apps_version_and_the_check_asks_the_repository_it_publishes_to():
     assert release.version_of((G.ROOT / "alex" / "__init__.py").read_text(encoding="utf-8")) == __version__
     flow = (G.ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")

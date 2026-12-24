@@ -3,10 +3,24 @@
 What changed for someone who uses the app, newest first. Versions follow [semantic versioning](https://semver.org): until 1.0, a
 minor version can change anything. A newer version always opens the plan of an older one; the reverse isn't true.
 
-## Unreleased
+## 0.9.0
 
-- **New versions:** once a day, the app asks GitHub whether there is one, and tells you. It never installs anything. You can switch it off in
-  Settings.
+The first public version.
+
+- A calendar of sessions, a library of workouts and sets, plans applied from a race date, and quick add.
+- Running, strength, bike and swimming, and sessions joined into bricks and triathlons.
+- Garmin Connect: push, changes made on Garmin, planned vs done, and tools for the whole workout library.
+- A Google calendar, `.ics` files, printing and share files.
+- A max heart-rate log, a race-time predictor, and FTP from Garmin.
+- Access for an AI through a local MCP server.
+- Kilometres and miles, English and French, several athletes on one computer.
+- A line at the top when there is a new version. It never installs anything, and you can switch it off in Settings.
+
+**Known limits:** strength, bike, swim and joined sessions have not yet been sent by the app to a real Garmin account or watch. See
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
+### Changed since the private versions
+
 - **Progression:** it always reaches its target pace. Coming sessions with one may show as changed since the push.
 - **Bike:** *none after the last* leaves out a recovery only. A set that ends with an effort keeps it, and a warning says so.
 - **Push:** the old workout stays on Garmin until the new one is there. If something fails, the app names the day; push again to finish. A
@@ -36,18 +50,3 @@ minor version can change anything. A newer version always opens the plan of an o
 - **Joined sessions** selected on the calendar keep all their legs when you change month.
 - **A damaged settings file** is kept in a copy and never erased, and the app says what to do.
 - **Another website** can't call the app, or show it inside its own page.
-
-## 0.9.0
-
-The first public version.
-
-- A calendar of sessions, a library of workouts and sets, plans applied from a race date, and quick add.
-- Running, strength, bike and swimming, and sessions joined into bricks and triathlons.
-- Garmin Connect: push, changes made on Garmin, planned vs done, and tools for the whole workout library.
-- A Google calendar, `.ics` files, printing and share files.
-- A max heart-rate log, a race-time predictor, and FTP from Garmin.
-- Access for an AI through a local MCP server.
-- Kilometres and miles, English and French, several athletes on one computer.
-
-**Known limits:** strength, bike, swim and joined sessions have not yet been sent by the app to a real Garmin account or watch. See
-[docs/ROADMAP.md](docs/ROADMAP.md).
