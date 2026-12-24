@@ -1102,7 +1102,9 @@ export async function mount(el, route) {
   // ------------------------------------------------------------------ main
   const fetchTemplate = async () => {
     const sp = newSport();
+    const shown = sw.value();
     tplInfo = await api.get("/api/workout-template", { query: { sport: sp } });
+    if (sw.value() && sw.value() !== shown) return fetchTemplate();       // another sport was picked on the library's switch meanwhile
     return { sp, info: tplInfo };
   };
 

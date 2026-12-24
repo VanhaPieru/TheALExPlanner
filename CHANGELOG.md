@@ -45,6 +45,7 @@ The first public version.
 - **Typing:** a form drawn again after a save keeps what you type. A value that a box refuses stops the save there.
 - **Numbers:** a decimal comma works in every number box. In English, "1,000" is refused, because it can mean two numbers.
 - **An exercise's cue** saved right after a rename no longer brings the old name back.
+- **A new workout** opens in the sport you pick, even while it is still loading.
 - **Double clicks** duplicate, archive or delete once. *Apply* waits for the preview of your last
   choices.
 - **Joined sessions** selected on the calendar keep all their legs when you change month.

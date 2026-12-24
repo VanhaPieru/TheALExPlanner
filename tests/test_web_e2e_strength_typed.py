@@ -13,6 +13,7 @@ import pytest
 pytest.importorskip("playwright.sync_api", reason="Playwright is not installed (test-only)")
 pytest.importorskip("uvicorn", reason="uvicorn is not installed")
 
+from playwright.sync_api import expect  # noqa: E402
 from test_web_e2e_calendar import free_days, wait_for  # noqa: E402
 from test_web_e2e_strength import (WIDTHS, add_round_workout, add_session, add_strength, clean, day_rows, drag, enable,  # noqa: E402
                                    exercises, get, named, new_workout, ok, open_day, open_page, order, rows, save,
@@ -840,6 +841,27 @@ def test_todays_session_reads_as_lines_in_this_week_too(browser, server):
         lines = p.page.locator(".tw-day[data-today='1'] [data-role='lines']")
         lines.wait_for()
         assert "Step-up" in lines.inner_text() and " · " in lines.inner_text() and "\n" in lines.get_attribute("title")
+        clean(p)
+    finally:
+        p.close()
+
+
+def test_the_sport_picked_while_a_new_workout_loads_is_the_one_that_opens(browser, server):
+    """Seen on GitHub's slower machines: the library showed Strength, and the form that came after it was a run."""
+    enable(server)
+    p = open_page(browser, server, "#/workouts", ".wo-builder", 1920)
+    try:
+        held, slow = [], [True]
+        p.page.route("**/api/workout-template*", lambda r: held.append(r) if slow else r.continue_())
+        pick = lambda sport: p.page.locator(".sport-switch .seg label", has_text=sport).first.click()
+        pick("Run")
+        p.go("#/workouts/new")
+        wait_for(lambda: held, "the template asked for")
+        pick("Strength")
+        slow.clear()
+        for r in held:
+            r.continue_()
+        expect(p.page.locator('.wo-builder [data-action="add-exercise"]')).to_be_visible(timeout=10000)
         clean(p)
     finally:
         p.close()
