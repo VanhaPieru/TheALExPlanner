@@ -67,8 +67,21 @@ def chip(page, entry_id):
     return page.page.locator(f'.fc-event[data-entry="{entry_id}"]')
 
 
+def redrawn(page, entry_id):
+    """Wait until the calendar shows the session on the day it has now, and leaves its chip alone for half a second: a chip
+    that is drawn again while it is dragged is dropped nowhere (seen on GitHub's slower machines, right after an undo)."""
+    def there():
+        return page.js("""async id => {
+            const day = (await (await fetch(`/api/calendar/${id}`)).json()).date;
+            const find = () => document.querySelector(`.fc-daygrid-day[data-date="${day}"] .fc-event[data-entry="${id}"]`);
+            const before = find();
+            await new Promise(done => setTimeout(done, 500));
+            return !!before && find() === before; }""", entry_id)
+    wait_for(there, "the calendar to be drawn again")
+
+
 def drag(page, entry_id, date, ctrl=False):
-    page.page.wait_for_timeout(500)                      # let a refetch after the last change finish re-drawing the chips
+    redrawn(page, entry_id)
     src = chip(page, entry_id)
     b = settled_box(src)
     tgt = page.page.locator(f'.fc-daygrid-day[data-date="{date}"]')

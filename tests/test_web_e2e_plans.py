@@ -572,7 +572,7 @@ def test_phase_totals_follow_a_shifted_plan(browser, server):
     assert server.call("POST", f"/api/plans/{pid}/apply", {"anchor_date": "2029-01-01", "anchor": "start", "day_shift": 1}).status_code == 200
     p = open_page(browser, server, "#/calendar?date=2029-01-15", "[data-role='phases'] li")
     try:
-        wait_for(lambda: [li.get_attribute("data-phase") for li in p.page.locator("[data-role='phases'] li").all()] == ["A", "B"], "the runs")
+        wait_for(lambda: p.page.locator("[data-role='phases'] li").evaluate_all("all => all.map(li => li.dataset.phase)") == ["A", "B"], "the runs")
         txt = p.page.locator("[data-role='phases'] li[data-phase='B']").inner_text()
         assert "3 wk" in txt and txt.count("·") >= 4                                       # … · 6 Q · 2:05 h
         p.page.locator('.week-cell[data-week="2029-01-15"]').click()
