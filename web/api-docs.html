@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API docs · The ALEX Planner</title>
+<!-- The browsable API contract, offline (D-W76): it reads /openapi.json from this app; nothing loads from outside
+     127.0.0.1. Replaces FastAPI's default /docs page, which needs swagger-ui from the internet. English only
+     (developer page). -->
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1c2430;--mute:#5d6b7c;--line:#d6dce4;--acc:#1f6feb;--code:#f3f5f8;
+ --get:#067647;--post:#1f6feb;--put:#9a6700;--delete:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--fg:#e6ebf2;--mute:#9aa8b9;--line:#2a3340;--acc:#6ea8ff;--code:#18202a;
+ --get:#5ad19a;--post:#6ea8ff;--put:#e3b341;--delete:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:64rem;margin:0 auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.5rem;margin:0}p.sub{color:var(--mute);margin:.25rem 0 1rem}
+input[type=search]{width:100%;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit}
+h2{font-size:1.1rem;margin:1.75rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.25rem}
+details.op{border:1px solid var(--line);border-radius:8px;margin:.4rem 0}
+details.op>summary{cursor:pointer;padding:.45rem .7rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.m{font:600 .8rem/1 ui-monospace,Consolas,monospace;min-width:4.2rem;text-transform:uppercase}
+.m.get{color:var(--get)}.m.post{color:var(--post)}.m.put{color:var(--put)}.m.delete{color:var(--delete)}
+.path{font-family:ui-monospace,Consolas,monospace;word-break:break-all}.sum{color:var(--mute)}
+.body{padding:.25rem .9rem .9rem;border-top:1px solid var(--line)}
+pre{background:var(--code);padding:.6rem;border-radius:6px;overflow:auto;max-height:24rem;font-size:.82rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:.25rem .4rem;text-align:left;vertical-align:top}
+textarea{width:100%;min-height:6rem;font:.85rem ui-monospace,Consolas,monospace;background:var(--code);color:inherit;border:1px solid var(--line);border-radius:6px;padding:.4rem}
+button{font:inherit;padding:.35rem .9rem;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;margin:.4rem 0}
+input.p{padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit;width:100%}
+a{color:var(--acc)}.schema-name{font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body><main>
+<h1>The ALEX Planner API</h1>
+<p class="sub" id="info">Reading <a href="/openapi.json">/openapi.json</a>…</p>
+<input type="search" id="q" placeholder="Filter by path, summary or tag" aria-label="Filter">
+<div id="ops"></div>
+<h2 id="schemas-h">Schemas</h2>
+<div id="schemas"></div>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') n.className = v; else n.setAttribute(k, v); }
+  for (const k of kids) n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return n;
+};
+const refName = (ref) => ref.split('/').pop();
+function typeText(s) {
+  if (!s) return '';
+  if (s.$ref) return refName(s.$ref);
+  if (s.anyOf) return s.anyOf.map(typeText).join(' | ');
+  if (s.type === 'array') return typeText(s.items) + '[]';
+  return s.type || (s.enum ? s.enum.map((e) => JSON.stringify(e)).join(' | ') : 'any');
+}
+function schemaLink(s) {
+  const t = typeText(s);
+  const span = el('span', {class: 'schema-name'});
+  t.split(/(\w+)/).forEach((part) => {
+    if (window.__schemas && window.__schemas[part]) span.append(el('a', {href: '#schema-' + part}, part));
+    else span.append(part);
+  });
+  return span;
+}
+async function tryIt(method, path, params, bodyArea, out) {
+  let url = path;
+  const query = new URLSearchParams();
+  for (const [name, where, input] of params) {
+    const v = input.value.trim();
+    if (!v) continue;
+    if (where === 'path') url = url.replace('{' + name + '}', encodeURIComponent(v));
+    else if (where === 'query') query.set(name, v);
+  }
+  if ([...query].length) url += '?' + query;
+  const opts = {method: method.toUpperCase(), headers: {}};
+  if (bodyArea && bodyArea.value.trim()) { opts.body = bodyArea.value; opts.headers['Content-Type'] = 'application/json'; }
+  const ifMatch = params.find(([n, w]) => w === 'header' && n === 'If-Match');
+  if (ifMatch && ifMatch[2].value.trim()) opts.headers['If-Match'] = ifMatch[2].value.trim();
+  out.textContent = '…';
+  try {
+    const r = await fetch(url, opts);
+    const text = await r.text();
+    let shown = text;
+    try { shown = JSON.stringify(JSON.parse(text), null, 2); } catch (e) { /* not JSON */ }
+    out.textContent = `${r.status} ${r.statusText}\nETag: ${r.headers.get('ETag') || '-'}\n\n${shown.slice(0, 20000)}`;
+  } catch (e) { out.textContent = String(e); }
+}
+function render(spec) {
+  window.__schemas = (spec.components && spec.components.schemas) || {};
+  $('info').textContent = `${spec.info.title} ${spec.info.version} · ${spec.info.description || ''}`;
+  const byTag = new Map();
+  for (const [path, item] of Object.entries(spec.paths)) {
+    for (const [method, op] of Object.entries(item)) {
+      const tag = (op.tags || ['other'])[0];
+      if (!byTag.has(tag)) byTag.set(tag, []);
+      byTag.get(tag).push([method, path, op]);
+    }
+  }
+  const box = $('ops');
+  for (const [tag, list] of byTag) {
+    box.append(el('h2', {}, tag));
+    for (const [method, path, op] of list) {
+      const d = el('details', {class: 'op', 'data-text': `${method} ${path} ${op.summary || ''} ${tag}`.toLowerCase()});
+      d.append(el('summary', {}, el('span', {class: 'm ' + method}, method), el('span', {class: 'path'}, path),
+                  el('span', {class: 'sum'}, op.summary || '')));
+      const body = el('div', {class: 'body'});
+      if (op.description) body.append(el('p', {}, op.description));
+      const params = [];
+      if ((op.parameters || []).length) {
+        const t = el('table', {}, el('tr', {}, el('th', {}, 'Parameter'), el('th', {}, 'In'), el('th', {}, 'Type'), el('th', {}, 'Value')));
+        for (const p of op.parameters) {
+          const input = el('input', {class: 'p', 'aria-label': p.name});
+          params.push([p.name, p.in, input]);
+          t.append(el('tr', {}, el('td', {}, p.name + (p.required ? ' *' : '')), el('td', {}, p.in), el('td', {}, schemaLink(p.schema)), el('td', {}, input)));
+        }
+        body.append(t);
+      }
+      let area = null;
+      const rb = op.requestBody && op.requestBody.content && op.requestBody.content['application/json'];
+      if (rb) {
+        body.append(el('p', {}, 'Request body: ', schemaLink(rb.schema)));
+        area = el('textarea', {'aria-label': 'Request body (JSON)'});
+        body.append(area);
+      }
+      const rows = el('table', {}, el('tr', {}, el('th', {}, 'Status'), el('th', {}, 'Response')));
+      for (const [code, r] of Object.entries(op.responses || {})) {
+        const c = r.content && r.content['application/json'];
+        rows.append(el('tr', {}, el('td', {}, code), el('td', {}, r.description || '', ' ', c ? schemaLink(c.schema) : '')));
+      }
+      body.append(rows);
+      const out = el('pre', {});
+      const send = el('button', {type: 'button'}, 'Send');
+      send.addEventListener('click', () => tryIt(method, path, params, area, out));
+      body.append(send, out);
+      d.append(body);
+      box.append(d);
+    }
+  }
+  const sb = $('schemas');
+  for (const [name, s] of Object.entries(window.__schemas)) {
+    const d = el('details', {class: 'op', id: 'schema-' + name});
+    d.append(el('summary', {}, el('span', {class: 'path'}, name), el('span', {class: 'sum'}, (s.description || '').slice(0, 120))));
+    d.append(el('div', {class: 'body'}, el('pre', {}, JSON.stringify(s, null, 2))));
+    sb.append(d);
+  }
+  $('q').addEventListener('input', () => {
+    const q = $('q').value.trim().toLowerCase();
+    for (const d of box.querySelectorAll('details.op')) d.hidden = q && !d.dataset.text.includes(q);
+  });
+}
+fetch('/openapi.json').then((r) => r.json()).then(render)
+  .catch((e) => { $('info').textContent = 'Could not read /openapi.json: ' + e; });
+</script>
+</main></body>
+</html>

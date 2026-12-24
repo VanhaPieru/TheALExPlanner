@@ -1,0 +1,2172 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Running plan//plan.py//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sample season 2026-27
+BEGIN:VEVENT
+UID:ALEX-2026-10-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:Recovery · 4.5 km · ~35 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 4.5 km HR ≤155\nWeek: Base 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261014
+DTEND;VALUE=DATE:20261015
+SUMMARY:Recovery · 5.5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.5 km HR ≤155\nNote: Back to
+  a routine: keep it short.\nWeek: Base 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:GA · 7 km · ~50 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Base 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261020
+SUMMARY:Recovery · 5 km + strength · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.0 km HR ≤155\nStrength A (L
+ earn)\, after the run: Squat 2x12\; Glute bridge 2x12\; Calf raise 2x12\; 
+ Plank 2x40 sec\nWeek: Base 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261022
+SUMMARY:GA · 6.5 km · ~45 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Base 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-22@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:Recovery · 4.5 km + strength · ~35 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 4.5 km HR ≤155\nStrength A (L
+ earn)\, after the run: Squat 2x12\; Glute bridge 2x12\; Calf raise 2x12\; 
+ Plank 2x40 sec\nWeek: Base 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-24@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+SUMMARY:GA · 9 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 7.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Base 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261026
+DTEND;VALUE=DATE:20261027
+SUMMARY:Recovery · 5.5 km + strength · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.5 km HR ≤155\nStrength A (L
+ earn)\, after the run: Squat 2x12\; Glute bridge 2x12\; Calf raise 2x12\; 
+ Plank 2x40 sec\nWeek: Base 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-28@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261029
+SUMMARY:GA + 5 strides · 7.5 km · ~50 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.5 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Base 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-29@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+SUMMARY:GA · 6 km + strength · ~45 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength A (L
+ earn)\, after the run: Squat 2x12\; Glute bridge 2x12\; Calf raise 2x12\; 
+ Plank 2x40 sec\nWeek: Base 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-10-31@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:GA · 10.5 km · ~1 h 15
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 8.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Base 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-02@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+SUMMARY:Recovery · 6 km + strength · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nStrength A (L
+ earn)\, after the run: Squat 2x12\; Glute bridge 2x12\; Calf raise 2x12\; 
+ Plank 2x40 sec\nWeek: Base 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-04@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261105
+SUMMARY:GA + 8×10s hills + 5 strides · 8.5 km · ~1 h
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.7 km HR ≤162 → 8 × [Hill sprint 0:10\, Recovery until l
+ ap] → 5 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nNo
+ te: First hill sprints: hold back a little.\nWeek: Base 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261106
+SUMMARY:GA · 6.5 km + strength · ~45 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength A (L
+ earn)\, after the run: Squat 2x12\; Glute bridge 2x12\; Calf raise 2x12\; 
+ Plank 2x40 sec\nWeek: Base 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:Endurance · 11.5 km · ~1 h 20
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 9.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek: 
+ Base 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-09@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:Recovery · 6 km + strength · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nStrength B (L
+ oad)\, after the run: Goblet squat 3x10\; Lunge 3x10/leg\; Calf raise 3x15
+ \; Plank 3x40 sec\nWeek: 10K 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-11@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:VO2 5×800 m · 10.5 km · ~1 h 10
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 2.0 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 5 × [I
+ nterval 800 m @ 5:02-5:14/km\, Jog 3:05] (none after the last) → Cool-do
+ wn 2.1 km HR ≤155\nWeek: 10K 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+SUMMARY:GA · 7 km + strength · ~50 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength B (L
+ oad)\, after the run: Goblet squat 3x10\; Lunge 3x10/leg\; Calf raise 3x15
+ \; Plank 3x40 sec\nWeek: 10K 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:Endurance · 13 km · ~1 h 30
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 11.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  10K 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-16@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:GA + 5 strides · 7.5 km + strength · ~50 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.5 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nStrength B (Load)\, after the run: Goblet squat 3x1
+ 0\; Lunge 3x10/leg\; Calf raise 3x15\; Plank 3x40 sec\nWeek: 10K 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-18@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:Tempo 3×7 min · 10.5 km · ~1 h 10
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 3.0 km HR ≤162 → 3 × [Interval 7:00 @ 5:31-5:45/km\, Jog 1:25] (none 
+ after the last) → Cool-down 3.4 km HR ≤155\nWeek: 10K 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:Recovery · 6.5 km + strength · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nStrength B (L
+ oad)\, after the run: Goblet squat 3x10\; Lunge 3x10/leg\; Calf raise 3x15
+ \; Plank 3x40 sec\nWeek: 10K 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:Endurance · 12 km · ~1 h 25
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 10.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  10K 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-23@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261124
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: 10K rac
+ e week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-25@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Race pace + speed 1000 m @ 5K pace · 8.5 km · ~1 h
+DESCRIPTION:A few strides and a taste of race pace.\nSteps: Warm-up 4.5 km 
+ HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Interval 1.0 km @ 5:10-5
+ :18/km → Cool-down 2.2 km HR ≤155\nWeek: 10K race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261127
+SUMMARY:Recovery + 4 strides · 4 km · ~30 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 3.2 km HR ≤155 → 4 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: 10K race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-11-28@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Race 10K · 15 km · ~1 h 30
+DESCRIPTION:Race day: warm up\, race\, cool down.\nSteps: Warm-up 2.0 km HR
+  ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Race 10.0 km → Cool-down
+  2.2 km HR ≤155\nNote: The 10K.\nWeek: 10K race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-02@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Recovery · 5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.0 km HR ≤155\nWeek: Winter 
+ 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Winter 
+ 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:GA · 9.5 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 7.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Winter 
+ 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:GA · 7 km + strength · ~50 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-09@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:GA + 2×4 strides · 9 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.0 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Jog 3
+ :00 → 4 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Winter 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Recovery · 6 km + strength · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Endurance · 12.5 km · ~1 h 25
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 10.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Winter 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Recovery · 6 km + strength · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-16@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Hills 7×1 min · 9.5 km · ~1 h 05
+DESCRIPTION:Uphill reps with an easy jog down.\nSteps: Warm-up 3.5 km HR 
+ ≤162 → 7 × [Hill effort 1:00\, Recovery until lap] (none after the la
+ st) → Cool-down 3.7 km HR ≤155\nWeek: Winter 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:GA · 7.5 km + strength · ~55 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Endurance · 14.5 km · ~1 h 40
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 12.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Winter 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Recovery · 5.5 km + strength · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.5 km HR ≤155\nNote: A quiet
+  week: skip a run if the days are full.\nStrength Light (Quiet week)\, aft
+ er the run: Phase A again\, one round.\nWeek: Winter 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-23@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:GA · 8 km · ~55 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Winter 
+ 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:GA · 11 km · ~1 h 20
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Winter 
+ 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-28@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:GA · 7.5 km + strength · ~55 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-30@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Tempo 2×11 min · 10 km · ~1 h 05
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 3.0 km HR ≤162 → 2 × [Interval 11:00 @ 5:31-5:45/km\, Jog 2:10] (none
+  after the last) → Cool-down 2.8 km HR ≤155\nWeek: Winter 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2026-12-31@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Recovery · 6.5 km + strength · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-02@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Endurance · 15.5 km · ~1 h 45
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 13.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Winter 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-04@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Recovery · 7 km + strength · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-06@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Hills 9×1 min · 10.5 km · ~1 h 15
+DESCRIPTION:Uphill reps with an easy jog down.\nSteps: Warm-up 3.5 km HR 
+ ≤162 → 9 × [Hill effort 1:00\, Recovery until lap] (none after the la
+ st) → Cool-down 4.0 km HR ≤155\nWeek: Winter 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:GA + 5 strides · 8 km + strength · ~55 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.0 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nStrength C (Keep)\, after the run: Goblet squat 3x8
+ \; Deadlift 3x8\; Lunge 3x8/leg\; Calf raise 3x10\nWeek: Winter 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-09@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:3K time trial · 11 km · ~1 h 10
+DESCRIPTION:3 km alone against the clock.\nSteps: Warm-up 3.5 km HR ≤162 
+ → 4 × [Stride 100 m\, Jog 100 m] → 3K effort 3.0 km → Cool-down 3.7
+  km HR ≤155\nNote: See where you are\, then look at the paces.\nWeek: Wi
+ nter 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-11@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:GA · 8 km + strength · ~55 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-13@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:VO2 6×2 min uphill · 11.5 km · ~1 h 20
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 3.5 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 6 × [H
+ ill effort 2:00\, Recovery until lap] (none after the last) → Cool-down 
+ 3.6 km HR ≤155\nWeek: Winter 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Recovery · 7 km + strength · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nStrength C (K
+ eep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\; Ca
+ lf raise 3x10\nWeek: Winter 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-16@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Endurance · 16 km · ~1 h 50
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 14.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Winter 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-18@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Winter 
+ 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-20@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:GA + 5 strides · 8.5 km + strength · ~1 h
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.5 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nNote: Lighter week before the half plan.\nStrength 
+ C (Keep)\, after the run: Goblet squat 3x8\; Deadlift 3x8\; Lunge 3x8/leg\
+ ; Calf raise 3x10\nWeek: Winter 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-23@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Endurance · 12 km · ~1 h 25
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 10.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Winter 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-25@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Half 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-27@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Tempo 2×10+5 min · 11 km · ~1 h 15
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 3.0 km HR ≤162 → 2 × [Interval 10:00 @ 5:31-5:45/km\, Jog 2:30] → I
+ nterval 5:00 @ 5:31-5:45/km → Cool-down 2.9 km HR ≤155\nWeek: Half 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-29@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:GA + 8 strides · 8.5 km · ~1 h
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.9 km HR ≤162 → 8 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Half 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-01-31@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Endurance · 14.5 km · ~1 h 40
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 12.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-01@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Half 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:GA + 2×5 strides · 10.5 km · ~1 h 15
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.1 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Jog 3
+ :00 → 5 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Half 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Tempo 16+8 min · 11.5 km · ~1 h 15
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 3.5 km HR ≤162 → Interval 16:00 @ 5:31-5:45/km → Jog 3:30 → Interv
+ al 8:00 @ 5:31-5:45/km → Cool-down 3.3 km HR ≤155\nWeek: Half 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Endurance · 15 km · ~1 h 45
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 13.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-08@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Half 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:VO2 6×800 m · 12 km · ~1 h 15
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 2.0 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 6 × [I
+ nterval 800 m @ 5:02-5:14/km\, Jog 3:05] (none after the last) → Cool-do
+ wn 2.5 km HR ≤155\nWeek: Half 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:GA · 9 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 7.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Endurance · 17 km · ~1 h 55
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 15.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-15@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:GA + 5 strides · 8.5 km · ~1 h
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.5 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Half 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Tempo 2×15 min · 12.5 km · ~1 h 20
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 3.5 km HR ≤162 → 2 × [Interval 15:00 @ 5:31-5:45/km\, Jog 3:00] (none
+  after the last) → Cool-down 3.3 km HR ≤155\nWeek: Half 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Half 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Progression · 16.5 km\, last 4 km @ LT · ~1 h 45
+DESCRIPTION:A long run that gets quicker in stages.\nSteps: Progression 12.
+ 5 km: 4 × 3.1 km\, 7:02 → 5:59 → Interval 4.0 km @ 5:31-5:45/km\nWeek
+ : Half 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-24@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:GA · 9.5 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 7.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half 5 
+ (easy)
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:GA · 8 km · ~55 min
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half 5 
+ (easy)
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-02-28@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:GA · 13 km · ~1 h 30
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 11.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half 5
+  (easy)
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-01@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Half 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:GA + 5 strides · 10.5 km · ~1 h 15
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 7.5 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Half 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Recovery + 4 strides · 4.5 km · ~35 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 3.7 km HR ≤155 → 4 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: Half 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-06@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Race 5K · 11 km · ~1 h 10
+DESCRIPTION:Race day: warm up\, race\, cool down.\nSteps: Warm-up 2.5 km HR
+  ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Race 5.0 km → Cool-down 
+ 2.7 km HR ≤155\nNote: A tune-up race: any distance near this one will do
+ .\nWeek: Half 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Endurance · 14.5 km · ~1 h 40
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 12.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-08@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Half 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Tempo 32 min · 13 km · ~1 h 25
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 3.5 km HR ≤162 → Interval 32:00 @ 5:31-5:45/km → Cool-down 3.8 km HR
+  ≤155\nWeek: Half 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:GA · 10 km · ~1 h 10
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 8.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Endurance · 19.5 km · ~2 h 15
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 17.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-15@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:GA + 8×10s hills + 5 strides · 9 km · ~1 h
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.2 km HR ≤162 → 8 × [Hill sprint 0:10\, Recovery until l
+ ap] → 5 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Half 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:VO2 2×(1000-600-400 m) · 13.5 km · ~1 h 30
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 3.5 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 2 × [I
+ nterval 1.0 km @ 5:02-5:14/km\, Jog 2:45\, Interval 600 m @ 5:02-5:14/km\,
+  Jog 1:45\, Interval 400 m @ 5:02-5:14/km\, Jog 1:45] (none after the last
+ ) → Cool-down 3.8 km HR ≤155\nWeek: Half 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Recovery · 7.5 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.5 km HR ≤155\nWeek: Half 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Progression · 18.5 km\, last 6 km @ LT · ~1 h 55
+DESCRIPTION:A long run that gets quicker in stages.\nSteps: Progression 12.
+ 5 km: 4 × 3.1 km\, 7:02 → 5:59 → Interval 6.0 km @ 5:31-5:45/km\nWeek
+ : Half 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-22@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Half 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-24@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:GA · 11 km · ~1 h 20
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Recovery + 4 strides · 5.5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 4.7 km HR ≤155 → 4 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: Half 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-27@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Race 10K · 15.5 km · ~1 h 35
+DESCRIPTION:Race day: warm up\, race\, cool down.\nSteps: Warm-up 2.5 km HR
+  ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Race 10.0 km → Cool-down
+  2.2 km HR ≤155\nNote: A tune-up race: any distance near this one will d
+ o.\nWeek: Half 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-28@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Endurance · 15 km · ~1 h 45
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 13.0 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-29@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Half 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-03-31@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:VO2 5×1000 m · 12.5 km · ~1 h 20
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 5 × [I
+ nterval 1.0 km @ 5:02-5:14/km\, Jog 3:50] (none after the last) → Cool-d
+ own 2.3 km HR ≤155\nWeek: Half 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-02@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:GA + 2×4×120 m strides · 8.5 km · ~1 h
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 4.4 km HR ≤162 → 4 × [Stride 120 m\, Jog 100 m] → Jog 3
+ :00 → 4 × [Stride 120 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Half 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-04@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Endurance · 15.5 km · ~1 h 45
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 13.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:Recovery · 5.5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.5 km HR ≤155\nWeek: Half ra
+ ce week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Race pace + speed 2.5 km @ HMP · 9.5 km · ~1 h 05
+DESCRIPTION:A few strides and a taste of race pace.\nSteps: Warm-up 4.0 km 
+ HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Interval 2.5 km @ 5:41-5
+ :53/km → Cool-down 2.2 km HR ≤155\nWeek: Half race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-09@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Recovery · 5.5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.5 km HR ≤155\nWeek: Half ra
+ ce week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Recovery + 4 strides · 4 km · ~30 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 3.2 km HR ≤155 → 4 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: Half race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-11@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Race half marathon · 25 km · ~2 h 25
+DESCRIPTION:Race day: warm up\, race\, cool down.\nSteps: Warm-up 1.5 km HR
+  ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Race 21.1 km → Cool-down
+  1.6 km HR ≤155\nNote: The half marathon.\nWeek: Half race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:Recovery · 4 km · ~30 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 4.0 km HR ≤155\nWeek: Half re
+ covery
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Half re
+ covery
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-16@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Recovery · 7.5 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.5 km HR ≤155\nWeek: Half re
+ covery
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-18@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:GA · 11 km · ~1 h 20
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half re
+ covery
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Half to
+  marathon
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:GA + 5 strides · 9 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.0 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Half to marathon
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-23@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:GA · 10 km · ~1 h 10
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 8.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Half to
+  marathon
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-25@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Endurance · 13.5 km · ~1 h 35
+DESCRIPTION:Endurance run at a pace you can talk at.\nSteps: Warm-up 1.0 km
+  HR ≤162 → Run 11.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\nWeek:
+  Half to marathon
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Maratho
+ n 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-27@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Tempo 18 min · 11.5 km · ~1 h 20
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 4.0 km HR ≤162 → Interval 18:00 @ 5:31-5:45/km → Cool-down 4.3 km HR
+  ≤155\nWeek: Marathon 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-04-29@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:GA · 11 km · ~1 h 20
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Maratho
+ n 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-02@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Medium-long · 17.5 km ½ · ~2 h
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.8 km HR ≤167 → Run 7.8 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 1
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Maratho
+ n 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-04@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:GA + 8×10s hills + 5 strides · 10.5 km · ~1 h 10
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.7 km HR ≤162 → 8 × [Hill sprint 0:10\, Recovery until l
+ ap] → 5 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Marathon 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-06@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:GA · 12 km · ~1 h 25
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 10.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Marath
+ on 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-09@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:MP run 10 km @ MP · 18 km · ~2 h
+DESCRIPTION:Easy\, then marathon pace\, then easy.\nSteps: Warm-up 4.0 km H
+ R ≤162 → Interval 10.0 km @ 5:57-6:11/km → Cool-down 4.0 km HR ≤15
+ 5\nWeek: Marathon 2
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Maratho
+ n 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-11@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:VO2 6×800 m · 12.5 km · ~1 h 20
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 6 × [I
+ nterval 800 m @ 5:02-5:14/km\, Jog 3:05] (none after the last) → Cool-do
+ wn 2.5 km HR ≤155\nWeek: Marathon 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-13@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Medium-long · 15.5 km ½ · ~1 h 45
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 5.8 km HR ≤167 → Run 6.8 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-16@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Long run · 21.5 km ½ · ~2 h 25
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 8.8 km HR ≤167 → Run 9.8 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 3
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Maratho
+ n 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-18@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:GA + 8 strides · 9.5 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 5.9 km HR ≤162 → 8 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Marathon 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-20@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:GA · 11.5 km · ~1 h 20
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 9.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Maratho
+ n 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-23@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Medium-long · 16.5 km ½ · ~1 h 55
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 4
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-24@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:Recovery · 7.5 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.5 km HR ≤155\nWeek: Maratho
+ n 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-25@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:Tempo 2×15 min · 13.5 km · ~1 h 30
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 4.0 km HR ≤162 → 2 × [Interval 15:00 @ 5:31-5:45/km\, Jog 3:00] (none
+  after the last) → Cool-down 3.8 km HR ≤155\nWeek: Marathon 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-27@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:Medium-long · 16.5 km ½ · ~1 h 55
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-30@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Long run · 24 km ½ · ~2 h 45
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 10.0 km HR ≤167 → Run 11.0 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 5
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-05-31@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Maratho
+ n 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-01@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:GA + 2×5 strides · 11 km · ~1 h 15
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.6 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Jog 3
+ :00 → 5 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Marathon 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:Medium-long · 17.5 km ½ · ~2 h
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.8 km HR ≤167 → Run 7.8 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Maratho
+ n 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-06@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:MP run 14 km @ MP · 21 km · ~2 h 15
+DESCRIPTION:Easy\, then marathon pace\, then easy.\nSteps: Warm-up 3.5 km H
+ R ≤162 → Interval 14.0 km @ 5:57-6:11/km → Cool-down 3.5 km HR ≤15
+ 5\nWeek: Marathon 6
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-07@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:Recovery · 8 km · ~1 h
+DESCRIPTION:A short\, slow run.\nSteps: Run 8.0 km HR ≤155\nWeek: Maratho
+ n 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-08@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:VO2 5×1000 m · 13.5 km · ~1 h 30
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 3.0 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 5 × [I
+ nterval 1.0 km @ 5:02-5:14/km\, Jog 3:50] (none after the last) → Cool-d
+ own 2.8 km HR ≤155\nWeek: Marathon 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:Medium-long · 17 km ½ · ~1 h 55
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.5 km HR ≤167 → Run 7.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:GA + 5 strides · 9 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.0 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Marathon 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-13@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Long run · 26.5 km ½ · ~3 h
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 11.2 km HR ≤167 → Run 12.2 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 7
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Maratho
+ n 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-15@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:GA · 10 km · ~1 h 10
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 8.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Maratho
+ n 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:GA · 12.5 km · ~1 h 30
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 10.5 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Marath
+ on 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-20@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Medium-long · 18.5 km ½ · ~2 h 05
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 7.2 km HR ≤167 → Run 8.2 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 8
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-21@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:Recovery · 7.5 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.5 km HR ≤155\nWeek: Maratho
+ n 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-22@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:Tempo 34 min · 14.5 km · ~1 h 35
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 4.0 km HR ≤162 → Interval 34:00 @ 5:31-5:45/km → Cool-down 4.5 km HR
+  ≤155\nWeek: Marathon 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-24@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:Medium-long · 17 km ½ · ~1 h 55
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.5 km HR ≤167 → Run 7.5 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Maratho
+ n 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-27@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:Long run · 28.5 km ½ · ~3 h 15
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 12.2 km HR ≤167 → Run 13.2 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 9
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-28@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Maratho
+ n 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-06-29@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:VO2 7×500 m · 11.5 km · ~1 h 15
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 3.0 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 7 × [I
+ nterval 500 m @ 5:02-5:14/km\, Jog 1:55] (none after the last) → Cool-do
+ wn 2.7 km HR ≤155\nWeek: Marathon 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-01@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Recovery + 5 strides · 8 km · ~1 h
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155 → 5 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: Marathon 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+SUMMARY:Race 10K · 15 km · ~1 h 30
+DESCRIPTION:Race day: warm up\, race\, cool down.\nSteps: Warm-up 2.0 km HR
+  ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Race 10.0 km → Cool-down
+  2.2 km HR ≤155\nNote: A tune-up race: any distance near this one will d
+ o.\nWeek: Marathon 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-04@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Long run · 23.5 km ½ · ~2 h 40
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 9.8 km HR ≤167 → Run 10.8 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 10
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Recovery · 8 km · ~1 h
+DESCRIPTION:A short\, slow run.\nSteps: Run 8.0 km HR ≤155\nWeek: Maratho
+ n 11
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-06@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:GA · 12 km · ~1 h 25
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 10.0 km HR ≤162 → Cool-down 1.0 km HR ≤155\nWeek: Marath
+ on 11
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-08@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:Medium-long · 18.5 km ½ · ~2 h 05
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 7.2 km HR ≤167 → Run 8.2 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 11
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Maratho
+ n 11
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-11@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:MP run 18 km @ MP · 24.5 km · ~2 h 35
+DESCRIPTION:Easy\, then marathon pace\, then easy.\nSteps: Warm-up 3.5 km H
+ R ≤162 → Interval 18.0 km @ 5:57-6:11/km → Cool-down 3.0 km HR ≤15
+ 5\nWeek: Marathon 11
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-12@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Maratho
+ n 12
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-13@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Tempo 3×12 min · 15 km · ~1 h 40
+DESCRIPTION:Tempo at LT pace\, the same from start to end.\nSteps: Warm-up 
+ 4.0 km HR ≤162 → 3 × [Interval 12:00 @ 5:31-5:45/km\, Jog 2:25] (none
+  after the last) → Cool-down 4.0 km HR ≤155\nWeek: Marathon 12
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-15@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Medium-long · 16.5 km ½ · ~1 h 55
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 12
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-17@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:GA + 5 strides · 9.5 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.5 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Marathon 12
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-18@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Long run · 30.5 km ½ · ~3 h 30
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 13.2 km HR ≤167 → Run 14.2 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 12
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-19@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Maratho
+ n 13
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-20@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:VO2 5×700 m · 12 km · ~1 h 20
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 3.0 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 5 × [I
+ nterval 700 m @ 5:02-5:14/km\, Jog 2:40] (none after the last) → Cool-do
+ wn 3.4 km HR ≤155\nWeek: Marathon 13
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-22@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
+SUMMARY:Recovery + 5 strides · 8.5 km · ~1 h 05
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.5 km HR ≤155 → 5 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: Marathon 13
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-24@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270725
+SUMMARY:Race 15K · 21 km · ~2 h 05
+DESCRIPTION:Race day: warm up\, race\, cool down.\nSteps: Warm-up 2.5 km HR
+  ≤162 → 4 × [Stride 100 m\, Jog 100 m] → Race 15.0 km → Cool-down
+  2.7 km HR ≤155\nNote: A tune-up race: any distance near this one will d
+ o.\nWeek: Marathon 13
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-25@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Long run · 21.5 km ½ · ~2 h 25
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 8.8 km HR ≤167 → Run 9.8 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 13
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-26@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:Recovery · 7 km · ~55 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 7.0 km HR ≤155\nWeek: Maratho
+ n 14
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-27@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:GA + 8×10s hills + 5 strides · 11.5 km · ~1 h 20
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 7.7 km HR ≤162 → 8 × [Hill sprint 0:10\, Recovery until l
+ ap] → 5 × [Stride 100 m\, Jog 100 m] → Cool-down 1.0 km HR ≤155\nWe
+ ek: Marathon 14
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-29@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:Medium-long · 15.5 km ½ · ~1 h 45
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 5.8 km HR ≤167 → Run 6.8 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 14
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-07-31@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Recovery · 5.5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 5.5 km HR ≤155\nWeek: Maratho
+ n 14
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-01@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Long run · 22 km ½ · ~2 h 30
+DESCRIPTION:The long run of the week. Eat and drink on the way.\nSteps: War
+ m-up 2.0 km HR ≤162 → Run 9.0 km HR ≤167 → Run 10.0 km HR ≤167 
+ → Cool-down 1.0 km HR ≤155\nWeek: Marathon 14
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-02@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Recovery · 6 km · ~45 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.0 km HR ≤155\nWeek: Maratho
+ n 15
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-03@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270804
+SUMMARY:VO2 4×1000 m · 11 km · ~1 h 10
+DESCRIPTION:Hard reps at 3K-5K pace. The last as quick as the first.\nSteps
+ : Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m\, Jog 100 m] → 4 × [I
+ nterval 1.0 km @ 5:02-5:14/km\, Jog 3:50] (none after the last) → Cool-d
+ own 2.2 km HR ≤155\nWeek: Marathon 15
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-05@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:GA + 5 strides · 9 km · ~1 h 05
+DESCRIPTION:Everyday run. Stay under the cap.\nSteps: Warm-up 1.0 km HR ≤
+ 162 → Run 6.0 km HR ≤162 → 5 × [Stride 100 m\, Jog 100 m] → Cool-
+ down 1.0 km HR ≤155\nWeek: Marathon 15
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-08@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Medium-long · 16.5 km ½ · ~1 h 55
+DESCRIPTION:A longer midweek run.\nSteps: Warm-up 2.0 km HR ≤162 → Run 
+ 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155\n
+ Week: Marathon 15
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-09@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:Recovery · 6.5 km · ~50 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 6.5 km HR ≤155\nWeek: Maratho
+ n race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-10@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:MP run 2.5 km @ MP · 8.5 km · ~1 h
+DESCRIPTION:Easy\, then marathon pace\, then easy.\nSteps: Warm-up 3.0 km H
+ R ≤162 → Interval 2.5 km @ 5:57-6:11/km → Cool-down 3.0 km HR ≤155
+ \nNote: Try the race shoes and the race breakfast.\nWeek: Marathon race we
+ ek
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-13@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Recovery + 5 strides · 5.5 km · ~40 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 4.5 km HR ≤155 → 5 × [Stri
+ de 100 m\, Jog 100 m]\nWeek: Marathon race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-14@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Recovery · 4 km · ~30 min
+DESCRIPTION:A short\, slow run.\nSteps: Run 4.0 km HR ≤155\nWeek: Maratho
+ n race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ALEX-2027-08-15@running-plan
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Goal marathon · 42.2 km · ~3 h 55
+DESCRIPTION:The goal marathon. The start line is the warm-up.\nSteps: Race 
+ 42.2 km\nNote: The marathon.\nWeek: Marathon race week
+CATEGORIES:Running
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,8 @@
+# Keep the launchers runnable wherever the folder is checked out or unzipped.
+*.bat text eol=crlf
+*.command text eol=lf
+# Notes that stay out of the public copy: "git archive" leaves this folder out.
+/private export-ignore
+# Compared byte for byte by the tests: never converted at checkout.
+/tests/fixtures/workspace_sample.json -text
+/tests/reference/* -text

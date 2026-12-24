@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The ALEX Planner</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply the saved theme before the first paint (no flash). "system" = follow the OS.
+  try { var th = localStorage.getItem("alex.theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#view" data-i18n="common.skip_to_content">Skip to content</a>
+<header class="appbar">
+  <a class="brand" href="#/calendar"><span data-i18n="app.name">The ALEX Planner</span></a>
+  <div id="athlete-menu" class="athlete-menu"></div>
+  <nav class="nav" aria-label="Main" data-i18n-aria="nav.main">
+    <a href="#/calendar" data-nav="calendar"><span data-i18n="nav.calendar">Calendar</span></a>
+    <a href="#/workouts" data-nav="workouts"><span data-i18n="nav.workouts">Workouts</span></a>
+    <a href="#/sets" data-nav="sets"><span data-i18n="nav.sets">Sets</span></a>
+    <a href="#/plans" data-nav="plans"><span data-i18n="nav.plans">Plans</span></a>
+    <a href="#/profile" data-nav="profile"><span data-i18n="nav.profile">Profile</span></a>
+    <a href="#/sync" data-nav="sync"><span data-i18n="nav.sync">Sync</span> <span class="badge info" id="sync-badge" hidden></span></a>
+    <a href="#/settings" data-nav="settings"><span data-i18n="nav.settings">Settings</span></a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="status">
+    <span id="save-state" class="save-state" role="status" aria-live="polite"></span>
+    <button type="button" class="btn small" id="undo-btn" disabled><span data-i18n="undo.undo">Undo</span></button>
+    <button type="button" class="btn small" id="redo-btn" disabled><span data-i18n="undo.redo">Redo</span></button>
+    <button type="button" class="btn small" id="issues-btn" aria-expanded="false" aria-controls="issues-panel">
+      <span data-i18n="nav.issues">Issues</span> <span class="badge" id="issues-badge" hidden></span>
+    </button>
+    <button type="button" class="btn small" id="theme-btn"></button>
+  </div>
+</header>
+<div id="banners" class="banners"></div>
+<main id="view" class="view" tabindex="-1">
+  <p class="muted loading" data-i18n="common.loading">Loading…</p>
+</main>
+<aside id="issues-panel" class="issues-panel" hidden aria-labelledby="issues-title">
+  <header>
+    <h2 id="issues-title" data-i18n="issues.title">Issues</h2>
+    <button type="button" class="btn small" id="issues-close" data-i18n="common.close">Close</button>
+  </header>
+  <div id="issues-body"></div>
+</aside>
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

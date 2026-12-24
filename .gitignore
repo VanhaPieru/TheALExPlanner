@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+garmin-backups/
+.claude/settings.local.json
+~$*.xlsx
+
+# Personal training data: local-only, never shared (D-W78, tests/README.md#private-data). Anchored, so a future
+# examples/ folder (WP14) can ship a legacy_import.json or an .ics.
+*.xlsx
+/legacy_import.json
+tests/fixtures/legacy_import.json
+tests/fixtures/workspace_private.json
+tests/golden/
+old_versions/
+
+# Output of plan.py export (your plan as .ics / Garmin JSON) and a data folder that ended up inside the project
+# (the app refuses that, but a copied folder or a stray --data-folder shouldn't reach git)
+/output/
+/*.ics
+/workspace.json
+/workspace.lock
+/workspace-*.json
+/workspace (*).json
+/backups/
+/exports/
+/ai-conversion.md

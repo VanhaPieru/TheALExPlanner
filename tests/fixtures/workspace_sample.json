@@ -1,0 +1,9333 @@
+{
+ "schema": 9,
+ "settings": {
+  "workspace_name": "Sample season 2026-27",
+  "garmin_prefix": "ALEX · ",
+  "garmin_tag": "ALEX",
+  "fill_round_km": 0.5,
+  "fill_min_km": 1.5,
+  "progression_stage_km": 3,
+  "hr_cap_floor_bpm": 100,
+  "default_pace_tolerance": {
+   "s": 5
+  },
+  "default_pace": "6:40",
+  "week_starts": "Mon",
+  "units": "metric",
+  "language": "en",
+  "ics_auto_export": false
+ },
+ "profile": {
+  "name": "Sample Runner",
+  "hr": {
+   "max": 193,
+   "rest": 62,
+   "lthr": null
+  },
+  "run": {
+   "paces": {
+    "vo2": "5:08",
+    "5k": "5:14",
+    "lt": "5:38",
+    "hmp": "5:47",
+    "mp": "6:04",
+    "easy": "7:02"
+   },
+   "race_results": [
+    {
+     "distance_km": 10,
+     "time": "55:10",
+     "date": "2026-09-13"
+    }
+   ],
+   "zone_mode": "pace"
+  }
+ },
+ "zones": [
+  {
+   "key": "3k_effort",
+   "name": "3K effort",
+   "sport": "run",
+   "assumed_pace": "4:58"
+  },
+  {
+   "key": "5k_pace",
+   "name": "5K pace",
+   "sport": "run",
+   "pace": {
+    "centre": {
+     "from_profile": "5k"
+    },
+    "faster": {
+     "s": 4
+    },
+    "slower": {
+     "s": 4
+    }
+   }
+  },
+  {
+   "key": "easy_pace",
+   "name": "Easy pace",
+   "sport": "run",
+   "pace": {
+    "centre": {
+     "from_profile": "easy"
+    },
+    "faster": {
+     "s": 12
+    },
+    "slower": {
+     "s": 12
+    }
+   }
+  },
+  {
+   "key": "end_cap",
+   "name": "End cap",
+   "sport": "run",
+   "hr": {
+    "basis": "hrr",
+    "low_pct": null,
+    "high_pct": 80
+   },
+   "mode": "hr",
+   "assumed_pace": "6:48"
+  },
+  {
+   "key": "ga_cap",
+   "name": "GA cap",
+   "sport": "run",
+   "hr": {
+    "basis": "hrr",
+    "low_pct": null,
+    "high_pct": 76
+   },
+   "mode": "hr",
+   "assumed_pace": "7:00"
+  },
+  {
+   "key": "hill_effort",
+   "name": "Hill effort",
+   "sport": "run",
+   "assumed_pace": "6:24"
+  },
+  {
+   "key": "hill_sprint",
+   "name": "Hill sprint",
+   "sport": "run",
+   "assumed_pace": "4:36"
+  },
+  {
+   "key": "hmp",
+   "name": "HMP",
+   "sport": "run",
+   "pace": {
+    "centre": {
+     "from_profile": "hmp"
+    },
+    "faster": {
+     "s": 6
+    },
+    "slower": {
+     "s": 6
+    }
+   }
+  },
+  {
+   "key": "jog",
+   "name": "Jog",
+   "sport": "run",
+   "assumed_pace": "7:55"
+  },
+  {
+   "key": "lt_pace",
+   "name": "LT pace",
+   "sport": "run",
+   "pace": {
+    "centre": {
+     "from_profile": "lt"
+    },
+    "faster": {
+     "s": 7
+    },
+    "slower": {
+     "s": 7
+    }
+   }
+  },
+  {
+   "key": "mp",
+   "name": "MP",
+   "sport": "run",
+   "pace": {
+    "centre": {
+     "from_profile": "mp"
+    },
+    "faster": {
+     "s": 7
+    },
+    "slower": {
+     "s": 7
+    }
+   }
+  },
+  {
+   "key": "race",
+   "name": "Race",
+   "sport": "run",
+   "assumed_pace": "5:35"
+  },
+  {
+   "key": "rec_cap",
+   "name": "Rec cap",
+   "sport": "run",
+   "hr": {
+    "basis": "hrr",
+    "low_pct": null,
+    "high_pct": 71
+   },
+   "mode": "hr",
+   "assumed_pace": "7:30"
+  },
+  {
+   "key": "stride",
+   "name": "Stride",
+   "sport": "run",
+   "assumed_pace": "4:42"
+  },
+  {
+   "key": "vo2_pace",
+   "name": "VO2 pace",
+   "sport": "run",
+   "pace": {
+    "centre": {
+     "from_profile": "vo2"
+    },
+    "faster": {
+     "s": 6
+    },
+    "slower": {
+     "s": 6
+    }
+   }
+  }
+ ],
+ "types": [
+  {
+   "key": "endurance",
+   "name": "Endurance",
+   "sport": "run",
+   "color": "#90CAF9",
+   "quality": true,
+   "default_zone": "end_cap"
+  },
+  {
+   "key": "ga_speed",
+   "name": "GA + speed",
+   "sport": "run",
+   "color": "#D1C4E9",
+   "quality": false,
+   "default_zone": null
+  },
+  {
+   "key": "general_aerobic",
+   "name": "General aerobic",
+   "sport": "run",
+   "color": "#E3F2FD",
+   "quality": false,
+   "default_zone": "ga_cap",
+   "speed_type": "ga_speed"
+  },
+  {
+   "key": "hill_repeats",
+   "name": "Hill repeats",
+   "sport": "run",
+   "color": "#BCAAA4",
+   "quality": true,
+   "default_zone": "ga_cap",
+   "main_kinds": [
+    "Hill repeats"
+   ]
+  },
+  {
+   "key": "lactate_threshold",
+   "name": "Lactate threshold",
+   "sport": "run",
+   "color": "#FFCC80",
+   "quality": true,
+   "default_zone": "ga_cap",
+   "main_kinds": [
+    "Tempo"
+   ]
+  },
+  {
+   "key": "long_run",
+   "name": "Long run",
+   "sport": "run",
+   "color": "#64B5F6",
+   "quality": true,
+   "default_zone": "end_cap"
+  },
+  {
+   "key": "marathon_pace_run",
+   "name": "Marathon-pace run",
+   "sport": "run",
+   "color": "#AED581",
+   "quality": true,
+   "default_zone": "ga_cap",
+   "main_kinds": [
+    "Race pace"
+   ]
+  },
+  {
+   "key": "medium_long_run",
+   "name": "Medium-long run",
+   "sport": "run",
+   "color": "#BBDEFB",
+   "quality": true,
+   "default_zone": "end_cap"
+  },
+  {
+   "key": "progression_long_run",
+   "name": "Progression long run",
+   "sport": "run",
+   "color": "#80CBC4",
+   "quality": true,
+   "default_zone": "easy_pace",
+   "main_kinds": [
+    "Tempo"
+   ]
+  },
+  {
+   "key": "race_pace_speed",
+   "name": "Race pace + speed",
+   "sport": "run",
+   "color": "#FFF176",
+   "quality": true,
+   "default_zone": "ga_cap",
+   "main_kinds": [
+    "Race pace"
+   ]
+  },
+  {
+   "key": "race_time_trial",
+   "name": "Race / time trial",
+   "sport": "run",
+   "color": "#CE93D8",
+   "quality": true,
+   "default_zone": "ga_cap",
+   "main_kinds": [
+    "Race"
+   ]
+  },
+  {
+   "key": "recovery",
+   "name": "Recovery",
+   "sport": "run",
+   "color": "#DCEDC8",
+   "quality": false,
+   "default_zone": "rec_cap",
+   "speed_type": "recovery_speed"
+  },
+  {
+   "key": "recovery_speed",
+   "name": "Recovery + speed",
+   "sport": "run",
+   "color": "#FFECB3",
+   "quality": false,
+   "default_zone": null
+  },
+  {
+   "key": "vo2max",
+   "name": "VO2max",
+   "sport": "run",
+   "color": "#EF9A9A",
+   "quality": true,
+   "default_zone": "ga_cap",
+   "main_kinds": [
+    "VO2max"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "id": "set_5k_pace_reps",
+   "name": "5K pace reps",
+   "sport": "run",
+   "kind": "Race pace",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "m",
+     "target": "5k_pace",
+     "note": "{length} at 5K pace",
+     "recovery": {
+      "by": "% of rep",
+      "pct": 80,
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_hill_repeats",
+   "name": "Hill repeats",
+   "sport": "run",
+   "kind": "Hill repeats",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "s",
+     "target": "hill_effort",
+     "note": "{length} uphill, strong but even",
+     "recovery": {
+      "by": "Lap button",
+      "lap_km": 0.2,
+      "note": "Jog down, then press lap"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_hill_sprints",
+   "name": "Hill sprints",
+   "sport": "run",
+   "kind": "Hill sprints",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": false,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": 8,
+     "length": 10,
+     "unit": "s",
+     "target": "hill_sprint",
+     "note": "Short hill sprint, almost flat out",
+     "recovery": {
+      "by": "Lap button",
+      "lap_km": 0.06,
+      "note": "Walk down, press lap when ready"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_hmp_block",
+   "name": "HMP block",
+   "sport": "run",
+   "kind": "Race pace",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": false,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "km",
+     "target": "hmp",
+     "note": "At half-marathon pace",
+     "recovery": null
+    }
+   ]
+  },
+  {
+   "id": "set_mp_block",
+   "name": "MP block",
+   "sport": "run",
+   "kind": "Race pace",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": false,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "km",
+     "target": "mp",
+     "note": "At marathon pace",
+     "recovery": null
+    }
+   ]
+  },
+  {
+   "id": "set_race",
+   "name": "Race",
+   "sport": "run",
+   "kind": "Race",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": false,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "km",
+     "target": "race",
+     "note": "Race: start calmly, finish strong",
+     "recovery": null
+    }
+   ]
+  },
+  {
+   "id": "set_strides",
+   "name": "Strides",
+   "sport": "run",
+   "kind": "Strides",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": false,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": 4,
+     "length": 100,
+     "unit": "m",
+     "target": "stride",
+     "note": "Stride: quick and loose",
+     "recovery": {
+      "by": "Distance",
+      "km": 0.1,
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_t_10_10_5",
+   "name": "T 10+10+5",
+   "sport": "run",
+   "kind": "Tempo",
+   "pattern": false,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": 2,
+     "length": 10,
+     "unit": "min",
+     "target": "lt_pace",
+     "note": "Tempo: comfortably hard",
+     "recovery": {
+      "by": "Time",
+      "time": "2:30",
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    },
+    {
+     "reps": 1,
+     "length": 5,
+     "unit": "min",
+     "target": "lt_pace",
+     "note": "Tempo: comfortably hard",
+     "recovery": null
+    }
+   ]
+  },
+  {
+   "id": "set_t_16_8",
+   "name": "T 16+8",
+   "sport": "run",
+   "kind": "Tempo",
+   "pattern": false,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": 1,
+     "length": 16,
+     "unit": "min",
+     "target": "lt_pace",
+     "note": "Tempo: comfortably hard",
+     "recovery": {
+      "by": "Time",
+      "time": "3:30",
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    },
+    {
+     "reps": 1,
+     "length": 8,
+     "unit": "min",
+     "target": "lt_pace",
+     "note": "Tempo: comfortably hard",
+     "recovery": null
+    }
+   ]
+  },
+  {
+   "id": "set_tempo",
+   "name": "Tempo",
+   "sport": "run",
+   "kind": "Tempo",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "min",
+     "target": "lt_pace",
+     "note": "Tempo: comfortably hard",
+     "recovery": {
+      "by": "% of rep",
+      "pct": 20,
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_tempo_finish",
+   "name": "Tempo finish",
+   "sport": "run",
+   "kind": "Tempo",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": false,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "km",
+     "target": "lt_pace",
+     "note": "Finish at LT pace",
+     "recovery": null
+    }
+   ]
+  },
+  {
+   "id": "set_v_2x_1000_600_400",
+   "name": "V 2×(1000-600-400)",
+   "sport": "run",
+   "kind": "VO2max",
+   "pattern": false,
+   "sets": 2,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": 1,
+     "length": 1000,
+     "unit": "m",
+     "target": "vo2_pace",
+     "note": "1,000 m at 3K-5K pace",
+     "recovery": {
+      "by": "Time",
+      "time": "2:45",
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    },
+    {
+     "reps": 1,
+     "length": 600,
+     "unit": "m",
+     "target": "vo2_pace",
+     "note": "600 m at 3K-5K pace",
+     "recovery": {
+      "by": "Time",
+      "time": "1:45",
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    },
+    {
+     "reps": 1,
+     "length": 400,
+     "unit": "m",
+     "target": "vo2_pace",
+     "note": "400 m at 3K-5K pace",
+     "recovery": {
+      "by": "Time",
+      "time": "1:45",
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_v_6x2_min_uphill",
+   "name": "V 6×2 min uphill",
+   "sport": "run",
+   "kind": "VO2max",
+   "pattern": false,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": "6×2 min uphill",
+   "segments": [
+    {
+     "reps": 6,
+     "length": 2,
+     "unit": "min",
+     "target": "hill_effort",
+     "note": "2 min uphill, hard but even",
+     "recovery": {
+      "by": "Lap button",
+      "lap_km": 0.35,
+      "note": "Jog down, then press lap"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_vo2_reps",
+   "name": "VO2 reps",
+   "sport": "run",
+   "kind": "VO2max",
+   "pattern": true,
+   "sets": 1,
+   "skip_last_recovery": true,
+   "between_sets": null,
+   "name_override": null,
+   "segments": [
+    {
+     "reps": null,
+     "length": null,
+     "unit": "m",
+     "target": "vo2_pace",
+     "note": "{length} at 3K-5K pace",
+     "recovery": {
+      "by": "% of rep",
+      "pct": 75,
+      "target": "jog",
+      "note": "Easy jog"
+     }
+    }
+   ]
+  }
+ ],
+ "workouts": [
+  {
+   "id": "wo_end",
+   "name": "END",
+   "sport": "run",
+   "type": "endurance",
+   "name_pattern": "Endurance{extras} · {km} km",
+   "description": "Endurance run at a pace you can talk at.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Distance",
+     "km": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "step",
+     "type": "Run",
+     "ends": "Fill",
+     "share": 1,
+     "target": "end_cap",
+     "note": "Steady, under the cap"
+    },
+    {
+     "id": "b5",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Distance",
+     "km": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_ga",
+   "name": "GA",
+   "sport": "run",
+   "type": "general_aerobic",
+   "name_pattern": "GA{extras} · {km} km",
+   "description": "Everyday run. Stay under the cap.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Distance",
+     "km": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "step",
+     "type": "Run",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Easy and even, under the cap"
+    },
+    {
+     "id": "b5",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Distance",
+     "km": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_goal_m",
+   "name": "GOAL-M",
+   "sport": "run",
+   "type": "race_time_trial",
+   "name_pattern": "Goal {main} · {km} km",
+   "description": "The goal marathon. The start line is the warm-up.",
+   "fill_min_km": 0,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "set",
+     "set": "set_race",
+     "params": {
+      "length": 42.2
+     },
+     "main": true
+    },
+    {
+     "id": "b3",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_hills",
+   "name": "HILLS",
+   "sport": "run",
+   "type": "hill_repeats",
+   "name_pattern": "Hills {main}{extras} · {km} km",
+   "description": "Uphill reps with an easy jog down.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b3",
+     "kind": "set",
+     "set": "set_hill_repeats",
+     "params": {
+      "reps": 7,
+      "length": 60
+     },
+     "main": true
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_long",
+   "name": "LONG",
+   "sport": "run",
+   "type": "long_run",
+   "name_pattern": "Long run{extras} · {km} km",
+   "description": "The long run of the week. Eat and drink on the way.",
+   "fill_min_km": null,
+   "halfway": true,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Distance",
+     "km": 2,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "step",
+     "type": "Run",
+     "ends": "Fill",
+     "share": 1,
+     "target": "end_cap",
+     "note": "Steady, under the cap"
+    },
+    {
+     "id": "b5",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Distance",
+     "km": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_mlr",
+   "name": "MLR",
+   "sport": "run",
+   "type": "medium_long_run",
+   "name_pattern": "Medium-long{extras} · {km} km",
+   "description": "A longer midweek run.",
+   "fill_min_km": null,
+   "halfway": true,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Distance",
+     "km": 2,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "step",
+     "type": "Run",
+     "ends": "Fill",
+     "share": 1,
+     "target": "end_cap",
+     "note": "Steady, under the cap"
+    },
+    {
+     "id": "b5",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Distance",
+     "km": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_mp",
+   "name": "MP",
+   "sport": "run",
+   "type": "marathon_pace_run",
+   "name_pattern": "MP run {main}{extras} · {km} km",
+   "description": "Easy, then marathon pace, then easy.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b3",
+     "kind": "set",
+     "set": "set_mp_block",
+     "params": {
+      "length": 10
+     },
+     "main": true
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_prog",
+   "name": "PROG",
+   "sport": "run",
+   "type": "progression_long_run",
+   "name_pattern": "Progression{extras} · {km} km, last {main} @ LT",
+   "description": "A long run that gets quicker in stages.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Progression",
+     "ends": "Fill",
+     "share": 1,
+     "target": "easy_pace",
+     "progress_to": "lt_pace",
+     "note": "A little quicker than the stage before"
+    },
+    {
+     "id": "b2",
+     "kind": "set",
+     "set": "set_tempo_finish",
+     "params": {
+      "length": 4
+     },
+     "main": true
+    }
+   ]
+  },
+  {
+   "id": "wo_race",
+   "name": "RACE",
+   "sport": "run",
+   "type": "race_time_trial",
+   "name_pattern": "Race {main}{extras} · {km} km",
+   "description": "Race day: warm up, race, cool down.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "set",
+     "set": "set_strides",
+     "params": {
+      "sets": 1,
+      "reps": 4,
+      "length": 100,
+      "unit": "m",
+      "recovery_km": 0.1
+     }
+    },
+    {
+     "id": "b3",
+     "kind": "set",
+     "set": "set_race",
+     "params": {
+      "length": 10
+     },
+     "main": true
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_rec",
+   "name": "REC",
+   "sport": "run",
+   "type": "recovery",
+   "name_pattern": "Recovery{extras} · {km} km",
+   "description": "A short, slow run.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Run",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow, under the cap"
+    }
+   ]
+  },
+  {
+   "id": "wo_rp_speed",
+   "name": "RP-SPEED",
+   "sport": "run",
+   "type": "race_pace_speed",
+   "name_pattern": "Race pace + speed {main}{extras} · {km} km",
+   "description": "A few strides and a taste of race pace.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 2,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "set",
+     "set": "set_strides",
+     "params": {
+      "sets": 1,
+      "reps": 4,
+      "length": 100,
+      "unit": "m",
+      "recovery_km": 0.1
+     }
+    },
+    {
+     "id": "b3",
+     "kind": "set",
+     "set": "set_5k_pace_reps",
+     "params": {
+      "length": 1000
+     },
+     "main": true
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_tempo",
+   "name": "TEMPO",
+   "sport": "run",
+   "type": "lactate_threshold",
+   "name_pattern": "Tempo {main}{extras} · {km} km",
+   "description": "Tempo at LT pace, the same from start to end.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b3",
+     "kind": "set",
+     "set": "set_tempo",
+     "params": {
+      "length": 18
+     },
+     "main": true
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_tt_3k",
+   "name": "TT-3K",
+   "sport": "run",
+   "type": "race_time_trial",
+   "name_pattern": "3K time trial{extras} · {km} km",
+   "description": "3 km alone against the clock.",
+   "fill_min_km": null,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "set",
+     "set": "set_strides",
+     "params": {
+      "sets": 1,
+      "reps": 4,
+      "length": 100,
+      "unit": "m",
+      "recovery_km": 0.1
+     }
+    },
+    {
+     "id": "b3",
+     "kind": "step",
+     "type": "Interval",
+     "ends": "Distance",
+     "km": 3,
+     "target": "3k_effort",
+     "note": "Even pace, then all you have left"
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  },
+  {
+   "id": "wo_vo2",
+   "name": "VO2",
+   "sport": "run",
+   "type": "vo2max",
+   "name_pattern": "VO2 {main}{extras} · {km} km",
+   "description": "Hard reps at 3K-5K pace. The last as quick as the first.",
+   "fill_min_km": 1,
+   "halfway": false,
+   "blocks": [
+    {
+     "id": "b1",
+     "kind": "step",
+     "type": "Warm-up",
+     "ends": "Fill",
+     "share": 1,
+     "target": "ga_cap",
+     "note": "Start slowly"
+    },
+    {
+     "id": "b2",
+     "kind": "set",
+     "set": "set_strides",
+     "params": {
+      "sets": 1,
+      "reps": 4,
+      "length": 100,
+      "unit": "m",
+      "recovery_km": 0.1
+     }
+    },
+    {
+     "id": "b3",
+     "kind": "set",
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 5,
+      "length": 1000
+     },
+     "main": true
+    },
+    {
+     "id": "b4",
+     "kind": "step",
+     "type": "Cool-down",
+     "ends": "Fill",
+     "share": 1,
+     "target": "rec_cap",
+     "note": "Slow down gently"
+    }
+   ]
+  }
+ ],
+ "plans": [
+  {
+   "id": "plan_base",
+   "name": "Base and 10K",
+   "sport": "run",
+   "weeks": 15,
+   "anchor": "race",
+   "days": [
+    {
+     "id": "pd_fed6cfad",
+     "week": 1,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 4.5
+    },
+    {
+     "id": "pd_d1a22393",
+     "week": 1,
+     "weekday": "Wed",
+     "workout": "wo_rec",
+     "km": 5.5,
+     "note": "Back to a routine: keep it short."
+    },
+    {
+     "id": "pd_a66bbf21",
+     "week": 1,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 7
+    },
+    {
+     "id": "pd_b0606438",
+     "week": 2,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 5,
+     "strength": "A"
+    },
+    {
+     "id": "pd_c5c76a86",
+     "week": 2,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 6.5
+    },
+    {
+     "id": "pd_6bb110af",
+     "week": 2,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 4.5,
+     "strength": "A"
+    },
+    {
+     "id": "pd_cd291d72",
+     "week": 2,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 9
+    },
+    {
+     "id": "pd_2c205e31",
+     "week": 3,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 5.5,
+     "strength": "A"
+    },
+    {
+     "id": "pd_fa5778ad",
+     "week": 3,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 7.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_07a2dbe0",
+     "week": 3,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 6,
+     "strength": "A"
+    },
+    {
+     "id": "pd_053c02cd",
+     "week": 3,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 10.5
+    },
+    {
+     "id": "pd_62881a72",
+     "week": 4,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6,
+     "strength": "A"
+    },
+    {
+     "id": "pd_94f15f0c",
+     "week": 4,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 8.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_hill_sprints",
+        "params": {
+         "sets": 1,
+         "reps": 8,
+         "length": 10,
+         "unit": "s",
+         "recovery_lap_km": 0.06
+        }
+       }
+      },
+      {
+       "after": "b2",
+       "block": {
+        "id": "d2",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ],
+     "note": "First hill sprints: hold back a little."
+    },
+    {
+     "id": "pd_513c9e18",
+     "week": 4,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 6.5,
+     "strength": "A"
+    },
+    {
+     "id": "pd_77fa2cbb",
+     "week": 4,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 11.5
+    },
+    {
+     "id": "pd_83e09902",
+     "week": 5,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6,
+     "strength": "B"
+    },
+    {
+     "id": "pd_fa8de2be",
+     "week": 5,
+     "weekday": "Wed",
+     "workout": "wo_vo2",
+     "km": 10.5,
+     "overrides": {
+      "b3": {
+       "set": "set_vo2_reps",
+       "params": {
+        "reps": 5,
+        "length": 800
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_58af894d",
+     "week": 5,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 7,
+     "strength": "B"
+    },
+    {
+     "id": "pd_cb37bef1",
+     "week": 5,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 13
+    },
+    {
+     "id": "pd_bc6df3c1",
+     "week": 6,
+     "weekday": "Mon",
+     "workout": "wo_ga",
+     "km": 7.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ],
+     "strength": "B"
+    },
+    {
+     "id": "pd_558ca084",
+     "week": 6,
+     "weekday": "Wed",
+     "workout": "wo_tempo",
+     "km": 10.5,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "reps": 3,
+        "length": 7
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_4f5f0197",
+     "week": 6,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 6.5,
+     "strength": "B"
+    },
+    {
+     "id": "pd_1a4d4b5a",
+     "week": 6,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 12
+    },
+    {
+     "id": "pd_fec0de20",
+     "week": 7,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_00b7b213",
+     "week": 7,
+     "weekday": "Wed",
+     "workout": "wo_rp_speed",
+     "km": 8.5
+    },
+    {
+     "id": "pd_e91bbd51",
+     "week": 7,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 4,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 4,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_a7a35de5",
+     "week": 7,
+     "weekday": "Sat",
+     "workout": "wo_race",
+     "km": 15,
+     "note": "The 10K.",
+     "race": "final"
+    },
+    {
+     "id": "pd_efe5e786",
+     "week": 8,
+     "weekday": "Wed",
+     "workout": "wo_rec",
+     "km": 5
+    },
+    {
+     "id": "pd_723a851b",
+     "week": 8,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_25a05c3e",
+     "week": 8,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 9.5
+    },
+    {
+     "id": "pd_f9f44238",
+     "week": 9,
+     "weekday": "Mon",
+     "workout": "wo_ga",
+     "km": 7,
+     "strength": "C"
+    },
+    {
+     "id": "pd_81e010e7",
+     "week": 9,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 9,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 2,
+         "reps": 4,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1,
+         "between_sets": "3:00"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_5b58a24d",
+     "week": 9,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 6,
+     "strength": "C"
+    },
+    {
+     "id": "pd_90f76e8d",
+     "week": 9,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 12.5
+    },
+    {
+     "id": "pd_797def91",
+     "week": 10,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6,
+     "strength": "C"
+    },
+    {
+     "id": "pd_87046307",
+     "week": 10,
+     "weekday": "Wed",
+     "workout": "wo_hills",
+     "km": 9.5
+    },
+    {
+     "id": "pd_25a531be",
+     "week": 10,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 7.5,
+     "strength": "C"
+    },
+    {
+     "id": "pd_d3795bdf",
+     "week": 10,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 14.5
+    },
+    {
+     "id": "pd_8be77a9f",
+     "week": 11,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 5.5,
+     "strength": "Light",
+     "note": "A quiet week: skip a run if the days are full."
+    },
+    {
+     "id": "pd_311f1010",
+     "week": 11,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 8
+    },
+    {
+     "id": "pd_37aaeadf",
+     "week": 11,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 11
+    },
+    {
+     "id": "pd_f8d6a187",
+     "week": 12,
+     "weekday": "Mon",
+     "workout": "wo_ga",
+     "km": 7.5,
+     "strength": "C"
+    },
+    {
+     "id": "pd_abb8ab47",
+     "week": 12,
+     "weekday": "Wed",
+     "workout": "wo_tempo",
+     "km": 10,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "reps": 2,
+        "length": 11
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_840bb771",
+     "week": 12,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 6.5,
+     "strength": "C"
+    },
+    {
+     "id": "pd_c89b1797",
+     "week": 12,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 15.5
+    },
+    {
+     "id": "pd_07ae29c1",
+     "week": 13,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7,
+     "strength": "C"
+    },
+    {
+     "id": "pd_40818752",
+     "week": 13,
+     "weekday": "Wed",
+     "workout": "wo_hills",
+     "km": 10.5,
+     "overrides": {
+      "b3": {
+       "set": "set_hill_repeats",
+       "params": {
+        "reps": 9,
+        "length": 60
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_556c22bc",
+     "week": 13,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 8,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ],
+     "strength": "C"
+    },
+    {
+     "id": "pd_fd318077",
+     "week": 13,
+     "weekday": "Sat",
+     "workout": "wo_tt_3k",
+     "km": 11,
+     "note": "See where you are, then look at the paces."
+    },
+    {
+     "id": "pd_44947430",
+     "week": 14,
+     "weekday": "Mon",
+     "workout": "wo_ga",
+     "km": 8,
+     "strength": "C"
+    },
+    {
+     "id": "pd_1627f7e8",
+     "week": 14,
+     "weekday": "Wed",
+     "workout": "wo_vo2",
+     "km": 11.5,
+     "overrides": {
+      "b3": {
+       "set": "set_v_6x2_min_uphill"
+      }
+     }
+    },
+    {
+     "id": "pd_f62395ef",
+     "week": 14,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 7,
+     "strength": "C"
+    },
+    {
+     "id": "pd_a09d7f59",
+     "week": 14,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 16
+    },
+    {
+     "id": "pd_4534b430",
+     "week": 15,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_c91cb09a",
+     "week": 15,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 8.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ],
+     "strength": "C",
+     "note": "Lighter week before the half plan."
+    },
+    {
+     "id": "pd_b5cf5f60",
+     "week": 15,
+     "weekday": "Sat",
+     "workout": "wo_end",
+     "km": 12
+    }
+   ],
+   "week_labels": [
+    "Base 1",
+    "Base 2",
+    "Base 3",
+    "Base 4",
+    "10K 1",
+    "10K 2",
+    "10K race week",
+    "Winter 1",
+    "Winter 2",
+    "Winter 3",
+    "Winter 4",
+    "Winter 5",
+    "Winter 6",
+    "Winter 7",
+    "Winter 8"
+   ],
+   "week_phases": [
+    "Base",
+    "Base",
+    "Base",
+    "Base",
+    "10K block",
+    "10K block",
+    "10K block",
+    "Winter",
+    "Winter",
+    "Winter",
+    "Winter",
+    "Winter",
+    "Winter",
+    "Winter",
+    "Winter"
+   ],
+   "phase": "Base",
+   "notes": null
+  },
+  {
+   "id": "plan_half_11w",
+   "name": "Half in 11 weeks",
+   "sport": "run",
+   "weeks": 13,
+   "anchor": "race",
+   "days": [
+    {
+     "id": "pd_1e09355c",
+     "week": 1,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_b3427644",
+     "week": 1,
+     "weekday": "Wed",
+     "workout": "wo_tempo",
+     "km": 11,
+     "overrides": {
+      "b3": {
+       "set": "set_t_10_10_5"
+      }
+     }
+    },
+    {
+     "id": "pd_4779072a",
+     "week": 1,
+     "weekday": "Fri",
+     "workout": "wo_ga",
+     "km": 8.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 8,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_46543750",
+     "week": 1,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 14.5
+    },
+    {
+     "id": "pd_8374d743",
+     "week": 2,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_00a4c635",
+     "week": 2,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 10.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 2,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1,
+         "between_sets": "3:00"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_24851240",
+     "week": 2,
+     "weekday": "Fri",
+     "workout": "wo_tempo",
+     "km": 11.5,
+     "overrides": {
+      "b3": {
+       "set": "set_t_16_8"
+      }
+     }
+    },
+    {
+     "id": "pd_8ee470e3",
+     "week": 2,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 15
+    },
+    {
+     "id": "pd_e9d81fb9",
+     "week": 3,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_4a00d3a1",
+     "week": 3,
+     "weekday": "Wed",
+     "workout": "wo_vo2",
+     "km": 12,
+     "overrides": {
+      "b3": {
+       "set": "set_vo2_reps",
+       "params": {
+        "reps": 6,
+        "length": 800
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_c346bebc",
+     "week": 3,
+     "weekday": "Fri",
+     "workout": "wo_ga",
+     "km": 9
+    },
+    {
+     "id": "pd_dc5e6a0d",
+     "week": 3,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 17
+    },
+    {
+     "id": "pd_c00cc467",
+     "week": 4,
+     "weekday": "Mon",
+     "workout": "wo_ga",
+     "km": 8.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_70292bcc",
+     "week": 4,
+     "weekday": "Wed",
+     "workout": "wo_tempo",
+     "km": 12.5,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "reps": 2,
+        "length": 15
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_86972f41",
+     "week": 4,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_762e4c04",
+     "week": 4,
+     "weekday": "Sun",
+     "workout": "wo_prog",
+     "km": 16.5
+    },
+    {
+     "id": "pd_4d617ef1",
+     "week": 5,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 9.5
+    },
+    {
+     "id": "pd_e59a7948",
+     "week": 5,
+     "weekday": "Fri",
+     "workout": "wo_ga",
+     "km": 8
+    },
+    {
+     "id": "pd_b550a4fe",
+     "week": 5,
+     "weekday": "Sun",
+     "workout": "wo_ga",
+     "km": 13
+    },
+    {
+     "id": "pd_993ff0d8",
+     "week": 6,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_b963aa1e",
+     "week": 6,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 10.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_ba126a94",
+     "week": 6,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 4.5,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 4,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_514fff8d",
+     "week": 6,
+     "weekday": "Sat",
+     "workout": "wo_race",
+     "km": 11,
+     "overrides": {
+      "b3": {
+       "set": "set_race",
+       "params": {
+        "length": 5
+       }
+      }
+     },
+     "note": "A tune-up race: any distance near this one will do.",
+     "race": "tune_up"
+    },
+    {
+     "id": "pd_740716c3",
+     "week": 6,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 14.5
+    },
+    {
+     "id": "pd_8e74b28f",
+     "week": 7,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_ce29d3b4",
+     "week": 7,
+     "weekday": "Wed",
+     "workout": "wo_tempo",
+     "km": 13,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "length": 32
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_6538396f",
+     "week": 7,
+     "weekday": "Fri",
+     "workout": "wo_ga",
+     "km": 10
+    },
+    {
+     "id": "pd_630d69c1",
+     "week": 7,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 19.5
+    },
+    {
+     "id": "pd_9444afa6",
+     "week": 8,
+     "weekday": "Mon",
+     "workout": "wo_ga",
+     "km": 9,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_hill_sprints",
+        "params": {
+         "sets": 1,
+         "reps": 8,
+         "length": 10,
+         "unit": "s",
+         "recovery_lap_km": 0.06
+        }
+       }
+      },
+      {
+       "after": "b2",
+       "block": {
+        "id": "d2",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_380423df",
+     "week": 8,
+     "weekday": "Wed",
+     "workout": "wo_vo2",
+     "km": 13.5,
+     "overrides": {
+      "b3": {
+       "set": "set_v_2x_1000_600_400"
+      }
+     }
+    },
+    {
+     "id": "pd_d3e64999",
+     "week": 8,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 7.5
+    },
+    {
+     "id": "pd_c5ac7b45",
+     "week": 8,
+     "weekday": "Sun",
+     "workout": "wo_prog",
+     "km": 18.5,
+     "overrides": {
+      "b2": {
+       "set": "set_tempo_finish",
+       "params": {
+        "length": 6
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_ccae0431",
+     "week": 9,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_a8c82a42",
+     "week": 9,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 11
+    },
+    {
+     "id": "pd_39dda9c3",
+     "week": 9,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 5.5,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 4,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_cbca4f43",
+     "week": 9,
+     "weekday": "Sat",
+     "workout": "wo_race",
+     "km": 15.5,
+     "note": "A tune-up race: any distance near this one will do.",
+     "race": "tune_up"
+    },
+    {
+     "id": "pd_a43b6439",
+     "week": 9,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 15
+    },
+    {
+     "id": "pd_0cdcbe85",
+     "week": 10,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_f721177e",
+     "week": 10,
+     "weekday": "Wed",
+     "workout": "wo_vo2",
+     "km": 12.5
+    },
+    {
+     "id": "pd_05e07703",
+     "week": 10,
+     "weekday": "Fri",
+     "workout": "wo_ga",
+     "km": 8.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 2,
+         "reps": 4,
+         "length": 120,
+         "unit": "m",
+         "recovery_km": 0.1,
+         "between_sets": "3:00"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_3b6c38de",
+     "week": 10,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 15.5
+    },
+    {
+     "id": "pd_7815c0a8",
+     "week": 11,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 5.5
+    },
+    {
+     "id": "pd_0b0712f7",
+     "week": 11,
+     "weekday": "Wed",
+     "workout": "wo_rp_speed",
+     "km": 9.5,
+     "overrides": {
+      "b3": {
+       "set": "set_hmp_block",
+       "params": {
+        "length": 2.5
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_cb15924f",
+     "week": 11,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 5.5
+    },
+    {
+     "id": "pd_4f3a2824",
+     "week": 11,
+     "weekday": "Sat",
+     "workout": "wo_rec",
+     "km": 4,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 4,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_999bf66a",
+     "week": 11,
+     "weekday": "Sun",
+     "workout": "wo_race",
+     "km": 25,
+     "overrides": {
+      "b3": {
+       "set": "set_race",
+       "params": {
+        "length": 21.1
+       }
+      }
+     },
+     "note": "The half marathon.",
+     "race": "final"
+    },
+    {
+     "id": "pd_d47286bb",
+     "week": 12,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 4
+    },
+    {
+     "id": "pd_05a0fb1b",
+     "week": 12,
+     "weekday": "Wed",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_1b960a15",
+     "week": 12,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 7.5
+    },
+    {
+     "id": "pd_e506fdbb",
+     "week": 12,
+     "weekday": "Sun",
+     "workout": "wo_ga",
+     "km": 11
+    },
+    {
+     "id": "pd_f1db75d5",
+     "week": 13,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_037ec426",
+     "week": 13,
+     "weekday": "Wed",
+     "workout": "wo_ga",
+     "km": 9,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_9bb60e1f",
+     "week": 13,
+     "weekday": "Fri",
+     "workout": "wo_ga",
+     "km": 10
+    },
+    {
+     "id": "pd_96bc3566",
+     "week": 13,
+     "weekday": "Sun",
+     "workout": "wo_end",
+     "km": 13.5
+    }
+   ],
+   "week_labels": [
+    "Half 1",
+    "Half 2",
+    "Half 3",
+    "Half 4",
+    "Half 5 (easy)",
+    "Half 6",
+    "Half 7",
+    "Half 8",
+    "Half 9",
+    "Half 10",
+    "Half race week",
+    "Half recovery",
+    "Half to marathon"
+   ],
+   "phase": "Half plan",
+   "notes": null
+  },
+  {
+   "id": "plan_marathon_16w",
+   "name": "Marathon in 16 weeks",
+   "sport": "run",
+   "weeks": 16,
+   "anchor": "race",
+   "days": [
+    {
+     "id": "pd_cf2d10e0",
+     "week": 1,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_7151461b",
+     "week": 1,
+     "weekday": "Tue",
+     "workout": "wo_tempo",
+     "km": 11.5
+    },
+    {
+     "id": "pd_81a60483",
+     "week": 1,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 11
+    },
+    {
+     "id": "pd_ee9edb8c",
+     "week": 1,
+     "weekday": "Sun",
+     "workout": "wo_mlr",
+     "km": 17.5
+    },
+    {
+     "id": "pd_4ce1216f",
+     "week": 2,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_04a4171b",
+     "week": 2,
+     "weekday": "Tue",
+     "workout": "wo_ga",
+     "km": 10.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_hill_sprints",
+        "params": {
+         "sets": 1,
+         "reps": 8,
+         "length": 10,
+         "unit": "s",
+         "recovery_lap_km": 0.06
+        }
+       }
+      },
+      {
+       "after": "b2",
+       "block": {
+        "id": "d2",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_b199d765",
+     "week": 2,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 12
+    },
+    {
+     "id": "pd_3e09e69b",
+     "week": 2,
+     "weekday": "Sun",
+     "workout": "wo_mp",
+     "km": 18
+    },
+    {
+     "id": "pd_84d9763e",
+     "week": 3,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_2c8a65c5",
+     "week": 3,
+     "weekday": "Tue",
+     "workout": "wo_vo2",
+     "km": 12.5,
+     "overrides": {
+      "b3": {
+       "set": "set_vo2_reps",
+       "params": {
+        "reps": 6,
+        "length": 800
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_e106f3c0",
+     "week": 3,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 15.5
+    },
+    {
+     "id": "pd_54fa0098",
+     "week": 3,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 21.5
+    },
+    {
+     "id": "pd_c77fbe20",
+     "week": 4,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_fc078b7d",
+     "week": 4,
+     "weekday": "Tue",
+     "workout": "wo_ga",
+     "km": 9.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 8,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_7ded8e25",
+     "week": 4,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 11.5
+    },
+    {
+     "id": "pd_3322a8c2",
+     "week": 4,
+     "weekday": "Sun",
+     "workout": "wo_mlr",
+     "km": 16.5
+    },
+    {
+     "id": "pd_b75f709a",
+     "week": 5,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7.5
+    },
+    {
+     "id": "pd_e2bf741a",
+     "week": 5,
+     "weekday": "Tue",
+     "workout": "wo_tempo",
+     "km": 13.5,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "reps": 2,
+        "length": 15
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_18642731",
+     "week": 5,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 16.5
+    },
+    {
+     "id": "pd_380a3f6b",
+     "week": 5,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 24
+    },
+    {
+     "id": "pd_380d3125",
+     "week": 6,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_29ae6eb6",
+     "week": 6,
+     "weekday": "Tue",
+     "workout": "wo_ga",
+     "km": 11,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 2,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1,
+         "between_sets": "3:00"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_064bbb61",
+     "week": 6,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 17.5
+    },
+    {
+     "id": "pd_c6a6f7af",
+     "week": 6,
+     "weekday": "Sat",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_d2d11747",
+     "week": 6,
+     "weekday": "Sun",
+     "workout": "wo_mp",
+     "km": 21,
+     "overrides": {
+      "b3": {
+       "set": "set_mp_block",
+       "params": {
+        "length": 14
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_db1434ef",
+     "week": 7,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 8
+    },
+    {
+     "id": "pd_b224ad0f",
+     "week": 7,
+     "weekday": "Tue",
+     "workout": "wo_vo2",
+     "km": 13.5
+    },
+    {
+     "id": "pd_0993684d",
+     "week": 7,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 17
+    },
+    {
+     "id": "pd_2be3ae2d",
+     "week": 7,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 9,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_cc301434",
+     "week": 7,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 26.5
+    },
+    {
+     "id": "pd_8f2e7235",
+     "week": 8,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_aee8bc80",
+     "week": 8,
+     "weekday": "Tue",
+     "workout": "wo_ga",
+     "km": 10
+    },
+    {
+     "id": "pd_72905fa7",
+     "week": 8,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 12.5
+    },
+    {
+     "id": "pd_9d0f7155",
+     "week": 8,
+     "weekday": "Sun",
+     "workout": "wo_mlr",
+     "km": 18.5
+    },
+    {
+     "id": "pd_a17f14d2",
+     "week": 9,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7.5
+    },
+    {
+     "id": "pd_5a3eb5a5",
+     "week": 9,
+     "weekday": "Tue",
+     "workout": "wo_tempo",
+     "km": 14.5,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "length": 34
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_8d33709d",
+     "week": 9,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 17
+    },
+    {
+     "id": "pd_98c39fb6",
+     "week": 9,
+     "weekday": "Sat",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_a5b389af",
+     "week": 9,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 28.5
+    },
+    {
+     "id": "pd_ef077e2f",
+     "week": 10,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_8ca910b2",
+     "week": 10,
+     "weekday": "Tue",
+     "workout": "wo_vo2",
+     "km": 11.5,
+     "overrides": {
+      "b3": {
+       "set": "set_vo2_reps",
+       "params": {
+        "reps": 7,
+        "length": 500
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_34869916",
+     "week": 10,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 8,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_874d4a34",
+     "week": 10,
+     "weekday": "Sat",
+     "workout": "wo_race",
+     "km": 15,
+     "note": "A tune-up race: any distance near this one will do.",
+     "race": "tune_up"
+    },
+    {
+     "id": "pd_aab86545",
+     "week": 10,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 23.5
+    },
+    {
+     "id": "pd_7151690c",
+     "week": 11,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 8
+    },
+    {
+     "id": "pd_530f3047",
+     "week": 11,
+     "weekday": "Tue",
+     "workout": "wo_ga",
+     "km": 12
+    },
+    {
+     "id": "pd_3c73f1be",
+     "week": 11,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 18.5
+    },
+    {
+     "id": "pd_f7a92c64",
+     "week": 11,
+     "weekday": "Sat",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_1715469a",
+     "week": 11,
+     "weekday": "Sun",
+     "workout": "wo_mp",
+     "km": 24.5,
+     "overrides": {
+      "b3": {
+       "set": "set_mp_block",
+       "params": {
+        "length": 18
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_8b367d73",
+     "week": 12,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_99009027",
+     "week": 12,
+     "weekday": "Tue",
+     "workout": "wo_tempo",
+     "km": 15,
+     "overrides": {
+      "b3": {
+       "set": "set_tempo",
+       "params": {
+        "reps": 3,
+        "length": 12
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_0f0b2376",
+     "week": 12,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 16.5
+    },
+    {
+     "id": "pd_9837df02",
+     "week": 12,
+     "weekday": "Sat",
+     "workout": "wo_ga",
+     "km": 9.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_653229b6",
+     "week": 12,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 30.5
+    },
+    {
+     "id": "pd_0ec359ec",
+     "week": 13,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_b79b8437",
+     "week": 13,
+     "weekday": "Tue",
+     "workout": "wo_vo2",
+     "km": 12,
+     "overrides": {
+      "b3": {
+       "set": "set_vo2_reps",
+       "params": {
+        "reps": 5,
+        "length": 700
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_7a5cc486",
+     "week": 13,
+     "weekday": "Thu",
+     "workout": "wo_rec",
+     "km": 8.5,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_210aba85",
+     "week": 13,
+     "weekday": "Sat",
+     "workout": "wo_race",
+     "km": 21,
+     "overrides": {
+      "b3": {
+       "set": "set_race",
+       "params": {
+        "length": 15
+       }
+      }
+     },
+     "note": "A tune-up race: any distance near this one will do.",
+     "race": "tune_up"
+    },
+    {
+     "id": "pd_e9c37042",
+     "week": 13,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 21.5
+    },
+    {
+     "id": "pd_dfccc143",
+     "week": 14,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 7
+    },
+    {
+     "id": "pd_62ad3be3",
+     "week": 14,
+     "weekday": "Tue",
+     "workout": "wo_ga",
+     "km": 11.5,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_hill_sprints",
+        "params": {
+         "sets": 1,
+         "reps": 8,
+         "length": 10,
+         "unit": "s",
+         "recovery_lap_km": 0.06
+        }
+       }
+      },
+      {
+       "after": "b2",
+       "block": {
+        "id": "d2",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_91489664",
+     "week": 14,
+     "weekday": "Thu",
+     "workout": "wo_mlr",
+     "km": 15.5
+    },
+    {
+     "id": "pd_f9280bfd",
+     "week": 14,
+     "weekday": "Sat",
+     "workout": "wo_rec",
+     "km": 5.5
+    },
+    {
+     "id": "pd_3211be54",
+     "week": 14,
+     "weekday": "Sun",
+     "workout": "wo_long",
+     "km": 22
+    },
+    {
+     "id": "pd_aba67b05",
+     "week": 15,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6
+    },
+    {
+     "id": "pd_08c982ed",
+     "week": 15,
+     "weekday": "Tue",
+     "workout": "wo_vo2",
+     "km": 11,
+     "overrides": {
+      "b3": {
+       "set": "set_vo2_reps",
+       "params": {
+        "reps": 4,
+        "length": 1000
+       }
+      }
+     }
+    },
+    {
+     "id": "pd_461ffbaa",
+     "week": 15,
+     "weekday": "Thu",
+     "workout": "wo_ga",
+     "km": 9,
+     "added": [
+      {
+       "after": "b2",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_45583c94",
+     "week": 15,
+     "weekday": "Sun",
+     "workout": "wo_mlr",
+     "km": 16.5
+    },
+    {
+     "id": "pd_292727a9",
+     "week": 16,
+     "weekday": "Mon",
+     "workout": "wo_rec",
+     "km": 6.5
+    },
+    {
+     "id": "pd_51c4da73",
+     "week": 16,
+     "weekday": "Tue",
+     "workout": "wo_mp",
+     "km": 8.5,
+     "overrides": {
+      "b3": {
+       "set": "set_mp_block",
+       "params": {
+        "length": 2.5
+       }
+      }
+     },
+     "note": "Try the race shoes and the race breakfast."
+    },
+    {
+     "id": "pd_354a51ed",
+     "week": 16,
+     "weekday": "Fri",
+     "workout": "wo_rec",
+     "km": 5.5,
+     "added": [
+      {
+       "after": "b1",
+       "block": {
+        "id": "d1",
+        "kind": "set",
+        "set": "set_strides",
+        "params": {
+         "sets": 1,
+         "reps": 5,
+         "length": 100,
+         "unit": "m",
+         "recovery_km": 0.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "pd_754c23e1",
+     "week": 16,
+     "weekday": "Sat",
+     "workout": "wo_rec",
+     "km": 4
+    },
+    {
+     "id": "pd_8b2d441f",
+     "week": 16,
+     "weekday": "Sun",
+     "workout": "wo_goal_m",
+     "km": 42.2,
+     "note": "The marathon.",
+     "race": "final"
+    }
+   ],
+   "week_labels": [
+    "Marathon 1",
+    "Marathon 2",
+    "Marathon 3",
+    "Marathon 4",
+    "Marathon 5",
+    "Marathon 6",
+    "Marathon 7",
+    "Marathon 8",
+    "Marathon 9",
+    "Marathon 10",
+    "Marathon 11",
+    "Marathon 12",
+    "Marathon 13",
+    "Marathon 14",
+    "Marathon 15",
+    "Marathon race week"
+   ],
+   "phase": "Marathon plan",
+   "notes": null
+  }
+ ],
+ "calendar": [
+  {
+   "id": "c_fed6cfad",
+   "date": "2026-10-12",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 1",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_fed6cfad",
+    "week": 1,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": true,
+   "frozen_snapshot": {
+    "frozen_at": "2026-10-22T09:30:00",
+    "name": "ALEX · Recovery · 4.5 km",
+    "km": 4.5,
+    "hash": "663e8ffd",
+    "summary": "Run 4.5 km HR ≤155",
+    "description": "A short, slow run.",
+    "type": "recovery",
+    "duration_s": 2025.0,
+    "quality": false,
+    "steps": [
+     {
+      "kind": "step",
+      "step_type": "interval",
+      "end": "distance",
+      "end_value": 4500,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 155
+      },
+      "note": "Slow, under the cap"
+     }
+    ]
+   },
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_d1a22393",
+   "date": "2026-10-14",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "Back to a routine: keep it short.",
+   "halfway": null,
+   "week": "Base 1",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_d1a22393",
+    "week": 1,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": true,
+   "frozen_snapshot": {
+    "frozen_at": "2026-10-22T09:30:00",
+    "name": "ALEX · Recovery · 5.5 km",
+    "km": 5.5,
+    "hash": "fbec0081",
+    "summary": "Run 5.5 km HR ≤155",
+    "description": "A short, slow run.",
+    "type": "recovery",
+    "duration_s": 2475.0,
+    "quality": false,
+    "steps": [
+     {
+      "kind": "step",
+      "step_type": "interval",
+      "end": "distance",
+      "end_value": 5500,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 155
+      },
+      "note": "Slow, under the cap"
+     }
+    ]
+   },
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a66bbf21",
+   "date": "2026-10-17",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 1",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_a66bbf21",
+    "week": 1,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": true,
+   "frozen_snapshot": {
+    "frozen_at": "2026-10-22T09:30:00",
+    "name": "ALEX · GA · 7 km",
+    "km": 7,
+    "hash": "82f229c4",
+    "summary": "Warm-up 1.0 km HR ≤162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155",
+    "description": "Everyday run. Stay under the cap.",
+    "type": "general_aerobic",
+    "duration_s": 2970.0,
+    "quality": false,
+    "steps": [
+     {
+      "kind": "step",
+      "step_type": "warmup",
+      "end": "distance",
+      "end_value": 1000,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 162
+      },
+      "note": "Start slowly"
+     },
+     {
+      "kind": "step",
+      "step_type": "interval",
+      "end": "distance",
+      "end_value": 5000,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 162
+      },
+      "note": "Easy and even, under the cap"
+     },
+     {
+      "kind": "step",
+      "step_type": "cooldown",
+      "end": "distance",
+      "end_value": 1000,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 155
+      },
+      "note": "Slow down gently"
+     }
+    ]
+   },
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b0606438",
+   "date": "2026-10-19",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "A",
+   "note": null,
+   "halfway": null,
+   "week": "Base 2",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_b0606438",
+    "week": 2,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": true,
+   "frozen_snapshot": {
+    "frozen_at": "2026-10-22T09:30:00",
+    "name": "ALEX · Recovery · 5 km",
+    "km": 5,
+    "hash": "69d7092c",
+    "summary": "Run 5.0 km HR ≤155",
+    "description": "A short, slow run.",
+    "type": "recovery",
+    "duration_s": 2250.0,
+    "quality": false,
+    "steps": [
+     {
+      "kind": "step",
+      "step_type": "interval",
+      "end": "distance",
+      "end_value": 5000,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 155
+      },
+      "note": "Slow, under the cap"
+     }
+    ]
+   },
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c5c76a86",
+   "date": "2026-10-21",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 2",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_c5c76a86",
+    "week": 2,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": true,
+   "frozen_snapshot": {
+    "frozen_at": "2026-10-22T09:30:00",
+    "name": "ALEX · GA · 6.5 km",
+    "km": 6.5,
+    "hash": "ce0d690c",
+    "summary": "Warm-up 1.0 km HR ≤162 → Run 4.5 km HR ≤162 → Cool-down 1.0 km HR ≤155",
+    "description": "Everyday run. Stay under the cap.",
+    "type": "general_aerobic",
+    "duration_s": 2760.0,
+    "quality": false,
+    "steps": [
+     {
+      "kind": "step",
+      "step_type": "warmup",
+      "end": "distance",
+      "end_value": 1000,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 162
+      },
+      "note": "Start slowly"
+     },
+     {
+      "kind": "step",
+      "step_type": "interval",
+      "end": "distance",
+      "end_value": 4500,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 162
+      },
+      "note": "Easy and even, under the cap"
+     },
+     {
+      "kind": "step",
+      "step_type": "cooldown",
+      "end": "distance",
+      "end_value": 1000,
+      "target": {
+       "type": "hr",
+       "low": 100,
+       "high": 155
+      },
+      "note": "Slow down gently"
+     }
+    ]
+   },
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_6bb110af",
+   "date": "2026-10-22",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "A",
+   "note": null,
+   "halfway": null,
+   "week": "Base 2",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_6bb110af",
+    "week": 2,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_cd291d72",
+   "date": "2026-10-24",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 2",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_cd291d72",
+    "week": 2,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_2c205e31",
+   "date": "2026-10-26",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "A",
+   "note": null,
+   "halfway": null,
+   "week": "Base 3",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_2c205e31",
+    "week": 3,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_fa5778ad",
+   "date": "2026-10-28",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 3",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_fa5778ad",
+    "week": 3,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_07a2dbe0",
+   "date": "2026-10-29",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "A",
+   "note": null,
+   "halfway": null,
+   "week": "Base 3",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_07a2dbe0",
+    "week": 3,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_053c02cd",
+   "date": "2026-10-31",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 3",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_053c02cd",
+    "week": 3,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_62881a72",
+   "date": "2026-11-02",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "A",
+   "note": null,
+   "halfway": null,
+   "week": "Base 4",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_62881a72",
+    "week": 4,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_94f15f0c",
+   "date": "2026-11-04",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_hill_sprints",
+      "params": {
+       "sets": 1,
+       "reps": 8,
+       "length": 10,
+       "unit": "s",
+       "recovery_lap_km": 0.06
+      }
+     }
+    },
+    {
+     "after": "b2",
+     "block": {
+      "id": "d2",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": "First hill sprints: hold back a little.",
+   "halfway": null,
+   "week": "Base 4",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_94f15f0c",
+    "week": 4,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_513c9e18",
+   "date": "2026-11-05",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "A",
+   "note": null,
+   "halfway": null,
+   "week": "Base 4",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_513c9e18",
+    "week": 4,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_77fa2cbb",
+   "date": "2026-11-07",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 11.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Base 4",
+   "phase": "Base",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_77fa2cbb",
+    "week": 4,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_83e09902",
+   "date": "2026-11-09",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "B",
+   "note": null,
+   "halfway": null,
+   "week": "10K 1",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_83e09902",
+    "week": 5,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_fa8de2be",
+   "date": "2026-11-11",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 10.5,
+   "overrides": {
+    "b3": {
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 5,
+      "length": 800
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K 1",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_fa8de2be",
+    "week": 5,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_58af894d",
+   "date": "2026-11-12",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "B",
+   "note": null,
+   "halfway": null,
+   "week": "10K 1",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_58af894d",
+    "week": 5,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_cb37bef1",
+   "date": "2026-11-14",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 13,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K 1",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_cb37bef1",
+    "week": 5,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_bc6df3c1",
+   "date": "2026-11-16",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": "B",
+   "note": null,
+   "halfway": null,
+   "week": "10K 2",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_bc6df3c1",
+    "week": 6,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_558ca084",
+   "date": "2026-11-18",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 10.5,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "reps": 3,
+      "length": 7
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K 2",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_558ca084",
+    "week": 6,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4f5f0197",
+   "date": "2026-11-19",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "B",
+   "note": null,
+   "halfway": null,
+   "week": "10K 2",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_4f5f0197",
+    "week": 6,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_1a4d4b5a",
+   "date": "2026-11-21",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 12,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K 2",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_1a4d4b5a",
+    "week": 6,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_fec0de20",
+   "date": "2026-11-23",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K race week",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_fec0de20",
+    "week": 7,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_00b7b213",
+   "date": "2026-11-25",
+   "sport": "run",
+   "workout": "wo_rp_speed",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K race week",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_00b7b213",
+    "week": 7,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e91bbd51",
+   "date": "2026-11-26",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 4,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "10K race week",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_e91bbd51",
+    "week": 7,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a7a35de5",
+   "date": "2026-11-28",
+   "sport": "run",
+   "workout": "wo_race",
+   "km": 15,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "The 10K.",
+   "halfway": null,
+   "week": "10K race week",
+   "phase": "10K block",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_a7a35de5",
+    "week": 7,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_efe5e786",
+   "date": "2026-12-02",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 1",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_efe5e786",
+    "week": 8,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_723a851b",
+   "date": "2026-12-03",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 1",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_723a851b",
+    "week": 8,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_25a05c3e",
+   "date": "2026-12-05",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 1",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_25a05c3e",
+    "week": 8,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f9f44238",
+   "date": "2026-12-07",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 2",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_f9f44238",
+    "week": 9,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_81e010e7",
+   "date": "2026-12-09",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 2,
+       "reps": 4,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1,
+       "between_sets": "3:00"
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 2",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_81e010e7",
+    "week": 9,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_5b58a24d",
+   "date": "2026-12-10",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 2",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_5b58a24d",
+    "week": 9,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_90f76e8d",
+   "date": "2026-12-12",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 12.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 2",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_90f76e8d",
+    "week": 9,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_797def91",
+   "date": "2026-12-14",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 3",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_797def91",
+    "week": 10,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_87046307",
+   "date": "2026-12-16",
+   "sport": "run",
+   "workout": "wo_hills",
+   "km": 9.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 3",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_87046307",
+    "week": 10,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_25a531be",
+   "date": "2026-12-17",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 3",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_25a531be",
+    "week": 10,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_d3795bdf",
+   "date": "2026-12-19",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 14.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 3",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_d3795bdf",
+    "week": 10,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8be77a9f",
+   "date": "2026-12-21",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "Light",
+   "note": "A quiet week: skip a run if the days are full.",
+   "halfway": null,
+   "week": "Winter 4",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_8be77a9f",
+    "week": 11,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_311f1010",
+   "date": "2026-12-23",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 4",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_311f1010",
+    "week": 11,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_37aaeadf",
+   "date": "2026-12-26",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 4",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_37aaeadf",
+    "week": 11,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f8d6a187",
+   "date": "2026-12-28",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 5",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_f8d6a187",
+    "week": 12,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_abb8ab47",
+   "date": "2026-12-30",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 10,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "reps": 2,
+      "length": 11
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 5",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_abb8ab47",
+    "week": 12,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_840bb771",
+   "date": "2026-12-31",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 5",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_840bb771",
+    "week": 12,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c89b1797",
+   "date": "2027-01-02",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 15.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 5",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_c89b1797",
+    "week": 12,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_07ae29c1",
+   "date": "2027-01-04",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 6",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_07ae29c1",
+    "week": 13,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_40818752",
+   "date": "2027-01-06",
+   "sport": "run",
+   "workout": "wo_hills",
+   "km": 10.5,
+   "overrides": {
+    "b3": {
+     "set": "set_hill_repeats",
+     "params": {
+      "reps": 9,
+      "length": 60
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 6",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_40818752",
+    "week": 13,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_556c22bc",
+   "date": "2027-01-07",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 6",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_556c22bc",
+    "week": 13,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_fd318077",
+   "date": "2027-01-09",
+   "sport": "run",
+   "workout": "wo_tt_3k",
+   "km": 11,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "See where you are, then look at the paces.",
+   "halfway": null,
+   "week": "Winter 6",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_fd318077",
+    "week": 13,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_44947430",
+   "date": "2027-01-11",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 7",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_44947430",
+    "week": 14,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_1627f7e8",
+   "date": "2027-01-13",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 11.5,
+   "overrides": {
+    "b3": {
+     "set": "set_v_6x2_min_uphill"
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 7",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_1627f7e8",
+    "week": 14,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f62395ef",
+   "date": "2027-01-14",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": "C",
+   "note": null,
+   "halfway": null,
+   "week": "Winter 7",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_f62395ef",
+    "week": 14,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a09d7f59",
+   "date": "2027-01-16",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 16,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 7",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_a09d7f59",
+    "week": 14,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4534b430",
+   "date": "2027-01-18",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 8",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_4534b430",
+    "week": 15,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c91cb09a",
+   "date": "2027-01-20",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": "C",
+   "note": "Lighter week before the half plan.",
+   "halfway": null,
+   "week": "Winter 8",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_c91cb09a",
+    "week": 15,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b5cf5f60",
+   "date": "2027-01-23",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 12,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Winter 8",
+   "phase": "Winter",
+   "from_plan": {
+    "instance": "pi_78d607f9",
+    "plan": "plan_base",
+    "day": "pd_b5cf5f60",
+    "week": 15,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_1e09355c",
+   "date": "2027-01-25",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 1",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_1e09355c",
+    "week": 1,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b3427644",
+   "date": "2027-01-27",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 11,
+   "overrides": {
+    "b3": {
+     "set": "set_t_10_10_5"
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 1",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_b3427644",
+    "week": 1,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4779072a",
+   "date": "2027-01-29",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 8,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 1",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_4779072a",
+    "week": 1,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_46543750",
+   "date": "2027-01-31",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 14.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 1",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_46543750",
+    "week": 1,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8374d743",
+   "date": "2027-02-01",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 2",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_8374d743",
+    "week": 2,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_00a4c635",
+   "date": "2027-02-03",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 2,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1,
+       "between_sets": "3:00"
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 2",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_00a4c635",
+    "week": 2,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_24851240",
+   "date": "2027-02-05",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 11.5,
+   "overrides": {
+    "b3": {
+     "set": "set_t_16_8"
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 2",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_24851240",
+    "week": 2,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8ee470e3",
+   "date": "2027-02-07",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 15,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 2",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_8ee470e3",
+    "week": 2,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e9d81fb9",
+   "date": "2027-02-08",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 3",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_e9d81fb9",
+    "week": 3,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4a00d3a1",
+   "date": "2027-02-10",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 12,
+   "overrides": {
+    "b3": {
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 6,
+      "length": 800
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 3",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_4a00d3a1",
+    "week": 3,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c346bebc",
+   "date": "2027-02-12",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 3",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_c346bebc",
+    "week": 3,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_dc5e6a0d",
+   "date": "2027-02-14",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 17,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 3",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_dc5e6a0d",
+    "week": 3,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c00cc467",
+   "date": "2027-02-15",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 4",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_c00cc467",
+    "week": 4,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_70292bcc",
+   "date": "2027-02-17",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 12.5,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "reps": 2,
+      "length": 15
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 4",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_70292bcc",
+    "week": 4,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_86972f41",
+   "date": "2027-02-19",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 4",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_86972f41",
+    "week": 4,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_762e4c04",
+   "date": "2027-02-21",
+   "sport": "run",
+   "workout": "wo_prog",
+   "km": 16.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 4",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_762e4c04",
+    "week": 4,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4d617ef1",
+   "date": "2027-02-24",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 5 (easy)",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_4d617ef1",
+    "week": 5,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e59a7948",
+   "date": "2027-02-26",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 5 (easy)",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_e59a7948",
+    "week": 5,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b550a4fe",
+   "date": "2027-02-28",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 13,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 5 (easy)",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_b550a4fe",
+    "week": 5,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_993ff0d8",
+   "date": "2027-03-01",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 6",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_993ff0d8",
+    "week": 6,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b963aa1e",
+   "date": "2027-03-03",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 6",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_b963aa1e",
+    "week": 6,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_ba126a94",
+   "date": "2027-03-05",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 4,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 6",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_ba126a94",
+    "week": 6,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_514fff8d",
+   "date": "2027-03-06",
+   "sport": "run",
+   "workout": "wo_race",
+   "km": 11,
+   "overrides": {
+    "b3": {
+     "set": "set_race",
+     "params": {
+      "length": 5
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "A tune-up race: any distance near this one will do.",
+   "halfway": null,
+   "week": "Half 6",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_514fff8d",
+    "week": 6,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_740716c3",
+   "date": "2027-03-07",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 14.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 6",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_740716c3",
+    "week": 6,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8e74b28f",
+   "date": "2027-03-08",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 7",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_8e74b28f",
+    "week": 7,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_ce29d3b4",
+   "date": "2027-03-10",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 13,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "length": 32
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 7",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_ce29d3b4",
+    "week": 7,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_6538396f",
+   "date": "2027-03-12",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 7",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_6538396f",
+    "week": 7,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_630d69c1",
+   "date": "2027-03-14",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 19.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 7",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_630d69c1",
+    "week": 7,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_9444afa6",
+   "date": "2027-03-15",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_hill_sprints",
+      "params": {
+       "sets": 1,
+       "reps": 8,
+       "length": 10,
+       "unit": "s",
+       "recovery_lap_km": 0.06
+      }
+     }
+    },
+    {
+     "after": "b2",
+     "block": {
+      "id": "d2",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 8",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_9444afa6",
+    "week": 8,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_380423df",
+   "date": "2027-03-17",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 13.5,
+   "overrides": {
+    "b3": {
+     "set": "set_v_2x_1000_600_400"
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 8",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_380423df",
+    "week": 8,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_d3e64999",
+   "date": "2027-03-19",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 8",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_d3e64999",
+    "week": 8,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c5ac7b45",
+   "date": "2027-03-21",
+   "sport": "run",
+   "workout": "wo_prog",
+   "km": 18.5,
+   "overrides": {
+    "b2": {
+     "set": "set_tempo_finish",
+     "params": {
+      "length": 6
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 8",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_c5ac7b45",
+    "week": 8,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_ccae0431",
+   "date": "2027-03-22",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 9",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_ccae0431",
+    "week": 9,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a8c82a42",
+   "date": "2027-03-24",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 9",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_a8c82a42",
+    "week": 9,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_39dda9c3",
+   "date": "2027-03-26",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 4,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 9",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_39dda9c3",
+    "week": 9,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_cbca4f43",
+   "date": "2027-03-27",
+   "sport": "run",
+   "workout": "wo_race",
+   "km": 15.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "A tune-up race: any distance near this one will do.",
+   "halfway": null,
+   "week": "Half 9",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_cbca4f43",
+    "week": 9,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a43b6439",
+   "date": "2027-03-28",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 15,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 9",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_a43b6439",
+    "week": 9,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_0cdcbe85",
+   "date": "2027-03-29",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 10",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_0cdcbe85",
+    "week": 10,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f721177e",
+   "date": "2027-03-31",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 12.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 10",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_f721177e",
+    "week": 10,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_05e07703",
+   "date": "2027-04-02",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 2,
+       "reps": 4,
+       "length": 120,
+       "unit": "m",
+       "recovery_km": 0.1,
+       "between_sets": "3:00"
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 10",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_05e07703",
+    "week": 10,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_3b6c38de",
+   "date": "2027-04-04",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 15.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half 10",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_3b6c38de",
+    "week": 10,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_7815c0a8",
+   "date": "2027-04-05",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half race week",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_7815c0a8",
+    "week": 11,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_0b0712f7",
+   "date": "2027-04-07",
+   "sport": "run",
+   "workout": "wo_rp_speed",
+   "km": 9.5,
+   "overrides": {
+    "b3": {
+     "set": "set_hmp_block",
+     "params": {
+      "length": 2.5
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half race week",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_0b0712f7",
+    "week": 11,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_cb15924f",
+   "date": "2027-04-09",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half race week",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_cb15924f",
+    "week": 11,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4f3a2824",
+   "date": "2027-04-10",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 4,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half race week",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_4f3a2824",
+    "week": 11,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_999bf66a",
+   "date": "2027-04-11",
+   "sport": "run",
+   "workout": "wo_race",
+   "km": 25,
+   "overrides": {
+    "b3": {
+     "set": "set_race",
+     "params": {
+      "length": 21.1
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "The half marathon.",
+   "halfway": null,
+   "week": "Half race week",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_999bf66a",
+    "week": 11,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_d47286bb",
+   "date": "2027-04-12",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half recovery",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_d47286bb",
+    "week": 12,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_05a0fb1b",
+   "date": "2027-04-14",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half recovery",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_05a0fb1b",
+    "week": 12,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_1b960a15",
+   "date": "2027-04-16",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half recovery",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_1b960a15",
+    "week": 12,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e506fdbb",
+   "date": "2027-04-18",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half recovery",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_e506fdbb",
+    "week": 12,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f1db75d5",
+   "date": "2027-04-19",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half to marathon",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_f1db75d5",
+    "week": 13,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_037ec426",
+   "date": "2027-04-21",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half to marathon",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_037ec426",
+    "week": 13,
+    "weekday": "Wed"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_9bb60e1f",
+   "date": "2027-04-23",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half to marathon",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_9bb60e1f",
+    "week": 13,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_96bc3566",
+   "date": "2027-04-25",
+   "sport": "run",
+   "workout": "wo_end",
+   "km": 13.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Half to marathon",
+   "phase": "Half plan",
+   "from_plan": {
+    "instance": "pi_8c6cdf1f",
+    "plan": "plan_half_11w",
+    "day": "pd_96bc3566",
+    "week": 13,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_cf2d10e0",
+   "date": "2027-04-26",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 1",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_cf2d10e0",
+    "week": 1,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_7151461b",
+   "date": "2027-04-27",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 11.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 1",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_7151461b",
+    "week": 1,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_81a60483",
+   "date": "2027-04-29",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 1",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_81a60483",
+    "week": 1,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_ee9edb8c",
+   "date": "2027-05-02",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 17.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 1",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_ee9edb8c",
+    "week": 1,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_4ce1216f",
+   "date": "2027-05-03",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 2",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_4ce1216f",
+    "week": 2,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_04a4171b",
+   "date": "2027-05-04",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_hill_sprints",
+      "params": {
+       "sets": 1,
+       "reps": 8,
+       "length": 10,
+       "unit": "s",
+       "recovery_lap_km": 0.06
+      }
+     }
+    },
+    {
+     "after": "b2",
+     "block": {
+      "id": "d2",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 2",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_04a4171b",
+    "week": 2,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b199d765",
+   "date": "2027-05-06",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 12,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 2",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_b199d765",
+    "week": 2,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_3e09e69b",
+   "date": "2027-05-09",
+   "sport": "run",
+   "workout": "wo_mp",
+   "km": 18,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 2",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_3e09e69b",
+    "week": 2,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_84d9763e",
+   "date": "2027-05-10",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 3",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_84d9763e",
+    "week": 3,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_2c8a65c5",
+   "date": "2027-05-11",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 12.5,
+   "overrides": {
+    "b3": {
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 6,
+      "length": 800
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 3",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_2c8a65c5",
+    "week": 3,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e106f3c0",
+   "date": "2027-05-13",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 15.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 3",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_e106f3c0",
+    "week": 3,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_54fa0098",
+   "date": "2027-05-16",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 21.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 3",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_54fa0098",
+    "week": 3,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c77fbe20",
+   "date": "2027-05-17",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 4",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_c77fbe20",
+    "week": 4,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_fc078b7d",
+   "date": "2027-05-18",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 8,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 4",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_fc078b7d",
+    "week": 4,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_7ded8e25",
+   "date": "2027-05-20",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 4",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_7ded8e25",
+    "week": 4,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_3322a8c2",
+   "date": "2027-05-23",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 16.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 4",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_3322a8c2",
+    "week": 4,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b75f709a",
+   "date": "2027-05-24",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 5",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_b75f709a",
+    "week": 5,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e2bf741a",
+   "date": "2027-05-25",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 13.5,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "reps": 2,
+      "length": 15
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 5",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_e2bf741a",
+    "week": 5,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_18642731",
+   "date": "2027-05-27",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 16.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 5",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_18642731",
+    "week": 5,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_380a3f6b",
+   "date": "2027-05-30",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 24,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 5",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_380a3f6b",
+    "week": 5,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_380d3125",
+   "date": "2027-05-31",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 6",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_380d3125",
+    "week": 6,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_29ae6eb6",
+   "date": "2027-06-01",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 2,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1,
+       "between_sets": "3:00"
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 6",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_29ae6eb6",
+    "week": 6,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_064bbb61",
+   "date": "2027-06-03",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 17.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 6",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_064bbb61",
+    "week": 6,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_c6a6f7af",
+   "date": "2027-06-05",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 6",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_c6a6f7af",
+    "week": 6,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_d2d11747",
+   "date": "2027-06-06",
+   "sport": "run",
+   "workout": "wo_mp",
+   "km": 21,
+   "overrides": {
+    "b3": {
+     "set": "set_mp_block",
+     "params": {
+      "length": 14
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 6",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_d2d11747",
+    "week": 6,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_db1434ef",
+   "date": "2027-06-07",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 7",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_db1434ef",
+    "week": 7,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b224ad0f",
+   "date": "2027-06-08",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 13.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 7",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_b224ad0f",
+    "week": 7,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_0993684d",
+   "date": "2027-06-10",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 17,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 7",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_0993684d",
+    "week": 7,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_2be3ae2d",
+   "date": "2027-06-12",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 7",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_2be3ae2d",
+    "week": 7,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_cc301434",
+   "date": "2027-06-13",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 26.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 7",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_cc301434",
+    "week": 7,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8f2e7235",
+   "date": "2027-06-14",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 8",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_8f2e7235",
+    "week": 8,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_aee8bc80",
+   "date": "2027-06-15",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 10,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 8",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_aee8bc80",
+    "week": 8,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_72905fa7",
+   "date": "2027-06-17",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 12.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 8",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_72905fa7",
+    "week": 8,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_9d0f7155",
+   "date": "2027-06-20",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 18.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 8",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_9d0f7155",
+    "week": 8,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a17f14d2",
+   "date": "2027-06-21",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 9",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_a17f14d2",
+    "week": 9,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_5a3eb5a5",
+   "date": "2027-06-22",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 14.5,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "length": 34
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 9",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_5a3eb5a5",
+    "week": 9,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8d33709d",
+   "date": "2027-06-24",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 17,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 9",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_8d33709d",
+    "week": 9,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_98c39fb6",
+   "date": "2027-06-26",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 9",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_98c39fb6",
+    "week": 9,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_a5b389af",
+   "date": "2027-06-27",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 28.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 9",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_a5b389af",
+    "week": 9,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_ef077e2f",
+   "date": "2027-06-28",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 10",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_ef077e2f",
+    "week": 10,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8ca910b2",
+   "date": "2027-06-29",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 11.5,
+   "overrides": {
+    "b3": {
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 7,
+      "length": 500
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 10",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_8ca910b2",
+    "week": 10,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_34869916",
+   "date": "2027-07-01",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 10",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_34869916",
+    "week": 10,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_874d4a34",
+   "date": "2027-07-03",
+   "sport": "run",
+   "workout": "wo_race",
+   "km": 15,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "A tune-up race: any distance near this one will do.",
+   "halfway": null,
+   "week": "Marathon 10",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_874d4a34",
+    "week": 10,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_aab86545",
+   "date": "2027-07-04",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 23.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 10",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_aab86545",
+    "week": 10,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_7151690c",
+   "date": "2027-07-05",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 8,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 11",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_7151690c",
+    "week": 11,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_530f3047",
+   "date": "2027-07-06",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 12,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 11",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_530f3047",
+    "week": 11,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_3c73f1be",
+   "date": "2027-07-08",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 18.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 11",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_3c73f1be",
+    "week": 11,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f7a92c64",
+   "date": "2027-07-10",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 11",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_f7a92c64",
+    "week": 11,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_1715469a",
+   "date": "2027-07-11",
+   "sport": "run",
+   "workout": "wo_mp",
+   "km": 24.5,
+   "overrides": {
+    "b3": {
+     "set": "set_mp_block",
+     "params": {
+      "length": 18
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 11",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_1715469a",
+    "week": 11,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8b367d73",
+   "date": "2027-07-12",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 12",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_8b367d73",
+    "week": 12,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_99009027",
+   "date": "2027-07-13",
+   "sport": "run",
+   "workout": "wo_tempo",
+   "km": 15,
+   "overrides": {
+    "b3": {
+     "set": "set_tempo",
+     "params": {
+      "reps": 3,
+      "length": 12
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 12",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_99009027",
+    "week": 12,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_0f0b2376",
+   "date": "2027-07-15",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 16.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 12",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_0f0b2376",
+    "week": 12,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_9837df02",
+   "date": "2027-07-17",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 12",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_9837df02",
+    "week": 12,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_653229b6",
+   "date": "2027-07-18",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 30.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 12",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_653229b6",
+    "week": 12,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_0ec359ec",
+   "date": "2027-07-19",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 13",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_0ec359ec",
+    "week": 13,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_b79b8437",
+   "date": "2027-07-20",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 12,
+   "overrides": {
+    "b3": {
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 5,
+      "length": 700
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 13",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_b79b8437",
+    "week": 13,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_7a5cc486",
+   "date": "2027-07-22",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 8.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 13",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_7a5cc486",
+    "week": 13,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_210aba85",
+   "date": "2027-07-24",
+   "sport": "run",
+   "workout": "wo_race",
+   "km": 21,
+   "overrides": {
+    "b3": {
+     "set": "set_race",
+     "params": {
+      "length": 15
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "A tune-up race: any distance near this one will do.",
+   "halfway": null,
+   "week": "Marathon 13",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_210aba85",
+    "week": 13,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_e9c37042",
+   "date": "2027-07-25",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 21.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 13",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_e9c37042",
+    "week": 13,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_dfccc143",
+   "date": "2027-07-26",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 7,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 14",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_dfccc143",
+    "week": 14,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_62ad3be3",
+   "date": "2027-07-27",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 11.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_hill_sprints",
+      "params": {
+       "sets": 1,
+       "reps": 8,
+       "length": 10,
+       "unit": "s",
+       "recovery_lap_km": 0.06
+      }
+     }
+    },
+    {
+     "after": "b2",
+     "block": {
+      "id": "d2",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 14",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_62ad3be3",
+    "week": 14,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_91489664",
+   "date": "2027-07-29",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 15.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 14",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_91489664",
+    "week": 14,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_f9280bfd",
+   "date": "2027-07-31",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 14",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_f9280bfd",
+    "week": 14,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_3211be54",
+   "date": "2027-08-01",
+   "sport": "run",
+   "workout": "wo_long",
+   "km": 22,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 14",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_3211be54",
+    "week": 14,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_aba67b05",
+   "date": "2027-08-02",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 15",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_aba67b05",
+    "week": 15,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_08c982ed",
+   "date": "2027-08-03",
+   "sport": "run",
+   "workout": "wo_vo2",
+   "km": 11,
+   "overrides": {
+    "b3": {
+     "set": "set_vo2_reps",
+     "params": {
+      "reps": 4,
+      "length": 1000
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 15",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_08c982ed",
+    "week": 15,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_461ffbaa",
+   "date": "2027-08-05",
+   "sport": "run",
+   "workout": "wo_ga",
+   "km": 9,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b2",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 15",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_461ffbaa",
+    "week": 15,
+    "weekday": "Thu"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_45583c94",
+   "date": "2027-08-08",
+   "sport": "run",
+   "workout": "wo_mlr",
+   "km": 16.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon 15",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_45583c94",
+    "week": 15,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_292727a9",
+   "date": "2027-08-09",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 6.5,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon race week",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_292727a9",
+    "week": 16,
+    "weekday": "Mon"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_51c4da73",
+   "date": "2027-08-10",
+   "sport": "run",
+   "workout": "wo_mp",
+   "km": 8.5,
+   "overrides": {
+    "b3": {
+     "set": "set_mp_block",
+     "params": {
+      "length": 2.5
+     }
+    }
+   },
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "Try the race shoes and the race breakfast.",
+   "halfway": null,
+   "week": "Marathon race week",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_51c4da73",
+    "week": 16,
+    "weekday": "Tue"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_354a51ed",
+   "date": "2027-08-13",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 5.5,
+   "overrides": {},
+   "removed": [],
+   "added": [
+    {
+     "after": "b1",
+     "block": {
+      "id": "d1",
+      "kind": "set",
+      "set": "set_strides",
+      "params": {
+       "sets": 1,
+       "reps": 5,
+       "length": 100,
+       "unit": "m",
+       "recovery_km": 0.1
+      }
+     }
+    }
+   ],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon race week",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_354a51ed",
+    "week": 16,
+    "weekday": "Fri"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_754c23e1",
+   "date": "2027-08-14",
+   "sport": "run",
+   "workout": "wo_rec",
+   "km": 4,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": null,
+   "halfway": null,
+   "week": "Marathon race week",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_754c23e1",
+    "week": 16,
+    "weekday": "Sat"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  },
+  {
+   "id": "c_8b2d441f",
+   "date": "2027-08-15",
+   "sport": "run",
+   "workout": "wo_goal_m",
+   "km": 42.2,
+   "overrides": {},
+   "removed": [],
+   "added": [],
+   "local_blocks": null,
+   "strength": null,
+   "note": "The marathon.",
+   "halfway": null,
+   "week": "Marathon race week",
+   "phase": "Marathon plan",
+   "from_plan": {
+    "instance": "pi_229cb68c",
+    "plan": "plan_marathon_16w",
+    "day": "pd_8b2d441f",
+    "week": 16,
+    "weekday": "Sun"
+   },
+   "garmin": null,
+   "frozen": false,
+   "custom_steps": null,
+   "actual": null
+  }
+ ],
+ "calendar_weeks": [],
+ "plan_instances": [
+  {
+   "id": "pi_229cb68c",
+   "plan": "plan_marathon_16w",
+   "anchor_date": "2027-08-15",
+   "anchor": "race",
+   "day_shift": 0,
+   "applied": "2026-10-22"
+  },
+  {
+   "id": "pi_78d607f9",
+   "plan": "plan_base",
+   "anchor_date": "2026-11-28",
+   "anchor": "race",
+   "day_shift": 0,
+   "applied": "2026-10-22"
+  },
+  {
+   "id": "pi_8c6cdf1f",
+   "plan": "plan_half_11w",
+   "anchor_date": "2027-04-11",
+   "anchor": "race",
+   "day_shift": 0,
+   "applied": "2026-10-22"
+  }
+ ],
+ "garmin_sync": {
+  "last_push": null,
+  "last_pull": null
+ },
+ "strength_phases": [
+  {
+   "key": "A",
+   "phase": "Learn",
+   "when": "Base weeks",
+   "how_often": "Twice a week, 15 min",
+   "exercises": "Squat 2x12\nGlute bridge 2x12\nCalf raise 2x12\nPlank 2x40 sec",
+   "notes": "No weights yet."
+  },
+  {
+   "key": "B",
+   "phase": "Load",
+   "when": "10K block",
+   "how_often": "Twice a week, 20 min",
+   "exercises": "Goblet squat 3x10\nLunge 3x10/leg\nCalf raise 3x15\nPlank 3x40 sec",
+   "notes": "A light weight. Not in race week."
+  },
+  {
+   "key": "C",
+   "phase": "Keep",
+   "when": "Winter",
+   "how_often": "Twice a week, 25 min",
+   "exercises": "Goblet squat 3x8\nDeadlift 3x8\nLunge 3x8/leg\nCalf raise 3x10",
+   "notes": "A heavier weight, fewer reps."
+  },
+  {
+   "key": "Light",
+   "phase": "Quiet week",
+   "when": "Holidays",
+   "how_often": "Once",
+   "exercises": "Phase A again, one round.",
+   "notes": null
+  },
+  {
+   "key": "note",
+   "phase": null,
+   "when": null,
+   "how_often": null,
+   "exercises": null,
+   "notes": "Stop two weeks before a goal race."
+  }
+ ]
+}

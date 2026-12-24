@@ -1,0 +1,685 @@
+{
+  "format": "alex-share",
+  "schema": 7,
+  "name": "Nine example rides",
+  "description": "Endurance, long and recovery rides, tempo, sweet spot, threshold, VO2max, 30/30 and over-unders. Every zone is a % of your own FTP or LTHR.",
+  "sport": "bike",
+  "zones": [
+    {
+      "key": "bike_recovery",
+      "name": "Recovery",
+      "sport": "bike",
+      "hr": {
+        "basis": "lthr",
+        "low_pct": null,
+        "high_pct": 68
+      },
+      "power": {
+        "low_pct": 45,
+        "high_pct": 55
+      }
+    },
+    {
+      "key": "bike_endurance",
+      "name": "Endurance",
+      "sport": "bike",
+      "hr": {
+        "basis": "lthr",
+        "low_pct": 69,
+        "high_pct": 83
+      },
+      "power": {
+        "low_pct": 56,
+        "high_pct": 75
+      }
+    },
+    {
+      "key": "bike_tempo",
+      "name": "Tempo",
+      "sport": "bike",
+      "hr": {
+        "basis": "lthr",
+        "low_pct": 84,
+        "high_pct": 94
+      },
+      "power": {
+        "low_pct": 76,
+        "high_pct": 90
+      }
+    },
+    {
+      "key": "bike_sweet_spot",
+      "name": "Sweet spot",
+      "sport": "bike",
+      "hr": {
+        "basis": "lthr",
+        "low_pct": 90,
+        "high_pct": 95
+      },
+      "power": {
+        "low_pct": 88,
+        "high_pct": 94
+      }
+    },
+    {
+      "key": "bike_threshold",
+      "name": "Threshold",
+      "sport": "bike",
+      "hr": {
+        "basis": "lthr",
+        "low_pct": 95,
+        "high_pct": 105
+      },
+      "power": {
+        "low_pct": 91,
+        "high_pct": 105
+      }
+    },
+    {
+      "key": "bike_vo2max",
+      "name": "VO2max",
+      "sport": "bike",
+      "hr": {
+        "basis": "lthr",
+        "low_pct": 106,
+        "high_pct": 115
+      },
+      "power": {
+        "low_pct": 106,
+        "high_pct": 120
+      }
+    },
+    {
+      "key": "bike_anaerobic",
+      "name": "Anaerobic",
+      "sport": "bike",
+      "power": {
+        "low_pct": 121,
+        "high_pct": 150
+      }
+    },
+    {
+      "key": "bike_under",
+      "name": "Under",
+      "sport": "bike",
+      "power": {
+        "low_pct": 93,
+        "high_pct": 97
+      }
+    },
+    {
+      "key": "bike_over",
+      "name": "Over",
+      "sport": "bike",
+      "power": {
+        "low_pct": 103,
+        "high_pct": 107
+      }
+    }
+  ],
+  "types": [
+    {
+      "key": "bike_recovery",
+      "name": "Recovery ride",
+      "sport": "bike",
+      "color": "#D3ECEA",
+      "quality": false,
+      "default_zone": "bike_recovery"
+    },
+    {
+      "key": "bike_endurance",
+      "name": "Endurance",
+      "sport": "bike",
+      "color": "#A3D5D1",
+      "quality": false,
+      "default_zone": "bike_endurance"
+    },
+    {
+      "key": "bike_long",
+      "name": "Long ride",
+      "sport": "bike",
+      "color": "#63B3AD",
+      "quality": false,
+      "default_zone": "bike_endurance"
+    },
+    {
+      "key": "bike_tempo",
+      "name": "Tempo",
+      "sport": "bike",
+      "color": "#7FB8A4",
+      "quality": true,
+      "default_zone": "bike_endurance",
+      "main_kinds": [
+        "Tempo"
+      ]
+    },
+    {
+      "key": "bike_sweet_spot",
+      "name": "Sweet spot",
+      "sport": "bike",
+      "color": "#4C9F8B",
+      "quality": true,
+      "default_zone": "bike_endurance",
+      "main_kinds": [
+        "Sweet spot"
+      ]
+    },
+    {
+      "key": "bike_threshold",
+      "name": "Threshold",
+      "sport": "bike",
+      "color": "#2E7D6B",
+      "quality": true,
+      "default_zone": "bike_endurance",
+      "main_kinds": [
+        "Threshold",
+        "Over-unders"
+      ]
+    },
+    {
+      "key": "bike_vo2max",
+      "name": "VO2max",
+      "sport": "bike",
+      "color": "#C77DB5",
+      "quality": true,
+      "default_zone": "bike_endurance",
+      "main_kinds": [
+        "VO2max"
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "set_bike_tempo",
+      "name": "Tempo blocks",
+      "sport": "bike",
+      "kind": "Tempo",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 3,
+          "length": 12,
+          "unit": "min",
+          "target": "bike_tempo",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "5:00",
+            "target": "bike_recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_bike_sst",
+      "name": "Sweet spot blocks",
+      "sport": "bike",
+      "kind": "Sweet spot",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 2,
+          "length": 20,
+          "unit": "min",
+          "target": "bike_sweet_spot",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "5:00",
+            "target": "bike_recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_bike_threshold",
+      "name": "Threshold blocks",
+      "sport": "bike",
+      "kind": "Threshold",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 3,
+          "length": 10,
+          "unit": "min",
+          "target": "bike_threshold",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "5:00",
+            "target": "bike_recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_bike_vo2",
+      "name": "VO2 intervals",
+      "sport": "bike",
+      "kind": "VO2max",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 5,
+          "length": 4,
+          "unit": "min",
+          "target": "bike_vo2max",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "4:00",
+            "target": "bike_recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_bike_30_30",
+      "name": "30/30",
+      "sport": "bike",
+      "kind": "VO2max",
+      "pattern": true,
+      "sets": 3,
+      "skip_last_recovery": false,
+      "between_sets": "5:00",
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 8,
+          "length": 30,
+          "unit": "s",
+          "target": "bike_anaerobic",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "0:30",
+            "target": "bike_recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_bike_over_under",
+      "name": "Over-unders 4×(2+1 min)",
+      "sport": "bike",
+      "kind": "Over-unders",
+      "pattern": false,
+      "sets": 4,
+      "skip_last_recovery": false,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 1,
+          "length": 2,
+          "unit": "min",
+          "target": "bike_under",
+          "note": null,
+          "recovery": null
+        },
+        {
+          "reps": 1,
+          "length": 1,
+          "unit": "min",
+          "target": "bike_over",
+          "note": null,
+          "recovery": null
+        }
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "id": "wo_bike_endurance",
+      "name": "Endurance",
+      "sport": "bike",
+      "type": "bike_endurance",
+      "name_pattern": "Endurance{extras} · {size}",
+      "description": "Steady, easy to talk.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_long",
+      "name": "Long ride",
+      "sport": "bike",
+      "type": "bike_long",
+      "name_pattern": "Long ride{extras} · {size}",
+      "description": "The week's long one: steady, eat and drink from the start.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_recovery",
+      "name": "Recovery ride",
+      "sport": "bike",
+      "type": "bike_recovery",
+      "name_pattern": "Recovery ride{extras} · {size}",
+      "description": "Very easy: the legs turn, nothing more.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_tempo",
+      "name": "Tempo",
+      "sport": "bike",
+      "type": "bike_tempo",
+      "name_pattern": "Tempo {main}{extras} · {size}",
+      "description": "Firm but even.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Time",
+          "time": "15:00"
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_bike_tempo",
+          "params": {
+            "sets": 1,
+            "reps": 3,
+            "length": 12,
+            "unit": "min",
+            "recovery_time": "5:00"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b4",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Time",
+          "time": "10:00"
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_sst",
+      "name": "SST",
+      "sport": "bike",
+      "type": "bike_sweet_spot",
+      "name_pattern": "SST {main}{extras} · {size}",
+      "description": "Sweet spot: just under the threshold.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Time",
+          "time": "10:00"
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_bike_sst",
+          "params": {
+            "sets": 1,
+            "reps": 2,
+            "length": 20,
+            "unit": "min",
+            "recovery_time": "5:00"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b4",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Time",
+          "time": "10:00"
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_threshold",
+      "name": "Threshold",
+      "sport": "bike",
+      "type": "bike_threshold",
+      "name_pattern": "Threshold {main}{extras} · {size}",
+      "description": "At the threshold, evenly from the first minute.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Time",
+          "time": "15:00"
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_bike_threshold",
+          "params": {
+            "sets": 1,
+            "reps": 3,
+            "length": 10,
+            "unit": "min",
+            "recovery_time": "5:00"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b4",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Time",
+          "time": "10:00"
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_vo2",
+      "name": "VO2",
+      "sport": "bike",
+      "type": "bike_vo2max",
+      "name_pattern": "VO2 {main}{extras} · {size}",
+      "description": "Hard: the last one as strong as the first.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Time",
+          "time": "15:00"
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_bike_vo2",
+          "params": {
+            "sets": 1,
+            "reps": 5,
+            "length": 4,
+            "unit": "min",
+            "recovery_time": "4:00"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b4",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Time",
+          "time": "10:00"
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_30_30",
+      "name": "30/30",
+      "sport": "bike",
+      "type": "bike_vo2max",
+      "name_pattern": "30/30 {main}{extras} · {size}",
+      "description": "30 seconds hard, 30 seconds easy.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Time",
+          "time": "15:00"
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_bike_30_30",
+          "params": {
+            "sets": 3,
+            "reps": 8,
+            "length": 30,
+            "unit": "s",
+            "recovery_time": "0:30",
+            "between_sets": "5:00"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Time",
+          "time": "10:00"
+        }
+      ]
+    },
+    {
+      "id": "wo_bike_over_under",
+      "name": "Over-unders",
+      "sport": "bike",
+      "type": "bike_threshold",
+      "name_pattern": "Over-unders{extras} · {size}",
+      "description": "Two minutes just under the threshold, one just over, without a rest.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Time",
+          "time": "15:00"
+        },
+        {
+          "id": "b2",
+          "kind": "repeat",
+          "reps": 3,
+          "blocks": [
+            {
+              "id": "b3",
+              "kind": "set",
+              "set": "set_bike_over_under",
+              "main": true
+            },
+            {
+              "id": "b4",
+              "kind": "step",
+              "type": "Recovery",
+              "ends": "Time",
+              "time": "5:00",
+              "target": "bike_recovery"
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "kind": "step",
+          "type": "Ride",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b6",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Time",
+          "time": "10:00"
+        }
+      ]
+    }
+  ],
+  "plans": []
+}

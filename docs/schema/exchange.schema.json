@@ -1,0 +1,2428 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://alex-planner.local/schema/exchange.schema.json",
+ "title": "The ALEX Planner share file (.alex.json), workspace schema version 9",
+ "description": "Generated from workspace.schema.json by alex/exchange_schema.py: do not edit. A share file carries library items (zones, workout types, sets, exercises, workouts, plans) in the workspace's own shapes, with the relaxations that make it easy to write by hand or by an AI. It never carries the profile, settings, calendar, calendar weeks, plan instances, strength phases or Garmin data. Check one with: python -m alex.exchange check FILE.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "schema"
+ ],
+ "properties": {
+  "format": {
+   "const": "alex-share",
+   "description": "Always 'alex-share'."
+  },
+  "schema": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 9,
+   "description": "The workspace schema the items are written in (now 9). Export writes the lowest schema that holds its items (D-W281): 3, 4 when a plan has week_notes, 5 when a plan day has a duration, 6 when it holds exercises, 7 when it holds rides (a zone's power, a cadence, a Ride step), 8 when it holds swims, 9 when a plan has days joined into a multisport session, so a file without them still opens in an older copy. An older number runs the items through the workspace migrations on import; a newer one is refused (made by a newer ALEX Planner)."
+  },
+  "name": {
+   "type": "string",
+   "description": "Optional title shown in the import preview. Export fills it from the first plan, else the first workout or set."
+  },
+  "description": {
+   "type": "string",
+   "description": "Optional text shown under the title in the import preview."
+  },
+  "sport": {
+   "$ref": "#/$defs/Sport",
+   "description": "Optional: the sport of every item that doesn't name its own. Left out = the recipient's default sport."
+  },
+  "app_version": {
+   "type": "string",
+   "description": "Written by export, shown in the preview, never checked."
+  },
+  "exported": {
+   "$ref": "#/$defs/LocalDateTime",
+   "description": "Written by export, shown in the preview, never checked."
+  },
+  "zones": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Zone"
+   },
+   "description": "Zones the items use, by key. A zone the recipient already has is not replaced: their own is used, so a shared plan runs at their paces."
+  },
+  "types": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/WorkoutType"
+   },
+   "description": "Workout types the workouts use, by key. A type the recipient already has is not replaced."
+  },
+  "sets": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Set"
+   },
+   "description": "Sets the workouts use. An id the recipient has with other content is a clash they decide (rename, replace or skip)."
+  },
+  "exercises": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Exercise"
+   },
+   "description": "Exercises the workouts name. One the recipient has under the same name is theirs; else it is added. Left out of a file that has none."
+  },
+  "workouts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Workout"
+   },
+   "description": "Workouts the plans use. Library ids are required: they are how a plan day names its workout."
+  },
+  "plans": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Plan"
+   },
+   "description": "Plans."
+  }
+ },
+ "$defs": {
+  "Mmss": {
+   "type": "string",
+   "pattern": "^[0-9]{1,3}:[0-5][0-9]$",
+   "description": "Minutes:seconds, e.g. \"75:00\" (a duration). Minutes may exceed 59."
+  },
+  "Pace": {
+   "type": "string",
+   "pattern": "^[0-9]{1,3}:[0-5][0-9](\\.[0-9])?$",
+   "description": "A pace per km as minutes:seconds, e.g. \"4:25\". QoL-15 (D-W251): optionally with tenths of a second, \"6:10.3\", when it was typed per mile (additive, no migration)."
+  },
+  "HourMinutes": {
+   "type": "string",
+   "pattern": "^(?!0{1,2}:00$)[0-9]{1,2}:[0-5][0-9]$",
+   "description": "Schema 5: a session's planned time as h:mm, e.g. \"1:15\" (above 0:00)."
+  },
+  "LocalDateTime": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$",
+   "description": "ISO 8601 local wall-clock time of the PC that wrote it, no offset (see docs/DECISIONS.md D-W12)."
+  },
+  "Sport": {
+   "type": "string",
+   "enum": [
+    "run",
+    "bike",
+    "swim",
+    "strength"
+   ],
+   "description": "v1 ships 'run' only; the others are reserved (WP17). A value is only valid when its sport module is installed (checked by alex/validate.py, not by the schema); new items need an enabled sport (profile.sports)."
+  },
+  "Weekday": {
+   "type": "string",
+   "enum": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ]
+  },
+  "Key": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_]*$",
+   "maxLength": 40,
+   "description": "Stable lower_snake key (zones, types, profile paces; strength phases use their own key rules)."
+  },
+  "TargetRef": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/Key"
+    }
+   ],
+   "description": "A run step's target (what the step sends to the watch): a zone key, or the reserved word \"none\" = explicitly no target. Omitted on a step = the workout type's default zone. No zone may use the key \"none\"."
+  },
+  "BlockId": {
+   "type": "string",
+   "pattern": "^[bd][0-9a-z]{1,12}$",
+   "description": "Stable id of a block within its workout: 'b' + base-36 for library blocks (legacy import: b + the Excel Step #), 'd' + base-36 for blocks added on a day. Never reused after a deletion."
+  },
+  "SetId": {
+   "type": "string",
+   "pattern": "^set_[a-z0-9_]+$",
+   "maxLength": 60
+  },
+  "WorkoutId": {
+   "type": "string",
+   "pattern": "^wo_[a-z0-9_]+$",
+   "maxLength": 60
+  },
+  "PlanId": {
+   "type": "string",
+   "pattern": "^plan_[a-z0-9_]+$",
+   "maxLength": 60
+  },
+  "PlanDayId": {
+   "type": "string",
+   "pattern": "^pd_[0-9a-z]{2,}$",
+   "maxLength": 40,
+   "description": "Added by the Phase 1 fix pack (D-W67): stable id of a plan day, unique within its plan ('pd_' + random base-36). The identity of a plan day everywhere (from_plan.day, conflict keys, shift matching, save-back, instance overrides), never (week, weekday)."
+  },
+  "Color": {
+   "type": "string",
+   "pattern": "^#[0-9A-Fa-f]{6}$"
+  },
+  "ExerciseId": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_]*$",
+   "maxLength": 60
+  },
+  "Rest": {
+   "type": "string",
+   "pattern": "^(lap|(?!0{1,3}:00$)[0-9]{1,3}:[0-5][0-9])$",
+   "description": "Schema 6: rest between sets, \"lap\" (until the lap button) or m:ss above 0:00."
+  },
+  "GarminExercise": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "category"
+   ],
+   "description": "Schema 6: an exercise of Garmin's list, by its keys; key omitted = the category's general entry.",
+   "properties": {
+    "category": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "key": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 160
+    }
+   }
+  },
+  "Exercise": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name"
+   ],
+   "description": "Schema 6 (sports/strength.md#my-exercises): one of My exercises.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/ExerciseId"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sport": {
+     "$ref": "#/$defs/Sport",
+     "description": "Optional in a share file; left out = the file's sport, else the recipient's default sport."
+    },
+    "garmin": {
+     "$ref": "#/$defs/GarminExercise",
+     "description": "Omitted = not matched with Garmin's list."
+    },
+    "per_side": {
+     "type": "boolean",
+     "description": "The default of the exercise's lines."
+    },
+    "cue": {
+     "type": "string",
+     "description": "Shown with every line of the exercise."
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Short texts, one per guess made while writing the item (for example 'recovery not given: 400 m jog'). The import preview lists all of them; they are never stored in the workspace."
+    }
+   }
+  },
+  "WeekNote": {
+   "type": "string",
+   "maxLength": 500,
+   "description": "Schema 4, QoL-19 (D-W286): a week's note, free text up to 500 characters, line breaks kept. Never sent to Garmin."
+  },
+  "Slot": {
+   "type": "string",
+   "enum": [
+    "am",
+    "pm"
+   ],
+   "description": "Added by WP10c (D-W190), optional on sessions and plan days: the time of day. Omitted = any time. It orders the sessions of one day (am, any, pm, then a stable order), is never sent to Garmin (it doesn't change a workout's hash) and is kept for timed calendar events later (QoL-21)."
+  },
+  "Tolerance": {
+   "type": "object",
+   "additionalProperties": false,
+   "minProperties": 1,
+   "maxProperties": 1,
+   "description": "One side of a pace tolerance: seconds per km or % of the centre.",
+   "properties": {
+    "s": {
+     "type": "number",
+     "minimum": 0
+    },
+    "pct": {
+     "type": "number",
+     "minimum": 0
+    }
+   }
+  },
+  "ZoneMode": {
+   "type": "string",
+   "enum": [
+    "hr",
+    "pace",
+    "power",
+    "css",
+    "effort"
+   ],
+   "description": "Which definition of a zone is sent to Garmin (schema 7: power, a bike zone; schema 8: css and effort, a swim zone)."
+  },
+  "Pool": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "length",
+    "unit"
+   ],
+   "description": "Schema 8 (docs/sports/swim.md#data): a pool's length in its own unit, up to 2 decimals.",
+   "properties": {
+    "length": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 100
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "m",
+      "yd"
+     ]
+    }
+   }
+  },
+  "PaceRef": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "from_profile"
+   ],
+   "description": "A profile pace, optionally +/- seconds.",
+   "properties": {
+    "from_profile": {
+     "$ref": "#/$defs/Key"
+    },
+    "offset_s": {
+     "type": "number",
+     "description": "Omitted when null/0."
+    }
+   }
+  },
+  "PaceCentre": {
+   "description": "Centre of a pace definition (data-model.md#zones-and-types): profile pace (± s), % of a profile pace, or absolute.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "from_profile"
+     ],
+     "properties": {
+      "from_profile": {
+       "$ref": "#/$defs/Key"
+      },
+      "offset_s": {
+       "type": "number"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "pct_of",
+      "pct"
+     ],
+     "properties": {
+      "pct_of": {
+       "$ref": "#/$defs/Key"
+      },
+      "pct": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "pace"
+     ],
+     "properties": {
+      "pace": {
+       "$ref": "#/$defs/Pace"
+      }
+     }
+    }
+   ]
+  },
+  "PaceSpec": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "centre"
+   ],
+   "properties": {
+    "centre": {
+     "$ref": "#/$defs/PaceCentre"
+    },
+    "faster": {
+     "$ref": "#/$defs/Tolerance",
+     "description": "Omitted = settings.default_pace_tolerance. Low (fast end) = centre - faster."
+    },
+    "slower": {
+     "$ref": "#/$defs/Tolerance",
+     "description": "Omitted = settings.default_pace_tolerance. High (slow end) = centre + slower."
+    }
+   }
+  },
+  "HrSpec": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "basis",
+    "low_pct",
+    "high_pct"
+   ],
+   "properties": {
+    "basis": {
+     "type": "string",
+     "enum": [
+      "max",
+      "hrr",
+      "lthr"
+     ]
+    },
+    "low_pct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "null = a cap; the engine sends settings.hr_cap_floor_bpm as low."
+    },
+    "high_pct": {
+     "type": "number"
+    }
+   }
+  },
+  "PowerSpec": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "low_pct",
+    "high_pct"
+   ],
+   "description": "Schema 7: a power range in % of the profile's FTP, low below high.",
+   "properties": {
+    "low_pct": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 300
+    },
+    "high_pct": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 300
+    }
+   }
+  },
+  "CssSpec": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "offset_s"
+   ],
+   "description": "Schema 8: a swim pace, as whole seconds added to the profile's CSS per 100 of the profile pool's unit (+ = slower).",
+   "properties": {
+    "offset_s": {
+     "type": "integer",
+     "minimum": -60,
+     "maximum": 60
+    }
+   }
+  },
+  "Effort": {
+   "type": "string",
+   "enum": [
+    "recovery",
+    "easy",
+    "moderate",
+    "hard",
+    "very_hard",
+    "all_out",
+    "ascend",
+    "descend"
+   ],
+   "description": "Schema 8: one of Garmin's effort words for a swim step."
+  },
+  "Stroke": {
+   "type": "string",
+   "enum": [
+    "free",
+    "back",
+    "breast",
+    "fly",
+    "im",
+    "mixed",
+    "any"
+   ],
+   "description": "Schema 8: a swim line's stroke."
+  },
+  "Drill": {
+   "type": "string",
+   "enum": [
+    "kick",
+    "pull",
+    "drill",
+    "none"
+   ],
+   "description": "Schema 8."
+  },
+  "Equipment": {
+   "type": "string",
+   "enum": [
+    "fins",
+    "kickboard",
+    "paddles",
+    "pull_buoy",
+    "snorkel",
+    "none"
+   ],
+   "description": "Schema 8."
+  },
+  "LineRest": {
+   "type": "string",
+   "pattern": "^(lap|none|@?(?!0{1,3}:00$)[0-9]{1,3}:[0-5][0-9])$",
+   "description": "The rest of a line: m:ss, \"lap\", \"none\" or, a swim line only (schema 8), \"@m:ss\" = a send-off, leave every m:ss."
+  },
+  "Cadence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "low",
+    "high"
+   ],
+   "description": "Schema 7: a cadence range in rpm (low at most high), sent beside the step's target, or as the target when nothing else is sent.",
+   "properties": {
+    "low": {
+     "type": "integer",
+     "minimum": 30,
+     "maximum": 200
+    },
+    "high": {
+     "type": "integer",
+     "minimum": 30,
+     "maximum": 200
+    }
+   }
+  },
+  "AssumedPace": {
+   "description": "Assumed pace of a zone without a pace definition: absolute mm:ss or a profile pace (± s). A zone with a pace definition has none (its centre is the assumed pace).",
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Pace"
+    },
+    {
+     "$ref": "#/$defs/PaceRef"
+    }
+   ]
+  },
+  "Zone": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "key"
+   ],
+   "description": "A zone: a named intensity (docs/data-model.md#zones-and-types; 'Target' before schema 3, D-W86). It may carry an HR definition, a pace definition, both, or neither (e.g. Jog: nothing is sent, only an assumed pace). What is sent to Garmin: the definition named by 'mode', else by profile.<sport>.zone_mode; if the zone lacks that definition it sends the other one; with neither, no target. Keys other than key/name/sport are omitted when null.",
+   "properties": {
+    "key": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/Key"
+      },
+      {
+       "not": {
+        "const": "none"
+       }
+      }
+     ],
+     "description": "\"none\" is reserved (TargetRef)."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional in a share file; left out = the key."
+    },
+    "sport": {
+     "$ref": "#/$defs/Sport",
+     "description": "Optional in a share file; left out = the file's sport, else the recipient's default sport."
+    },
+    "hr": {
+     "$ref": "#/$defs/HrSpec",
+     "description": "HR definition."
+    },
+    "pace": {
+     "$ref": "#/$defs/PaceSpec",
+     "description": "Pace definition (centre + tolerance)."
+    },
+    "mode": {
+     "$ref": "#/$defs/ZoneMode",
+     "description": "Per-zone override of the profile's zone_mode (what is sent to the watch); must name a definition the zone has. Omitted = the profile default."
+    },
+    "assumed_pace": {
+     "$ref": "#/$defs/AssumedPace",
+     "description": "Zones without a pace definition; omitted = settings.default_pace."
+    },
+    "power": {
+     "$ref": "#/$defs/PowerSpec",
+     "description": "Schema 7: power definition (a bike zone; a bike zone has no pace)."
+    },
+    "css": {
+     "$ref": "#/$defs/CssSpec",
+     "description": "Schema 8: pace definition of a swim zone, from the profile's CSS."
+    },
+    "effort": {
+     "$ref": "#/$defs/Effort",
+     "description": "Schema 8: effort definition of a swim zone."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "pace"
+      ]
+     },
+     "then": {
+      "not": {
+       "required": [
+        "assumed_pace"
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "hr"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "hr"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "pace"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "pace"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "power"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "power"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "css"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "css"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "effort"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "effort"
+      ]
+     }
+    }
+   ]
+  },
+  "WorkoutType": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "key"
+   ],
+   "description": "Workout type, its colour, whether its sessions are quality sessions and its default zone. Identified by 'key' (D-W07, decided); references use the key, so renaming never rewrites anything. Optional keys are omitted when null.",
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/Key"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional in a share file; left out = the key."
+    },
+    "sport": {
+     "$ref": "#/$defs/Sport",
+     "description": "Optional in a share file; left out = the file's sport, else the recipient's default sport."
+    },
+    "color": {
+     "$ref": "#/$defs/Color",
+     "description": "Optional in a share file; left out = grey #CCCCCC."
+    },
+    "quality": {
+     "type": "boolean",
+     "description": "D-W92: sessions of this type count as quality sessions (the weekly \"quality\" count). A speed variant (the type another type names as its speed_type) takes its base type's value. Migrated from schema 2: true when main_kinds is not empty. Optional in a share file; left out = false."
+    },
+    "default_zone": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Key"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Default zone: run steps of a workout of this type that have no target use it. null = no zone (no target). Optional in a share file; left out = no default zone."
+    },
+    "main_kinds": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true,
+     "description": "Set kinds for which the workout builder proposes this type when a main set of that kind is flagged (the user can change it). Not the quality rule any more (D-W92)."
+    },
+    "speed_type": {
+     "$ref": "#/$defs/Key",
+     "description": "Type shown on the calendar when a day of this type has a set of a speed kind (run: Strides, Hill sprints), e.g. ga -> ga_speed ('GA + speed')."
+    }
+   }
+  },
+  "Recovery": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "by"
+   ],
+   "description": "Recovery after each rep. Keys other than 'by' are omitted when null.",
+   "properties": {
+    "by": {
+     "type": "string",
+     "enum": [
+      "% of rep",
+      "Time",
+      "Distance",
+      "Lap button"
+     ]
+    },
+    "pct": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "'% of rep': recovery = ROUND(pct/100 x rep seconds / 5) x 5 s. For a pattern it is the default."
+    },
+    "km": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "'Distance'."
+    },
+    "time": {
+     "$ref": "#/$defs/Mmss",
+     "description": "'Time'."
+    },
+    "lap_km": {
+     "type": "number",
+     "minimum": 0,
+     "description": "'Lap button': estimated km."
+    },
+    "target": {
+     "$ref": "#/$defs/Key"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "Segment": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "length"
+   ],
+   "properties": {
+    "reps": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "description": "A pattern's default count (D-W96); null when it has none. The block or the day gives it where the set is used. Optional in a share file; left out = none."
+    },
+    "length": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "In 'unit'. A pattern's default length (D-W96); null when it has none."
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "m",
+      "km",
+      "mi",
+      "min",
+      "s"
+     ],
+     "description": "m/km/mi = distance, min/s = time. A pattern's unit is the default. QoL-15 (D-W253) added mi; a rep length keeps its own unit whatever settings.units says. Optional in a share file; left out = m."
+    },
+    "target": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Key"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Optional in a share file; left out = no target."
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Watch note; {length} is replaced by the rep length text. Optional in a share file; left out = none."
+    },
+    "recovery": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Recovery"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Optional in a share file; left out = no recovery."
+    },
+    "cadence": {
+     "$ref": "#/$defs/Cadence",
+     "description": "Schema 7, a bike set: the cadence of the rep."
+    }
+   }
+  },
+  "Set": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "kind",
+    "segments"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/SetId"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Library display name (the Garmin step name comes from the auto name or name_override)."
+    },
+    "sport": {
+     "$ref": "#/$defs/Sport",
+     "description": "Optional in a share file; left out = the file's sport, else the recipient's default sport."
+    },
+    "kind": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Sport-module set kind. Run: Hill sprints, Strides, VO2max, Tempo, Hill repeats, Race pace, Race. Every kind is an ordinary set: any number of set blocks of any kind, in any order, in a workout."
+    },
+    "pattern": {
+     "type": "boolean",
+     "description": "true = parametric: one segment whose reps / length (when given) and recovery are the defaults, and 'sets' / 'between_sets' too; the set block (and a day's override) gives sets/reps/length/unit/recovery/between sets, and the server copies these defaults into a set block written without params (D-W97). Strides and hill sprints are patterns (D-W96): one 'Strides' set and one 'Hill sprints' set. Optional in a share file; left out = false."
+    },
+    "sets": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Optional in a share file; left out = 1."
+    },
+    "skip_last_recovery": {
+     "type": "boolean",
+     "description": "Optional in a share file; left out = false."
+    },
+    "between_sets": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Mmss"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Optional in a share file; left out = none."
+    },
+    "name_override": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Optional in a share file; left out = none."
+    },
+    "segments": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/Segment"
+     }
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Short texts, one per guess made while writing the item (for example 'recovery not given: 400 m jog'). The import preview lists all of them; they are never stored in the workspace."
+    }
+   },
+   "if": {
+    "properties": {
+     "pattern": {
+      "const": true
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "segments": {
+      "maxItems": 1
+     }
+    }
+   }
+  },
+  "Params": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Pattern parameters. Canonical form omits null keys; null is accepted on read. Missing = the pattern's default; the server copies the set's current defaults into a set block written without params (D-W97), so a later change of the defaults never changes an existing use.",
+   "properties": {
+    "sets": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "reps": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "length": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "m",
+      "km",
+      "mi",
+      "min",
+      "s",
+      null
+     ]
+    },
+    "recovery_pct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    },
+    "recovery_km": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "D-W96: the recovery distance of a pattern whose recovery is by distance."
+    },
+    "recovery_time": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Mmss"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "D-W96: the recovery time of a pattern whose recovery is by time."
+    },
+    "recovery_lap_km": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "D-W96: the estimated km of a pattern whose recovery ends with the lap button."
+    },
+    "between_sets": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Mmss"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "D-W96: the rest between the sets of a pattern (the set's own between_sets is the default)."
+    }
+   }
+  },
+  "Block": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind"
+   ],
+   "description": "One block of a workout (docs/data-model.md#blocks): a run step, a set (a set from the library + params), or a repeat of child blocks (the tree shape allows nesting, but the run module refuses nested repeats and sets inside a repeat: DECISIONS D-W36). All blocks are equal: any can be added, removed or reordered, warm-up and cool-down included. Keys other than id/kind are omitted when null; keys that don't belong to the kind are refused.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/BlockId",
+     "description": "Optional in a share file; left out = numbered b1, b2, ... in tree order, skipping ids already used in the workout. A block that a plan day changes (overrides, removed, added.after) must have an id in the file."
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "step",
+      "set",
+      "repeat",
+      "exercise",
+      "swim"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "Warm-up",
+      "Run",
+      "Interval",
+      "Recovery",
+      "Rest",
+      "Cool-down",
+      "Progression",
+      "Ride",
+      "Swim",
+      "Main"
+     ],
+     "description": "step: the step type. swim (schema 8): Warm-up, Swim, Main or Cool-down (omitted = Swim)."
+    },
+    "ends": {
+     "type": "string",
+     "enum": [
+      "Distance",
+      "Time",
+      "Lap button",
+      "Fill"
+     ],
+     "description": "step: how it ends. Fill = takes a share of what the total km leaves (docs/data-model.md#blocks)."
+    },
+    "km": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "step, ends Distance."
+    },
+    "time": {
+     "$ref": "#/$defs/Mmss",
+     "description": "step, ends Time."
+    },
+    "lap_km": {
+     "type": "number",
+     "minimum": 0,
+     "description": "step, ends Lap button: estimated km."
+    },
+    "share": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "step, ends Fill: share (omitted = 1)."
+    },
+    "target": {
+     "$ref": "#/$defs/TargetRef",
+     "description": "step, swim: zone key; \"none\" = no target; omitted = the workout type's default zone."
+    },
+    "progress_to": {
+     "$ref": "#/$defs/Key",
+     "description": "step, type Progression: end zone (both zones need a pace definition)."
+    },
+    "note": {
+     "type": "string",
+     "description": "step, swim: watch note."
+    },
+    "set": {
+     "$ref": "#/$defs/SetId",
+     "description": "set: the library set."
+    },
+    "params": {
+     "$ref": "#/$defs/Params",
+     "description": "set: pattern parameters (the workout's defaults for this block)."
+    },
+    "main": {
+     "type": "boolean",
+     "description": "set: true = the workout's main set (at most one per workout, optional). Its name fills {main}; its kind suggests the type."
+    },
+    "reps": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "repeat: number of passes. swim: how many times the length is swum (omitted = 1)."
+    },
+    "skip_last": {
+     "type": "boolean",
+     "description": "repeat: leave the last step out of the last pass; of a set or a repeat at its end, only the recovery it ends with."
+    },
+    "blocks": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/Block"
+     },
+     "description": "repeat: child blocks."
+    },
+    "exercise": {
+     "$ref": "#/$defs/ExerciseId",
+     "description": "exercise (schema 6): the id of one of the exercises."
+    },
+    "sets": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "exercise: number of sets (omitted = 1)."
+    },
+    "length": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "exercise: the amount of one set, in unit (omitted = until the lap button). swim: the length of one rep, in the pool's unit or in unit."
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "reps",
+      "s",
+      "min",
+      "m"
+     ],
+     "description": "exercise: the unit of length. swim: s or min (omitted = a distance in the pool's unit)."
+    },
+    "per_side": {
+     "type": "boolean",
+     "description": "exercise: the amount is for each side (omitted = the exercise's default)."
+    },
+    "load": {
+     "type": "string",
+     "description": "exercise: free text, e.g. \"backpack\", \"20 kg\"."
+    },
+    "rest": {
+     "$ref": "#/$defs/LineRest",
+     "description": "exercise: rest after each set, m:ss, \"lap\" or \"none\" (omitted = the workout's). swim: rest after each rep."
+    },
+    "cadence": {
+     "$ref": "#/$defs/Cadence",
+     "description": "step (schema 7, a ride): the cadence."
+    },
+    "stroke": {
+     "$ref": "#/$defs/Stroke",
+     "description": "swim (schema 8): omitted = free."
+    },
+    "drill": {
+     "$ref": "#/$defs/Drill",
+     "description": "swim: omitted = none."
+    },
+    "equipment": {
+     "$ref": "#/$defs/Equipment",
+     "description": "swim: omitted = none."
+    },
+    "after": {
+     "$ref": "#/$defs/LineRest",
+     "description": "swim: rest after the last rep (docs/sports/swim.md#rest says what an omitted one means)."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "step"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "type",
+       "ends"
+      ],
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "set"
+         ]
+        },
+        {
+         "required": [
+          "params"
+         ]
+        },
+        {
+         "required": [
+          "main"
+         ]
+        },
+        {
+         "required": [
+          "reps"
+         ]
+        },
+        {
+         "required": [
+          "skip_last"
+         ]
+        },
+        {
+         "required": [
+          "blocks"
+         ]
+        },
+        {
+         "required": [
+          "exercise"
+         ]
+        },
+        {
+         "required": [
+          "sets"
+         ]
+        },
+        {
+         "required": [
+          "length"
+         ]
+        },
+        {
+         "required": [
+          "unit"
+         ]
+        },
+        {
+         "required": [
+          "per_side"
+         ]
+        },
+        {
+         "required": [
+          "load"
+         ]
+        },
+        {
+         "required": [
+          "rest"
+         ]
+        },
+        {
+         "required": [
+          "stroke"
+         ]
+        },
+        {
+         "required": [
+          "drill"
+         ]
+        },
+        {
+         "required": [
+          "equipment"
+         ]
+        },
+        {
+         "required": [
+          "after"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "set"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "set"
+      ],
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "type"
+         ]
+        },
+        {
+         "required": [
+          "ends"
+         ]
+        },
+        {
+         "required": [
+          "km"
+         ]
+        },
+        {
+         "required": [
+          "time"
+         ]
+        },
+        {
+         "required": [
+          "lap_km"
+         ]
+        },
+        {
+         "required": [
+          "share"
+         ]
+        },
+        {
+         "required": [
+          "target"
+         ]
+        },
+        {
+         "required": [
+          "progress_to"
+         ]
+        },
+        {
+         "required": [
+          "note"
+         ]
+        },
+        {
+         "required": [
+          "reps"
+         ]
+        },
+        {
+         "required": [
+          "skip_last"
+         ]
+        },
+        {
+         "required": [
+          "blocks"
+         ]
+        },
+        {
+         "required": [
+          "exercise"
+         ]
+        },
+        {
+         "required": [
+          "sets"
+         ]
+        },
+        {
+         "required": [
+          "length"
+         ]
+        },
+        {
+         "required": [
+          "unit"
+         ]
+        },
+        {
+         "required": [
+          "per_side"
+         ]
+        },
+        {
+         "required": [
+          "load"
+         ]
+        },
+        {
+         "required": [
+          "rest"
+         ]
+        },
+        {
+         "required": [
+          "cadence"
+         ]
+        },
+        {
+         "required": [
+          "stroke"
+         ]
+        },
+        {
+         "required": [
+          "drill"
+         ]
+        },
+        {
+         "required": [
+          "equipment"
+         ]
+        },
+        {
+         "required": [
+          "after"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "repeat"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "reps",
+       "blocks"
+      ],
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "type"
+         ]
+        },
+        {
+         "required": [
+          "ends"
+         ]
+        },
+        {
+         "required": [
+          "km"
+         ]
+        },
+        {
+         "required": [
+          "time"
+         ]
+        },
+        {
+         "required": [
+          "lap_km"
+         ]
+        },
+        {
+         "required": [
+          "share"
+         ]
+        },
+        {
+         "required": [
+          "target"
+         ]
+        },
+        {
+         "required": [
+          "progress_to"
+         ]
+        },
+        {
+         "required": [
+          "note"
+         ]
+        },
+        {
+         "required": [
+          "set"
+         ]
+        },
+        {
+         "required": [
+          "params"
+         ]
+        },
+        {
+         "required": [
+          "main"
+         ]
+        },
+        {
+         "required": [
+          "exercise"
+         ]
+        },
+        {
+         "required": [
+          "sets"
+         ]
+        },
+        {
+         "required": [
+          "length"
+         ]
+        },
+        {
+         "required": [
+          "unit"
+         ]
+        },
+        {
+         "required": [
+          "per_side"
+         ]
+        },
+        {
+         "required": [
+          "load"
+         ]
+        },
+        {
+         "required": [
+          "rest"
+         ]
+        },
+        {
+         "required": [
+          "cadence"
+         ]
+        },
+        {
+         "required": [
+          "stroke"
+         ]
+        },
+        {
+         "required": [
+          "drill"
+         ]
+        },
+        {
+         "required": [
+          "equipment"
+         ]
+        },
+        {
+         "required": [
+          "after"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "exercise"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "exercise"
+      ],
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "type"
+         ]
+        },
+        {
+         "required": [
+          "ends"
+         ]
+        },
+        {
+         "required": [
+          "km"
+         ]
+        },
+        {
+         "required": [
+          "time"
+         ]
+        },
+        {
+         "required": [
+          "lap_km"
+         ]
+        },
+        {
+         "required": [
+          "share"
+         ]
+        },
+        {
+         "required": [
+          "target"
+         ]
+        },
+        {
+         "required": [
+          "progress_to"
+         ]
+        },
+        {
+         "required": [
+          "set"
+         ]
+        },
+        {
+         "required": [
+          "params"
+         ]
+        },
+        {
+         "required": [
+          "main"
+         ]
+        },
+        {
+         "required": [
+          "reps"
+         ]
+        },
+        {
+         "required": [
+          "skip_last"
+         ]
+        },
+        {
+         "required": [
+          "blocks"
+         ]
+        },
+        {
+         "required": [
+          "cadence"
+         ]
+        },
+        {
+         "required": [
+          "stroke"
+         ]
+        },
+        {
+         "required": [
+          "drill"
+         ]
+        },
+        {
+         "required": [
+          "equipment"
+         ]
+        },
+        {
+         "required": [
+          "after"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "swim"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "type": {
+        "enum": [
+         "Warm-up",
+         "Swim",
+         "Main",
+         "Cool-down"
+        ]
+       },
+       "unit": {
+        "enum": [
+         "s",
+         "min"
+        ]
+       },
+       "reps": {
+        "maximum": 99
+       }
+      },
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "ends"
+         ]
+        },
+        {
+         "required": [
+          "km"
+         ]
+        },
+        {
+         "required": [
+          "time"
+         ]
+        },
+        {
+         "required": [
+          "lap_km"
+         ]
+        },
+        {
+         "required": [
+          "share"
+         ]
+        },
+        {
+         "required": [
+          "progress_to"
+         ]
+        },
+        {
+         "required": [
+          "set"
+         ]
+        },
+        {
+         "required": [
+          "params"
+         ]
+        },
+        {
+         "required": [
+          "main"
+         ]
+        },
+        {
+         "required": [
+          "skip_last"
+         ]
+        },
+        {
+         "required": [
+          "blocks"
+         ]
+        },
+        {
+         "required": [
+          "exercise"
+         ]
+        },
+        {
+         "required": [
+          "sets"
+         ]
+        },
+        {
+         "required": [
+          "per_side"
+         ]
+        },
+        {
+         "required": [
+          "load"
+         ]
+        },
+        {
+         "required": [
+          "cadence"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "BlockOverride": {
+   "type": "object",
+   "additionalProperties": false,
+   "minProperties": 1,
+   "description": "A day's change to one library block, keyed by block id (calendar entry or plan day). Only the keys given change. Set blocks: 'set' swaps the set; 'params' merge over the block's params when 'set' is absent, and stand alone when 'set' is given (missing values = the pattern's defaults, reps 1, as the Excel calendar did). Step blocks: km / time / lap_km / share / target / progress_to / note. Repeat blocks: reps. Keys are omitted when null.",
+   "properties": {
+    "set": {
+     "$ref": "#/$defs/SetId"
+    },
+    "params": {
+     "$ref": "#/$defs/Params"
+    },
+    "km": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "time": {
+     "$ref": "#/$defs/Mmss"
+    },
+    "lap_km": {
+     "type": "number",
+     "minimum": 0
+    },
+    "share": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "target": {
+     "$ref": "#/$defs/TargetRef"
+    },
+    "progress_to": {
+     "$ref": "#/$defs/Key"
+    },
+    "note": {
+     "type": "string"
+    },
+    "reps": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "sets": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "length": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "reps",
+      "s",
+      "min",
+      "m"
+     ]
+    },
+    "per_side": {
+     "type": "boolean"
+    },
+    "load": {
+     "type": "string"
+    },
+    "rest": {
+     "$ref": "#/$defs/LineRest"
+    },
+    "cadence": {
+     "$ref": "#/$defs/Cadence"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "Warm-up",
+      "Swim",
+      "Main",
+      "Cool-down"
+     ],
+     "description": "Schema 8, a swim line only: a step's type never changes on a day."
+    },
+    "stroke": {
+     "$ref": "#/$defs/Stroke"
+    },
+    "drill": {
+     "$ref": "#/$defs/Drill"
+    },
+    "equipment": {
+     "$ref": "#/$defs/Equipment"
+    },
+    "after": {
+     "$ref": "#/$defs/LineRest"
+    }
+   }
+  },
+  "AddedBlock": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "block"
+   ],
+   "description": "A block added on one day. It goes right after the block 'after' (in that block's list, at any depth), or first in the workout when 'after' is null. Several added blocks with the same 'after' keep their order in the list. Its id starts with 'd'.",
+   "properties": {
+    "after": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/BlockId"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Optional in a share file; left out = null (added first)."
+    },
+    "block": {
+     "$ref": "#/$defs/Block"
+    }
+   }
+  },
+  "Workout": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "type",
+    "blocks"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/WorkoutId"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sport": {
+     "$ref": "#/$defs/Sport",
+     "description": "Optional in a share file; left out = the file's sport, else the recipient's default sport."
+    },
+    "type": {
+     "$ref": "#/$defs/Key",
+     "description": "WorkoutType key (same sport). Picked explicitly; when a main set exists the builder proposes the type whose main_kinds has the set's kind."
+    },
+    "name_pattern": {
+     "type": "string",
+     "description": "Uses {km}, {main} (the main set's name, empty without one) and {extras} (what a day changes in the non-main sets: ' + 6 strides', ' (no strides)'; docs/data-model.md#workouts-and-sets). Optional in a share file; left out = the workout's name followed by '{extras} · {dist}' ('{main}' is added before '{extras}' when the workout has a main set)."
+    },
+    "description": {
+     "type": "string",
+     "description": "Garmin + calendar description; {km} allowed. Optional in a share file; left out = empty."
+    },
+    "fill_min_km": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "null = settings.fill_min_km. Optional in a share file; left out = null (the recipient's setting)."
+    },
+    "halfway": {
+     "type": "boolean",
+     "description": "Halfway split on by default. Optional in a share file; left out = false."
+    },
+    "blocks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Block"
+     },
+     "description": "Ordered list of blocks (a tree: repeats hold child blocks). Block ids are unique across the whole tree."
+    },
+    "duration": {
+     "$ref": "#/$defs/HourMinutes",
+     "description": "Schema 6 (strength): a typed duration; omitted = the estimate."
+    },
+    "rest": {
+     "$ref": "#/$defs/Rest",
+     "description": "Schema 6 (strength): rest between the sets of its lines; omitted = settings.rest_between_sets."
+    },
+    "pool": {
+     "$ref": "#/$defs/Pool",
+     "description": "Schema 8 (swim): the pool its lines' lengths are in; omitted = the profile's."
+    },
+    "open_water": {
+     "type": "boolean",
+     "description": "Schema 8 (swim): true = swum in open water: no pool, no blocks, sized by duration, never sent to Garmin."
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Short texts, one per guess made while writing the item (for example 'recovery not given: 400 m jog'). The import preview lists all of them; they are never stored in the workspace."
+    }
+   }
+  },
+  "Multi": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "leg"
+   ],
+   "description": "Schema 9 (docs/sports/multisport.md#data): what makes a session (or a plan day) one leg of a multisport session: the ones with the same id, 2 to 9 of them, one after the other. They share the date and the slot (in a plan: week, weekday and slot) and are numbered 1 to n. Each stays a session of its own sport, with its own size. name, transitions, send_rest and race are on leg 1 only, like the calendar's 'start' and a plan day's 'race'.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^ms_[0-9a-z_]{2,80}$",
+     "description": "The same on every leg; another one for each multisport session. A session made by applying a plan has the plan's id + '_' + the applied plan's id."
+    },
+    "leg": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9
+    },
+    "gap": {
+     "type": "string",
+     "pattern": "^[0-5]?[0-9]:[0-5][0-9]$",
+     "description": "The planned transition after this leg, m:ss up to 59:59; not on the last leg. For the calendar only, never sent to Garmin. Omitted = none planned."
+    },
+    "time": {
+     "type": "string",
+     "pattern": "^[0-9]{1,2}:[0-5][0-9]:[0-5][0-9]$",
+     "description": "The time expected for this leg, h:mm:ss. Omitted = the session's own estimate."
+    },
+    "km": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 20,
+     "description": "The distance of a leg that stays in the app (an open-water swim), which has none of its own."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60,
+     "description": "Leg 1: the name of the whole. Omitted = the legs' names joined by ' + '."
+    },
+    "transitions": {
+     "type": "boolean",
+     "description": "Leg 1: false = the watch doesn't pause for the transitions. Omitted = it does."
+    },
+    "send_rest": {
+     "type": "boolean",
+     "description": "Leg 1: true = when a leg stays in the app (open water), the others are sent to Garmin anyway. Omitted = nothing is sent."
+    },
+    "race": {
+     "type": "string",
+     "enum": [
+      "tri_sprint",
+      "tri_olympic",
+      "tri_703",
+      "tri_full",
+      "du_sprint",
+      "du_standard",
+      "aquathlon"
+     ],
+     "description": "Leg 1: the race form's distance it was made with."
+    }
+   }
+  },
+  "PlanDay": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "week",
+    "weekday",
+    "workout"
+   ],
+   "description": "One day of a plan. Same day format as a calendar entry (workout + km + overrides / removed / added / local_blocks + strength, note, halfway); optional keys are omitted when null or empty. A plan may hold days of several sports (D-W67), and any number of days on one week and weekday, of any sport (doubles, WP10c, D-W188); the slot orders them.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/PlanDayId",
+     "description": "Optional in a share file; left out = a new pd_ id."
+    },
+    "week": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "weekday": {
+     "$ref": "#/$defs/Weekday"
+    },
+    "slot": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Slot"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "WP10c (D-W190): am / pm; omitted = any time."
+    },
+    "sport": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Sport"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "D-W67: omitted = the plan's sport."
+    },
+    "workout": {
+     "$ref": "#/$defs/WorkoutId"
+    },
+    "km": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "Total km. Omitted for sports without distance; the run module requires it (D-W93: a plan that isn't a draft is refused on save without it)."
+    },
+    "duration": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/HourMinutes"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Schema 5 (D-W357), optional: the size of a day whose sport is sized by time (never both km and duration)."
+    },
+    "overrides": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "propertyNames": {
+      "$ref": "#/$defs/BlockId"
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/BlockOverride"
+     },
+     "description": "Block id -> change, for library blocks."
+    },
+    "removed": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "$ref": "#/$defs/BlockId"
+     },
+     "uniqueItems": true,
+     "description": "Library block ids left out that day."
+    },
+    "added": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "$ref": "#/$defs/AddedBlock"
+     }
+    },
+    "local_blocks": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "$ref": "#/$defs/Block"
+     },
+     "description": "Non-null = the day has its own copy of the block list (it was reordered); see CalendarEntry.local_blocks."
+    },
+    "strength": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "halfway": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "race": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RaceKind"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "D-W45: 'final' = the plan's final race (at most one per plan; a 'race' anchor puts it on the chosen date; the day shift never moves it); 'tune_up' = a race inside the block that anchors nothing and moves with the day shift like any other day. Omitted for ordinary days."
+    },
+    "multi": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Multi"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Schema 9, optional: this day is a leg of a multisport session. The legs of the final race are all fixed on race day; race 'final' is on leg 1."
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Short texts, one per guess made while writing the item (for example 'recovery not given: 400 m jog'). The import preview lists all of them; they are never stored in the workspace."
+    }
+   }
+  },
+  "RaceKind": {
+   "type": "string",
+   "enum": [
+    "final",
+    "tune_up"
+   ],
+   "description": "D-W45: the kind of race on a plan day."
+  },
+  "Anchor": {
+   "type": "string",
+   "enum": [
+    "race",
+    "start"
+   ],
+   "description": "D-W46: race = the plan's final race lands on the chosen date and every day moves by the same number of days (needs exactly one final race); start = week 1 is the week of the chosen date (its Monday is week 1's Monday). Plan weeks are always Mon-Sun internally (I-16); settings.week_starts only changes the display and which week the chosen date falls in. Tune-up races never anchor anything."
+  },
+  "Plan": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "days"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/PlanId"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sport": {
+     "$ref": "#/$defs/Sport",
+     "description": "Optional in a share file; left out = the file's sport, else the recipient's default sport."
+    },
+    "weeks": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Optional in a share file; left out = the highest week of its days."
+    },
+    "anchor": {
+     "$ref": "#/$defs/Anchor",
+     "description": "The plan's default anchor; a plan without a final race can only be start-anchored. Optional in a share file; left out = 'race' when a day is the final race, else 'start'."
+    },
+    "days": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/PlanDay"
+     },
+     "contains": {
+      "type": "object",
+      "required": [
+       "race"
+      ],
+      "properties": {
+       "race": {
+        "const": "final"
+       }
+      }
+     },
+     "minContains": 0,
+     "maxContains": 1,
+     "description": "At most one day has race 'final'. Days after the final race are allowed (D-W46)."
+    },
+    "week_labels": {
+     "type": "array",
+     "items": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description": "Index 0 = week 1. May be shorter than weeks. Optional in a share file; left out = no labels."
+    },
+    "week_phases": {
+     "type": "array",
+     "items": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description": "Added by WPD (D-W08), optional: per-week phase overriding 'phase' (a block with several phases, e.g. recovery + 5K block). Omitted when unused."
+    },
+    "phase": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Optional in a share file; left out = none."
+    },
+    "notes": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Optional in a share file; left out = none."
+    },
+    "archived": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "D-W68, optional (omitted when null/false): hidden from the plan library list, restorable. A plan still referenced (an instance, history included) can't be deleted, only archived. Ignored on import (a share file never archives)."
+    },
+    "draft": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "D-W95, optional (omitted when null/false): the plan was saved incomplete. A draft may break the mandatory-field rule of D-W93 (a run day without km); validation lists what is missing, and applying a draft is refused (422) until it is complete."
+    },
+    "week_notes": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/WeekNote"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "description": "Schema 4, QoL-19 (D-W286), optional (omitted when unused): a note per plan week, index 0 = week 1, like week_labels (may be shorter than weeks). Apply copies a week's note into each session of that week (calendar[].week_note). Travels in share files with its plan. Optional in a share file; left out = no notes."
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Short texts, one per guess made while writing the item (for example 'recovery not given: 400 m jog'). The import preview lists all of them; they are never stored in the workspace."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "anchor": {
+        "const": "race"
+       }
+      },
+      "required": [
+       "anchor"
+      ]
+     },
+     "then": {
+      "properties": {
+       "days": {
+        "contains": {
+         "type": "object",
+         "required": [
+          "race"
+         ],
+         "properties": {
+          "race": {
+           "const": "final"
+          }
+         }
+        }
+       }
+      }
+     },
+     "description": "A race-anchored plan has a final race."
+    }
+   ]
+  }
+ }
+}

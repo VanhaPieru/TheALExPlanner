@@ -1,0 +1,16 @@
+# What The ALEX Planner needs to run. The launchers install this into their own virtual environment.
+# Direct dependencies are pinned; fastapi brings pydantic and starlette, garminconnect brings curl_cffi (and requests).
+fastapi==0.159.1
+uvicorn==0.54.0
+# Garmin sync (WP12 and later); sync client only. Needs Python 3.12 or later.
+garminconnect==0.3.19
+# The Garmin login of each athlete, encrypted on this PC (QoL-23, D-W260): the key lives in the system's password store
+# (Windows Credential Manager, macOS Keychain, Linux Secret Service), the file is encrypted with Fernet.
+keyring==25.7.0
+cryptography==50.0.2
+# The shared Google calendar (QoL-21, D-W330): the OAuth login and the Calendar API calls with plain requests, no Google
+# library (alex/google_cal.py). Already brought by garminconnect; pinned here because the app imports it directly.
+requests==2.34.2
+# The local MCP server (QoL-22, D-W279): lets Claude Desktop / Claude Code read the plan and preview and apply batches
+# through the running app's HTTP API (mcp_server.py). The app itself never imports it.
+mcp==2.3.0

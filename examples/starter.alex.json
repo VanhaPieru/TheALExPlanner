@@ -1,0 +1,931 @@
+{
+  "format": "alex-share",
+  "schema": 3,
+  "name": "Starter library",
+  "description": "Zones, workout types, sets and workouts for a runner, plus a sample plan: 10K in 8 weeks. Every zone is relative to your own profile paces.",
+  "sport": "run",
+  "zones": [
+    {
+      "key": "recovery",
+      "name": "Recovery",
+      "sport": "run",
+      "hr": {
+        "basis": "max",
+        "low_pct": null,
+        "high_pct": 70
+      },
+      "assumed_pace": {
+        "from_profile": "easy",
+        "offset_s": 40
+      }
+    },
+    {
+      "key": "easy",
+      "name": "Easy",
+      "sport": "run",
+      "hr": {
+        "basis": "max",
+        "low_pct": null,
+        "high_pct": 78
+      },
+      "assumed_pace": {
+        "from_profile": "easy"
+      }
+    },
+    {
+      "key": "steady",
+      "name": "Steady",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "mp",
+          "offset_s": 15
+        },
+        "faster": {
+          "s": 8
+        },
+        "slower": {
+          "s": 8
+        }
+      }
+    },
+    {
+      "key": "marathon",
+      "name": "Marathon pace",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "mp"
+        },
+        "faster": {
+          "s": 5
+        },
+        "slower": {
+          "s": 5
+        }
+      }
+    },
+    {
+      "key": "half",
+      "name": "Half-marathon pace",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "hmp"
+        },
+        "faster": {
+          "s": 5
+        },
+        "slower": {
+          "s": 5
+        }
+      }
+    },
+    {
+      "key": "threshold",
+      "name": "Threshold",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "lt"
+        },
+        "faster": {
+          "s": 5
+        },
+        "slower": {
+          "s": 5
+        }
+      }
+    },
+    {
+      "key": "10k",
+      "name": "10K pace",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "10k"
+        },
+        "faster": {
+          "s": 5
+        },
+        "slower": {
+          "s": 5
+        }
+      }
+    },
+    {
+      "key": "5k",
+      "name": "5K pace",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "5k"
+        },
+        "faster": {
+          "s": 5
+        },
+        "slower": {
+          "s": 5
+        }
+      }
+    },
+    {
+      "key": "vo2",
+      "name": "VO2max",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "vo2"
+        },
+        "faster": {
+          "s": 4
+        },
+        "slower": {
+          "s": 6
+        }
+      }
+    },
+    {
+      "key": "strides",
+      "name": "Strides",
+      "sport": "run",
+      "pace": {
+        "centre": {
+          "from_profile": "mile"
+        },
+        "faster": {
+          "s": 5
+        },
+        "slower": {
+          "s": 10
+        }
+      }
+    }
+  ],
+  "types": [
+    {
+      "key": "easy",
+      "name": "Easy",
+      "sport": "run",
+      "color": "#7FB77E",
+      "quality": false,
+      "default_zone": "easy",
+      "speed_type": "easy_speed"
+    },
+    {
+      "key": "easy_speed",
+      "name": "Easy + speed",
+      "sport": "run",
+      "color": "#4FA39A",
+      "quality": false,
+      "default_zone": "easy"
+    },
+    {
+      "key": "long",
+      "name": "Long run",
+      "sport": "run",
+      "color": "#4C78A8",
+      "quality": false,
+      "default_zone": "easy"
+    },
+    {
+      "key": "steady",
+      "name": "Steady",
+      "sport": "run",
+      "color": "#E8A33D",
+      "quality": false,
+      "default_zone": "easy"
+    },
+    {
+      "key": "threshold",
+      "name": "Threshold",
+      "sport": "run",
+      "color": "#D9622B",
+      "quality": true,
+      "default_zone": "easy",
+      "main_kinds": [
+        "Tempo"
+      ]
+    },
+    {
+      "key": "intervals",
+      "name": "Intervals",
+      "sport": "run",
+      "color": "#C0392B",
+      "quality": true,
+      "default_zone": "easy",
+      "main_kinds": [
+        "VO2max",
+        "Hill repeats"
+      ]
+    },
+    {
+      "key": "race_pace",
+      "name": "Race pace",
+      "sport": "run",
+      "color": "#8E44AD",
+      "quality": true,
+      "default_zone": "easy",
+      "main_kinds": [
+        "Race pace"
+      ]
+    },
+    {
+      "key": "race",
+      "name": "Race",
+      "sport": "run",
+      "color": "#B03060",
+      "quality": true,
+      "default_zone": "easy",
+      "main_kinds": [
+        "Race"
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "set_strides",
+      "name": "Strides",
+      "sport": "run",
+      "kind": "Strides",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 6,
+          "length": 100,
+          "unit": "m",
+          "target": "strides",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "1:00",
+            "target": "recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_hill_sprints",
+      "name": "Hill sprints",
+      "sport": "run",
+      "kind": "Hill sprints",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 6,
+          "length": 10,
+          "unit": "s",
+          "target": null,
+          "note": "Sprint uphill, walk back down",
+          "recovery": {
+            "by": "Time",
+            "time": "1:30",
+            "target": "recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_threshold_blocks",
+      "name": "Threshold blocks",
+      "sport": "run",
+      "kind": "Tempo",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 3,
+          "length": 8,
+          "unit": "min",
+          "target": "threshold",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "2:00",
+            "target": "recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_vo2_intervals",
+      "name": "VO2 intervals",
+      "sport": "run",
+      "kind": "VO2max",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 5,
+          "length": 1000,
+          "unit": "m",
+          "target": "vo2",
+          "note": null,
+          "recovery": {
+            "by": "% of rep",
+            "pct": 75,
+            "target": "recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_race_pace_blocks",
+      "name": "Race-pace blocks",
+      "sport": "run",
+      "kind": "Race pace",
+      "pattern": false,
+      "sets": 1,
+      "skip_last_recovery": true,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 3,
+          "length": 2,
+          "unit": "km",
+          "target": "10k",
+          "note": null,
+          "recovery": {
+            "by": "Time",
+            "time": "2:00",
+            "target": "recovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_race_distance",
+      "name": "Race distance",
+      "sport": "run",
+      "kind": "Race",
+      "pattern": true,
+      "sets": 1,
+      "skip_last_recovery": false,
+      "between_sets": null,
+      "name_override": null,
+      "segments": [
+        {
+          "reps": 1,
+          "length": 10,
+          "unit": "km",
+          "target": "10k",
+          "note": null,
+          "recovery": null
+        }
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "id": "wo_easy_run",
+      "name": "Easy run",
+      "sport": "run",
+      "type": "easy",
+      "name_pattern": "Easy{extras} · {dist}",
+      "description": "A relaxed run at conversation pace. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Run",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_easy_strides",
+      "name": "Easy + strides",
+      "sport": "run",
+      "type": "easy",
+      "name_pattern": "Easy + strides{extras} · {dist}",
+      "description": "An easy run that ends with a few relaxed strides. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Run",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_strides",
+          "params": {
+            "sets": 1,
+            "reps": 6,
+            "length": 100,
+            "unit": "m",
+            "recovery_time": "1:00"
+          },
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "wo_long_run",
+      "name": "Long run",
+      "sport": "run",
+      "type": "long",
+      "name_pattern": "Long run{extras} · {dist}",
+      "description": "The week's longest run, at an easy effort. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Run",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_long_fast_finish",
+      "name": "Long run with fast finish",
+      "sport": "run",
+      "type": "long",
+      "name_pattern": "Long run, fast finish{extras} · {dist}",
+      "description": "An easy long run whose last 3 km are at marathon pace. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Run",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b2",
+          "kind": "step",
+          "type": "Run",
+          "ends": "Distance",
+          "km": 3,
+          "target": "marathon"
+        }
+      ]
+    },
+    {
+      "id": "wo_threshold",
+      "name": "Threshold",
+      "sport": "run",
+      "type": "threshold",
+      "name_pattern": "Threshold {main}{extras} · {dist}",
+      "description": "Easy warm-up, threshold blocks, easy cool-down. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_threshold_blocks",
+          "params": {
+            "sets": 1,
+            "reps": 3,
+            "length": 8,
+            "unit": "min",
+            "recovery_time": "2:00"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_intervals",
+      "name": "Intervals",
+      "sport": "run",
+      "type": "intervals",
+      "name_pattern": "Intervals {main}{extras} · {dist}",
+      "description": "Easy warm-up, hard repetitions with recoveries, easy cool-down. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_vo2_intervals",
+          "params": {
+            "sets": 1,
+            "reps": 5,
+            "length": 1000,
+            "unit": "m",
+            "recovery_pct": 75
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_race_pace",
+      "name": "Race-pace session",
+      "sport": "run",
+      "type": "race_pace",
+      "name_pattern": "Race pace {main}{extras} · {dist}",
+      "description": "Easy warm-up, blocks at 10K race pace, easy cool-down. About {dist}.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_race_pace_blocks",
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    },
+    {
+      "id": "wo_race",
+      "name": "Race",
+      "sport": "run",
+      "type": "race",
+      "name_pattern": "Race {main}{extras} · {dist}",
+      "description": "Warm up, race, cool down. About {dist} in all.",
+      "fill_min_km": null,
+      "halfway": true,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "step",
+          "type": "Warm-up",
+          "ends": "Fill",
+          "share": 1
+        },
+        {
+          "id": "b2",
+          "kind": "set",
+          "set": "set_race_distance",
+          "params": {
+            "sets": 1,
+            "reps": 1,
+            "length": 10,
+            "unit": "km"
+          },
+          "main": true
+        },
+        {
+          "id": "b3",
+          "kind": "step",
+          "type": "Cool-down",
+          "ends": "Fill",
+          "share": 1
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan_10k_8wk",
+      "name": "10K in 8 weeks",
+      "sport": "run",
+      "weeks": 8,
+      "anchor": "race",
+      "days": [
+        {
+          "id": "pd_o6jxa3v0",
+          "week": 1,
+          "weekday": "Tue",
+          "workout": "wo_easy_run",
+          "km": 6
+        },
+        {
+          "id": "pd_ym7oh1lq",
+          "week": 1,
+          "weekday": "Thu",
+          "workout": "wo_easy_strides",
+          "km": 7
+        },
+        {
+          "id": "pd_qjtruc31",
+          "week": 1,
+          "weekday": "Sat",
+          "workout": "wo_easy_run",
+          "km": 6
+        },
+        {
+          "id": "pd_oefa3w8t",
+          "week": 1,
+          "weekday": "Sun",
+          "workout": "wo_long_run",
+          "km": 10,
+          "note": "Keep it easy; finish feeling you could run more."
+        },
+        {
+          "id": "pd_7l1ttv5x",
+          "week": 2,
+          "weekday": "Tue",
+          "workout": "wo_threshold",
+          "km": 9,
+          "overrides": {
+            "b2": {
+              "params": {
+                "reps": 2,
+                "length": 10
+              }
+            }
+          }
+        },
+        {
+          "id": "pd_rg50wxgk",
+          "week": 2,
+          "weekday": "Thu",
+          "workout": "wo_easy_run",
+          "km": 7
+        },
+        {
+          "id": "pd_hb0f1bre",
+          "week": 2,
+          "weekday": "Sat",
+          "workout": "wo_easy_strides",
+          "km": 6
+        },
+        {
+          "id": "pd_pczxqjxy",
+          "week": 2,
+          "weekday": "Sun",
+          "workout": "wo_long_run",
+          "km": 12
+        },
+        {
+          "id": "pd_9p6ckelj",
+          "week": 3,
+          "weekday": "Tue",
+          "workout": "wo_intervals",
+          "km": 11
+        },
+        {
+          "id": "pd_b5qoz4cg",
+          "week": 3,
+          "weekday": "Thu",
+          "workout": "wo_easy_run",
+          "km": 7
+        },
+        {
+          "id": "pd_x5fffaaj",
+          "week": 3,
+          "weekday": "Sat",
+          "workout": "wo_easy_run",
+          "km": 6
+        },
+        {
+          "id": "pd_oghq81yk",
+          "week": 3,
+          "weekday": "Sun",
+          "workout": "wo_long_fast_finish",
+          "km": 13
+        },
+        {
+          "id": "pd_27a19hfh",
+          "week": 4,
+          "weekday": "Tue",
+          "workout": "wo_threshold",
+          "km": 10
+        },
+        {
+          "id": "pd_sugyqwbk",
+          "week": 4,
+          "weekday": "Thu",
+          "workout": "wo_easy_strides",
+          "km": 7
+        },
+        {
+          "id": "pd_npxor95j",
+          "week": 4,
+          "weekday": "Sat",
+          "workout": "wo_easy_run",
+          "km": 6
+        },
+        {
+          "id": "pd_f7aswu9i",
+          "week": 4,
+          "weekday": "Sun",
+          "workout": "wo_long_run",
+          "km": 14
+        },
+        {
+          "id": "pd_9l5vvoh1",
+          "week": 5,
+          "weekday": "Tue",
+          "workout": "wo_easy_run",
+          "km": 6
+        },
+        {
+          "id": "pd_9jrvn4vz",
+          "week": 5,
+          "weekday": "Thu",
+          "workout": "wo_threshold",
+          "km": 9,
+          "overrides": {
+            "b2": {
+              "params": {
+                "reps": 2,
+                "length": 10
+              }
+            }
+          }
+        },
+        {
+          "id": "pd_jjof69p5",
+          "week": 5,
+          "weekday": "Sat",
+          "workout": "wo_easy_run",
+          "km": 5
+        },
+        {
+          "id": "pd_tg2gwvya",
+          "week": 5,
+          "weekday": "Sun",
+          "workout": "wo_race",
+          "km": 8,
+          "overrides": {
+            "b2": {
+              "params": {
+                "length": 5
+              }
+            }
+          },
+          "note": "Tune-up race over 5 km: a hard effort, not an all-out one.",
+          "race": "tune_up"
+        },
+        {
+          "id": "pd_ohulpnz5",
+          "week": 6,
+          "weekday": "Tue",
+          "workout": "wo_intervals",
+          "km": 11,
+          "overrides": {
+            "b2": {
+              "params": {
+                "reps": 6,
+                "length": 800
+              }
+            }
+          }
+        },
+        {
+          "id": "pd_eohegjop",
+          "week": 6,
+          "weekday": "Thu",
+          "workout": "wo_easy_run",
+          "km": 8
+        },
+        {
+          "id": "pd_g56c4i8z",
+          "week": 6,
+          "weekday": "Sat",
+          "workout": "wo_easy_strides",
+          "km": 6
+        },
+        {
+          "id": "pd_z6mxwp1u",
+          "week": 6,
+          "weekday": "Sun",
+          "workout": "wo_long_fast_finish",
+          "km": 15
+        },
+        {
+          "id": "pd_8cs7lxmb",
+          "week": 7,
+          "weekday": "Tue",
+          "workout": "wo_race_pace",
+          "km": 11
+        },
+        {
+          "id": "pd_2ix7bn4n",
+          "week": 7,
+          "weekday": "Thu",
+          "workout": "wo_easy_run",
+          "km": 7
+        },
+        {
+          "id": "pd_8893c9wm",
+          "week": 7,
+          "weekday": "Sat",
+          "workout": "wo_easy_strides",
+          "km": 6
+        },
+        {
+          "id": "pd_4dqjc37s",
+          "week": 7,
+          "weekday": "Sun",
+          "workout": "wo_long_run",
+          "km": 12
+        },
+        {
+          "id": "pd_404wyk14",
+          "week": 8,
+          "weekday": "Tue",
+          "workout": "wo_threshold",
+          "km": 9,
+          "overrides": {
+            "b2": {
+              "params": {
+                "reps": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "pd_4nxhn5vu",
+          "week": 8,
+          "weekday": "Thu",
+          "workout": "wo_easy_strides",
+          "km": 6
+        },
+        {
+          "id": "pd_aswo6ei3",
+          "week": 8,
+          "weekday": "Sat",
+          "workout": "wo_easy_run",
+          "km": 4,
+          "note": "Shake-out: short and easy."
+        },
+        {
+          "id": "pd_b8w61o8g",
+          "week": 8,
+          "weekday": "Sun",
+          "workout": "wo_race",
+          "km": 13,
+          "note": "Race day: start at 10K pace and hold it.",
+          "race": "final"
+        }
+      ],
+      "week_labels": [
+        "Base",
+        "Base",
+        "Build",
+        "Build",
+        "Tune-up",
+        "Peak",
+        "Peak",
+        "Race week"
+      ],
+      "phase": "Four runs a week: two easy runs, one quality session and one long run, with a tune-up race in week 5. Finishes with a 10K race.",
+      "notes": null
+    }
+  ]
+}

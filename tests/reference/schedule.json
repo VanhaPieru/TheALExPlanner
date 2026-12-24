@@ -1,0 +1,734 @@
+[
+ {
+  "date": "2026-10-12",
+  "workout": "ALEX · Recovery · 4.5 km"
+ },
+ {
+  "date": "2026-10-14",
+  "workout": "ALEX · Recovery · 5.5 km"
+ },
+ {
+  "date": "2026-10-17",
+  "workout": "ALEX · GA · 7 km"
+ },
+ {
+  "date": "2026-10-19",
+  "workout": "ALEX · Recovery · 5 km"
+ },
+ {
+  "date": "2026-10-21",
+  "workout": "ALEX · GA · 6.5 km"
+ },
+ {
+  "date": "2026-10-22",
+  "workout": "ALEX · Recovery · 4.5 km"
+ },
+ {
+  "date": "2026-10-24",
+  "workout": "ALEX · GA · 9 km"
+ },
+ {
+  "date": "2026-10-26",
+  "workout": "ALEX · Recovery · 5.5 km"
+ },
+ {
+  "date": "2026-10-28",
+  "workout": "ALEX · GA + 5 strides · 7.5 km"
+ },
+ {
+  "date": "2026-10-29",
+  "workout": "ALEX · GA · 6 km"
+ },
+ {
+  "date": "2026-10-31",
+  "workout": "ALEX · GA · 10.5 km"
+ },
+ {
+  "date": "2026-11-02",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2026-11-04",
+  "workout": "ALEX · GA + 8×10s hills + 5 strides · 8.5 km"
+ },
+ {
+  "date": "2026-11-05",
+  "workout": "ALEX · GA · 6.5 km"
+ },
+ {
+  "date": "2026-11-07",
+  "workout": "ALEX · Endurance · 11.5 km"
+ },
+ {
+  "date": "2026-11-09",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2026-11-11",
+  "workout": "ALEX · VO2 5×800 m · 10.5 km"
+ },
+ {
+  "date": "2026-11-12",
+  "workout": "ALEX · GA · 7 km"
+ },
+ {
+  "date": "2026-11-14",
+  "workout": "ALEX · Endurance · 13 km"
+ },
+ {
+  "date": "2026-11-16",
+  "workout": "ALEX · GA + 5 strides · 7.5 km"
+ },
+ {
+  "date": "2026-11-18",
+  "workout": "ALEX · Tempo 3×7 min · 10.5 km"
+ },
+ {
+  "date": "2026-11-19",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2026-11-21",
+  "workout": "ALEX · Endurance · 12 km"
+ },
+ {
+  "date": "2026-11-23",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2026-11-25",
+  "workout": "ALEX · Race pace + speed 1000 m @ 5K pace · 8.5 km"
+ },
+ {
+  "date": "2026-11-26",
+  "workout": "ALEX · Recovery + 4 strides · 4 km"
+ },
+ {
+  "date": "2026-11-28",
+  "workout": "ALEX · Race 10K · 15 km"
+ },
+ {
+  "date": "2026-12-02",
+  "workout": "ALEX · Recovery · 5 km"
+ },
+ {
+  "date": "2026-12-03",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2026-12-05",
+  "workout": "ALEX · GA · 9.5 km"
+ },
+ {
+  "date": "2026-12-07",
+  "workout": "ALEX · GA · 7 km"
+ },
+ {
+  "date": "2026-12-09",
+  "workout": "ALEX · GA + 2×4 strides · 9 km"
+ },
+ {
+  "date": "2026-12-10",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2026-12-12",
+  "workout": "ALEX · Endurance · 12.5 km"
+ },
+ {
+  "date": "2026-12-14",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2026-12-16",
+  "workout": "ALEX · Hills 7×1 min · 9.5 km"
+ },
+ {
+  "date": "2026-12-17",
+  "workout": "ALEX · GA · 7.5 km"
+ },
+ {
+  "date": "2026-12-19",
+  "workout": "ALEX · Endurance · 14.5 km"
+ },
+ {
+  "date": "2026-12-21",
+  "workout": "ALEX · Recovery · 5.5 km"
+ },
+ {
+  "date": "2026-12-23",
+  "workout": "ALEX · GA · 8 km"
+ },
+ {
+  "date": "2026-12-26",
+  "workout": "ALEX · GA · 11 km"
+ },
+ {
+  "date": "2026-12-28",
+  "workout": "ALEX · GA · 7.5 km"
+ },
+ {
+  "date": "2026-12-30",
+  "workout": "ALEX · Tempo 2×11 min · 10 km"
+ },
+ {
+  "date": "2026-12-31",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-01-02",
+  "workout": "ALEX · Endurance · 15.5 km"
+ },
+ {
+  "date": "2027-01-04",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-01-06",
+  "workout": "ALEX · Hills 9×1 min · 10.5 km"
+ },
+ {
+  "date": "2027-01-07",
+  "workout": "ALEX · GA + 5 strides · 8 km"
+ },
+ {
+  "date": "2027-01-09",
+  "workout": "ALEX · 3K time trial · 11 km"
+ },
+ {
+  "date": "2027-01-11",
+  "workout": "ALEX · GA · 8 km"
+ },
+ {
+  "date": "2027-01-13",
+  "workout": "ALEX · VO2 6×2 min uphill · 11.5 km"
+ },
+ {
+  "date": "2027-01-14",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-01-16",
+  "workout": "ALEX · Endurance · 16 km"
+ },
+ {
+  "date": "2027-01-18",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-01-20",
+  "workout": "ALEX · GA + 5 strides · 8.5 km"
+ },
+ {
+  "date": "2027-01-23",
+  "workout": "ALEX · Endurance · 12 km"
+ },
+ {
+  "date": "2027-01-25",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-01-27",
+  "workout": "ALEX · Tempo 2×10+5 min · 11 km"
+ },
+ {
+  "date": "2027-01-29",
+  "workout": "ALEX · GA + 8 strides · 8.5 km"
+ },
+ {
+  "date": "2027-01-31",
+  "workout": "ALEX · Endurance · 14.5 km"
+ },
+ {
+  "date": "2027-02-01",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-02-03",
+  "workout": "ALEX · GA + 2×5 strides · 10.5 km"
+ },
+ {
+  "date": "2027-02-05",
+  "workout": "ALEX · Tempo 16+8 min · 11.5 km"
+ },
+ {
+  "date": "2027-02-07",
+  "workout": "ALEX · Endurance · 15 km"
+ },
+ {
+  "date": "2027-02-08",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-02-10",
+  "workout": "ALEX · VO2 6×800 m · 12 km"
+ },
+ {
+  "date": "2027-02-12",
+  "workout": "ALEX · GA · 9 km"
+ },
+ {
+  "date": "2027-02-14",
+  "workout": "ALEX · Endurance · 17 km"
+ },
+ {
+  "date": "2027-02-15",
+  "workout": "ALEX · GA + 5 strides · 8.5 km"
+ },
+ {
+  "date": "2027-02-17",
+  "workout": "ALEX · Tempo 2×15 min · 12.5 km"
+ },
+ {
+  "date": "2027-02-19",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-02-21",
+  "workout": "ALEX · Progression · 16.5 km, last 4 km @ LT"
+ },
+ {
+  "date": "2027-02-24",
+  "workout": "ALEX · GA · 9.5 km"
+ },
+ {
+  "date": "2027-02-26",
+  "workout": "ALEX · GA · 8 km"
+ },
+ {
+  "date": "2027-02-28",
+  "workout": "ALEX · GA · 13 km"
+ },
+ {
+  "date": "2027-03-01",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-03-03",
+  "workout": "ALEX · GA + 5 strides · 10.5 km"
+ },
+ {
+  "date": "2027-03-05",
+  "workout": "ALEX · Recovery + 4 strides · 4.5 km"
+ },
+ {
+  "date": "2027-03-06",
+  "workout": "ALEX · Race 5K · 11 km"
+ },
+ {
+  "date": "2027-03-07",
+  "workout": "ALEX · Endurance · 14.5 km"
+ },
+ {
+  "date": "2027-03-08",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-03-10",
+  "workout": "ALEX · Tempo 32 min · 13 km"
+ },
+ {
+  "date": "2027-03-12",
+  "workout": "ALEX · GA · 10 km"
+ },
+ {
+  "date": "2027-03-14",
+  "workout": "ALEX · Endurance · 19.5 km"
+ },
+ {
+  "date": "2027-03-15",
+  "workout": "ALEX · GA + 8×10s hills + 5 strides · 9 km"
+ },
+ {
+  "date": "2027-03-17",
+  "workout": "ALEX · VO2 2×(1000-600-400 m) · 13.5 km"
+ },
+ {
+  "date": "2027-03-19",
+  "workout": "ALEX · Recovery · 7.5 km"
+ },
+ {
+  "date": "2027-03-21",
+  "workout": "ALEX · Progression · 18.5 km, last 6 km @ LT"
+ },
+ {
+  "date": "2027-03-22",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-03-24",
+  "workout": "ALEX · GA · 11 km"
+ },
+ {
+  "date": "2027-03-26",
+  "workout": "ALEX · Recovery + 4 strides · 5.5 km"
+ },
+ {
+  "date": "2027-03-27",
+  "workout": "ALEX · Race 10K · 15.5 km"
+ },
+ {
+  "date": "2027-03-28",
+  "workout": "ALEX · Endurance · 15 km"
+ },
+ {
+  "date": "2027-03-29",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-03-31",
+  "workout": "ALEX · VO2 5×1000 m · 12.5 km"
+ },
+ {
+  "date": "2027-04-02",
+  "workout": "ALEX · GA + 2×4×120 m strides · 8.5 km"
+ },
+ {
+  "date": "2027-04-04",
+  "workout": "ALEX · Endurance · 15.5 km"
+ },
+ {
+  "date": "2027-04-05",
+  "workout": "ALEX · Recovery · 5.5 km"
+ },
+ {
+  "date": "2027-04-07",
+  "workout": "ALEX · Race pace + speed 2.5 km @ HMP · 9.5 km"
+ },
+ {
+  "date": "2027-04-09",
+  "workout": "ALEX · Recovery · 5.5 km"
+ },
+ {
+  "date": "2027-04-10",
+  "workout": "ALEX · Recovery + 4 strides · 4 km"
+ },
+ {
+  "date": "2027-04-11",
+  "workout": "ALEX · Race half marathon · 25 km"
+ },
+ {
+  "date": "2027-04-12",
+  "workout": "ALEX · Recovery · 4 km"
+ },
+ {
+  "date": "2027-04-14",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-04-16",
+  "workout": "ALEX · Recovery · 7.5 km"
+ },
+ {
+  "date": "2027-04-18",
+  "workout": "ALEX · GA · 11 km"
+ },
+ {
+  "date": "2027-04-19",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-04-21",
+  "workout": "ALEX · GA + 5 strides · 9 km"
+ },
+ {
+  "date": "2027-04-23",
+  "workout": "ALEX · GA · 10 km"
+ },
+ {
+  "date": "2027-04-25",
+  "workout": "ALEX · Endurance · 13.5 km"
+ },
+ {
+  "date": "2027-04-26",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-04-27",
+  "workout": "ALEX · Tempo 18 min · 11.5 km"
+ },
+ {
+  "date": "2027-04-29",
+  "workout": "ALEX · GA · 11 km"
+ },
+ {
+  "date": "2027-05-02",
+  "workout": "ALEX · Medium-long · 17.5 km ½"
+ },
+ {
+  "date": "2027-05-03",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-05-04",
+  "workout": "ALEX · GA + 8×10s hills + 5 strides · 10.5 km"
+ },
+ {
+  "date": "2027-05-06",
+  "workout": "ALEX · GA · 12 km"
+ },
+ {
+  "date": "2027-05-09",
+  "workout": "ALEX · MP run 10 km @ MP · 18 km"
+ },
+ {
+  "date": "2027-05-10",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-05-11",
+  "workout": "ALEX · VO2 6×800 m · 12.5 km"
+ },
+ {
+  "date": "2027-05-13",
+  "workout": "ALEX · Medium-long · 15.5 km ½"
+ },
+ {
+  "date": "2027-05-16",
+  "workout": "ALEX · Long run · 21.5 km ½"
+ },
+ {
+  "date": "2027-05-17",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-05-18",
+  "workout": "ALEX · GA + 8 strides · 9.5 km"
+ },
+ {
+  "date": "2027-05-20",
+  "workout": "ALEX · GA · 11.5 km"
+ },
+ {
+  "date": "2027-05-23",
+  "workout": "ALEX · Medium-long · 16.5 km ½"
+ },
+ {
+  "date": "2027-05-24",
+  "workout": "ALEX · Recovery · 7.5 km"
+ },
+ {
+  "date": "2027-05-25",
+  "workout": "ALEX · Tempo 2×15 min · 13.5 km"
+ },
+ {
+  "date": "2027-05-27",
+  "workout": "ALEX · Medium-long · 16.5 km ½"
+ },
+ {
+  "date": "2027-05-30",
+  "workout": "ALEX · Long run · 24 km ½"
+ },
+ {
+  "date": "2027-05-31",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-06-01",
+  "workout": "ALEX · GA + 2×5 strides · 11 km"
+ },
+ {
+  "date": "2027-06-03",
+  "workout": "ALEX · Medium-long · 17.5 km ½"
+ },
+ {
+  "date": "2027-06-05",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-06-06",
+  "workout": "ALEX · MP run 14 km @ MP · 21 km"
+ },
+ {
+  "date": "2027-06-07",
+  "workout": "ALEX · Recovery · 8 km"
+ },
+ {
+  "date": "2027-06-08",
+  "workout": "ALEX · VO2 5×1000 m · 13.5 km"
+ },
+ {
+  "date": "2027-06-10",
+  "workout": "ALEX · Medium-long · 17 km ½"
+ },
+ {
+  "date": "2027-06-12",
+  "workout": "ALEX · GA + 5 strides · 9 km"
+ },
+ {
+  "date": "2027-06-13",
+  "workout": "ALEX · Long run · 26.5 km ½"
+ },
+ {
+  "date": "2027-06-14",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-06-15",
+  "workout": "ALEX · GA · 10 km"
+ },
+ {
+  "date": "2027-06-17",
+  "workout": "ALEX · GA · 12.5 km"
+ },
+ {
+  "date": "2027-06-20",
+  "workout": "ALEX · Medium-long · 18.5 km ½"
+ },
+ {
+  "date": "2027-06-21",
+  "workout": "ALEX · Recovery · 7.5 km"
+ },
+ {
+  "date": "2027-06-22",
+  "workout": "ALEX · Tempo 34 min · 14.5 km"
+ },
+ {
+  "date": "2027-06-24",
+  "workout": "ALEX · Medium-long · 17 km ½"
+ },
+ {
+  "date": "2027-06-26",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-06-27",
+  "workout": "ALEX · Long run · 28.5 km ½"
+ },
+ {
+  "date": "2027-06-28",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-06-29",
+  "workout": "ALEX · VO2 7×500 m · 11.5 km"
+ },
+ {
+  "date": "2027-07-01",
+  "workout": "ALEX · Recovery + 5 strides · 8 km"
+ },
+ {
+  "date": "2027-07-03",
+  "workout": "ALEX · Race 10K · 15 km"
+ },
+ {
+  "date": "2027-07-04",
+  "workout": "ALEX · Long run · 23.5 km ½"
+ },
+ {
+  "date": "2027-07-05",
+  "workout": "ALEX · Recovery · 8 km"
+ },
+ {
+  "date": "2027-07-06",
+  "workout": "ALEX · GA · 12 km"
+ },
+ {
+  "date": "2027-07-08",
+  "workout": "ALEX · Medium-long · 18.5 km ½"
+ },
+ {
+  "date": "2027-07-10",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-07-11",
+  "workout": "ALEX · MP run 18 km @ MP · 24.5 km"
+ },
+ {
+  "date": "2027-07-12",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-07-13",
+  "workout": "ALEX · Tempo 3×12 min · 15 km"
+ },
+ {
+  "date": "2027-07-15",
+  "workout": "ALEX · Medium-long · 16.5 km ½"
+ },
+ {
+  "date": "2027-07-17",
+  "workout": "ALEX · GA + 5 strides · 9.5 km"
+ },
+ {
+  "date": "2027-07-18",
+  "workout": "ALEX · Long run · 30.5 km ½"
+ },
+ {
+  "date": "2027-07-19",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-07-20",
+  "workout": "ALEX · VO2 5×700 m · 12 km"
+ },
+ {
+  "date": "2027-07-22",
+  "workout": "ALEX · Recovery + 5 strides · 8.5 km"
+ },
+ {
+  "date": "2027-07-24",
+  "workout": "ALEX · Race 15K · 21 km"
+ },
+ {
+  "date": "2027-07-25",
+  "workout": "ALEX · Long run · 21.5 km ½"
+ },
+ {
+  "date": "2027-07-26",
+  "workout": "ALEX · Recovery · 7 km"
+ },
+ {
+  "date": "2027-07-27",
+  "workout": "ALEX · GA + 8×10s hills + 5 strides · 11.5 km"
+ },
+ {
+  "date": "2027-07-29",
+  "workout": "ALEX · Medium-long · 15.5 km ½"
+ },
+ {
+  "date": "2027-07-31",
+  "workout": "ALEX · Recovery · 5.5 km"
+ },
+ {
+  "date": "2027-08-01",
+  "workout": "ALEX · Long run · 22 km ½"
+ },
+ {
+  "date": "2027-08-02",
+  "workout": "ALEX · Recovery · 6 km"
+ },
+ {
+  "date": "2027-08-03",
+  "workout": "ALEX · VO2 4×1000 m · 11 km"
+ },
+ {
+  "date": "2027-08-05",
+  "workout": "ALEX · GA + 5 strides · 9 km"
+ },
+ {
+  "date": "2027-08-08",
+  "workout": "ALEX · Medium-long · 16.5 km ½"
+ },
+ {
+  "date": "2027-08-09",
+  "workout": "ALEX · Recovery · 6.5 km"
+ },
+ {
+  "date": "2027-08-10",
+  "workout": "ALEX · MP run 2.5 km @ MP · 8.5 km"
+ },
+ {
+  "date": "2027-08-13",
+  "workout": "ALEX · Recovery + 5 strides · 5.5 km"
+ },
+ {
+  "date": "2027-08-14",
+  "workout": "ALEX · Recovery · 4 km"
+ },
+ {
+  "date": "2027-08-15",
+  "workout": "ALEX · Goal marathon · 42.2 km"
+ }
+]

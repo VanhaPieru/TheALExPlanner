@@ -1,0 +1,364 @@
+{
+  "format": "alex-share",
+  "schema": 8,
+  "name": "Six example swims",
+  "description": "Technique, endurance, two CSS sessions, speed and the CSS test. Every zone follows your own CSS or an effort; the lengths fit a 25 or a 50 pool, in metres or yards.",
+  "sport": "swim",
+  "zones": [
+    {
+      "key": "swim_easy",
+      "name": "Easy",
+      "sport": "swim",
+      "mode": "effort",
+      "css": {
+        "offset_s": 12
+      },
+      "effort": "easy"
+    },
+    {
+      "key": "swim_endurance",
+      "name": "Endurance",
+      "sport": "swim",
+      "css": {
+        "offset_s": 5
+      },
+      "effort": "moderate"
+    },
+    {
+      "key": "swim_css",
+      "name": "CSS",
+      "sport": "swim",
+      "css": {
+        "offset_s": 0
+      },
+      "effort": "hard"
+    },
+    {
+      "key": "swim_fast",
+      "name": "Fast",
+      "sport": "swim",
+      "css": {
+        "offset_s": -3
+      },
+      "effort": "very_hard"
+    },
+    {
+      "key": "swim_sprint",
+      "name": "Sprint",
+      "sport": "swim",
+      "mode": "effort",
+      "css": {
+        "offset_s": -15
+      },
+      "effort": "all_out"
+    }
+  ],
+  "types": [
+    {
+      "key": "swim_technique",
+      "name": "Technique",
+      "sport": "swim",
+      "color": "#A9CCE8",
+      "quality": false,
+      "default_zone": null
+    },
+    {
+      "key": "swim_endurance",
+      "name": "Swim endurance",
+      "sport": "swim",
+      "color": "#5B9BD0",
+      "quality": false,
+      "default_zone": null
+    },
+    {
+      "key": "swim_css",
+      "name": "CSS",
+      "sport": "swim",
+      "color": "#2563A8",
+      "quality": true,
+      "default_zone": null
+    },
+    {
+      "key": "swim_speed",
+      "name": "Swim speed",
+      "sport": "swim",
+      "color": "#143F73",
+      "quality": true,
+      "default_zone": null
+    }
+  ],
+  "sets": [],
+  "workouts": [
+    {
+      "id": "wo_swim_technique",
+      "name": "Technique 1500",
+      "sport": "swim",
+      "type": "swim_technique",
+      "name_pattern": "Technique · {dist}",
+      "description": "Drills and kick, then a few easy hundreds with the same stroke.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "swim",
+          "type": "Warm-up",
+          "target": "swim_easy",
+          "length": 300
+        },
+        {
+          "id": "b2",
+          "kind": "swim",
+          "reps": 8,
+          "length": 50,
+          "rest": "0:15",
+          "drill": "drill"
+        },
+        {
+          "id": "b3",
+          "kind": "swim",
+          "reps": 4,
+          "length": 50,
+          "rest": "0:20",
+          "drill": "kick",
+          "equipment": "kickboard"
+        },
+        {
+          "id": "b4",
+          "kind": "swim",
+          "type": "Main",
+          "target": "swim_endurance",
+          "reps": 4,
+          "length": 100,
+          "rest": "0:20"
+        },
+        {
+          "id": "b5",
+          "kind": "swim",
+          "type": "Cool-down",
+          "target": "swim_easy",
+          "length": 200
+        }
+      ]
+    },
+    {
+      "id": "wo_swim_endurance",
+      "name": "Endurance 2000",
+      "sport": "swim",
+      "type": "swim_endurance",
+      "name_pattern": "{main}{extras} · {dist}",
+      "description": "Long, even repeats: the last one at the pace of the first.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "swim",
+          "type": "Warm-up",
+          "target": "swim_easy",
+          "length": 300
+        },
+        {
+          "id": "b2",
+          "kind": "swim",
+          "type": "Main",
+          "target": "swim_endurance",
+          "reps": 3,
+          "length": 400,
+          "rest": "0:30"
+        },
+        {
+          "id": "b3",
+          "kind": "swim",
+          "reps": 4,
+          "length": 50,
+          "rest": "0:15",
+          "drill": "pull",
+          "equipment": "pull_buoy"
+        },
+        {
+          "id": "b4",
+          "kind": "swim",
+          "type": "Cool-down",
+          "target": "swim_easy",
+          "length": 300
+        }
+      ]
+    },
+    {
+      "id": "wo_swim_css_10x100",
+      "name": "CSS 10×100",
+      "sport": "swim",
+      "type": "swim_css",
+      "name_pattern": "{main}{extras} · {dist}",
+      "description": "Threshold work with short rests. Hold the pace of the first rep.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "swim",
+          "type": "Warm-up",
+          "target": "swim_easy",
+          "length": 400
+        },
+        {
+          "id": "b2",
+          "kind": "swim",
+          "target": "swim_fast",
+          "reps": 4,
+          "length": 50,
+          "rest": "0:20"
+        },
+        {
+          "id": "b3",
+          "kind": "swim",
+          "type": "Main",
+          "target": "swim_css",
+          "reps": 10,
+          "length": 100,
+          "rest": "0:15"
+        },
+        {
+          "id": "b4",
+          "kind": "swim",
+          "type": "Cool-down",
+          "target": "swim_easy",
+          "length": 200
+        }
+      ]
+    },
+    {
+      "id": "wo_swim_css_8x200",
+      "name": "CSS 8×200",
+      "sport": "swim",
+      "type": "swim_css",
+      "name_pattern": "{main}{extras} · {dist}",
+      "description": "The longer threshold session, for when 10×100 has become comfortable.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "swim",
+          "type": "Warm-up",
+          "target": "swim_easy",
+          "length": 400
+        },
+        {
+          "id": "b2",
+          "kind": "swim",
+          "type": "Main",
+          "target": "swim_css",
+          "reps": 8,
+          "length": 200,
+          "rest": "0:20"
+        },
+        {
+          "id": "b3",
+          "kind": "swim",
+          "type": "Cool-down",
+          "target": "swim_easy",
+          "length": 200
+        }
+      ]
+    },
+    {
+      "id": "wo_swim_speed_12x50",
+      "name": "Speed 12×50",
+      "sport": "swim",
+      "type": "swim_speed",
+      "name_pattern": "{main}{extras} · {dist}",
+      "description": "Fast fifties with enough rest to swim each one well.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "swim",
+          "type": "Warm-up",
+          "target": "swim_easy",
+          "length": 400
+        },
+        {
+          "id": "b2",
+          "kind": "swim",
+          "reps": 4,
+          "length": 50,
+          "rest": "0:15",
+          "drill": "drill"
+        },
+        {
+          "id": "b3",
+          "kind": "swim",
+          "type": "Main",
+          "target": "swim_sprint",
+          "reps": 12,
+          "length": 50,
+          "rest": "0:40"
+        },
+        {
+          "id": "b4",
+          "kind": "swim",
+          "type": "Cool-down",
+          "target": "swim_easy",
+          "length": 300
+        }
+      ]
+    },
+    {
+      "id": "wo_swim_css_test",
+      "name": "CSS test",
+      "sport": "swim",
+      "type": "swim_css",
+      "name_pattern": "CSS test · {dist}",
+      "description": "Swim the 400 and the 200 as fast as you can hold, then type both times in Profile: they give your CSS.",
+      "fill_min_km": null,
+      "halfway": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "swim",
+          "type": "Warm-up",
+          "target": "swim_easy",
+          "length": 400
+        },
+        {
+          "id": "b2",
+          "kind": "swim",
+          "target": "swim_fast",
+          "reps": 4,
+          "length": 50,
+          "rest": "0:20"
+        },
+        {
+          "id": "b3",
+          "kind": "swim",
+          "type": "Main",
+          "target": "swim_sprint",
+          "length": 400
+        },
+        {
+          "id": "b4",
+          "kind": "swim",
+          "target": "swim_easy",
+          "length": 300
+        },
+        {
+          "id": "b5",
+          "kind": "swim",
+          "target": "swim_sprint",
+          "length": 200
+        },
+        {
+          "id": "b6",
+          "kind": "swim",
+          "type": "Cool-down",
+          "target": "swim_easy",
+          "length": 100
+        }
+      ]
+    }
+  ],
+  "plans": []
+}

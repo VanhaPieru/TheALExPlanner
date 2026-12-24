@@ -1,0 +1,841 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alex-planner.local/schema/workspace.schema.json",
+  "title": "The ALEX Planner workspace (workspace.json), schema version 9",
+  "description": "Contract for docs/data-model.md#blocks, #zones-and-types, frozen by WPD. Field names are snake_case. Times are \"mm:ss\" strings in the file (seconds in the engine); distances are km except a rep length, which is in its unit. Canonical form written by the app: optional keys marked 'omitted when null' are left out instead of written as null; every other key is always written (null when empty). Readers must accept both. Additions of optional properties or enum values are backwards compatible; anything else after the review gate needs a schema version bump + migration + a docs/DECISIONS.md entry. Version 3 is the pre-gate pack of the domain review (Nov 2, 2026): zones, quality per type, draft plans, Strides / Hill sprints pattern sets. Version 4 (QoL-16/19/20, with QoL-18 and QoL-22, D-W281): optional keys only (pace history, week notes, the new workout template, activity links and settings); a file that uses none of them is a version 3 file with 'schema': 4. Version 5 (WP17 M1, D-W364): optional keys only (the enabled sports, sessions and plan days sized by time) and the step end \"reps\". Version 6 (WP17 M2, strength): optional keys only (exercises and their lines). Version 7 (WP17 M5, bike): optional keys only (profile.bike, dated bike values, power zones, cadence) and the step type \"Ride\". Version 8 (WP17 M6, swim): optional keys only (profile.swim, dated CSS, zones by CSS or effort, swim lines, a workout's pool).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "settings", "profile", "zones", "types", "sets", "workouts", "plans", "calendar",
+               "calendar_weeks", "plan_instances", "garmin_sync", "strength_phases"],
+  "properties": {
+    "schema": {"const": 9, "description": "Schema version of this file. Older versions are migrated by alex/store.py on load (a backup is taken first). Version 2 (D-W83): plan days carry ids, from_plan.day and instance overrides name them; version 1 files from before that are migrated (alex/model.py MIGRATIONS[1]). Version 3 (D-W86, D-W92, D-W95): the 'targets' collection is 'zones', every type has 'quality', a plan may be a draft; version 2 files are migrated (MIGRATIONS[2]). Version 4 (QoL-16/19/20, D-W281): new optional keys only (profile.history, settings.new_workout / activity_location / ai_activity_level, plans[].week_notes, calendar[].week_note, calendar_weeks[].note, the actual match / type / shift_days, garmin_sync.last_activities_read / activities_unlinked); version 3 files migrate to themselves (MIGRATIONS[3]), so an older copy of the app refuses a version 4 file with \"written by a newer version\" instead of losing data. Version 5 (WP17 M1, D-W364): new optional keys only (profile.sports, calendar[].duration, plans[].days[].duration) and the normalised step end \"reps\"; version 4 files migrate to themselves (MIGRATIONS[4]). Version 6 (WP17 M2a): new optional keys only (exercises, the exercise block); version 5 files migrate to themselves (MIGRATIONS[5]). Version 7 (WP17 M5): new optional keys only (profile.bike, history[].bike, zones[].power, cadence, a normalised step's secondary), the zone mode \"power\" and the step type \"Ride\"; version 6 files migrate to themselves (MIGRATIONS[6]). Version 8 (WP17 M6): new optional keys only (profile.swim, history[].swim, zones[].css / effort, the swim block, workouts[].pool / open_water, a normalised step's stroke / drill / equipment / main and a target's word), the zone modes \"css\" and \"effort\" and the normalised step end \"send_off\"; version 7 files migrate to themselves (MIGRATIONS[7]). Version 9 (WP17 M8): new optional keys only (calendar[].multi, plans[].days[].multi, garmin.multi_hash / multi_name); version 8 files migrate to themselves (MIGRATIONS[8])."},
+    "settings": {"$ref": "#/$defs/Settings"},
+    "profile": {"$ref": "#/$defs/Profile"},
+    "zones": {"type": "array", "items": {"$ref": "#/$defs/Zone"}, "description": "Zones (named intensities; 'targets' before schema 3, D-W86); keys unique per workspace (across sports). Each zone has an HR and/or a pace definition (docs/data-model.md#zones-and-types)."},
+    "types": {"type": "array", "items": {"$ref": "#/$defs/WorkoutType"}, "description": "Workout types; keys unique per workspace (D-W07)."},
+    "sets": {"type": "array", "items": {"$ref": "#/$defs/Set"}, "description": "Set library."},
+    "workouts": {"type": "array", "items": {"$ref": "#/$defs/Workout"}, "description": "Workout library: each workout is an ordered list of blocks (docs/data-model.md#blocks)."},
+    "plans": {"type": "array", "items": {"$ref": "#/$defs/Plan"}, "description": "Plan library, reused over the years."},
+    "calendar": {"type": "array", "items": {"$ref": "#/$defs/CalendarEntry"}, "description": "What goes to Garmin. Order in the file is by date then id; order carries no meaning."},
+    "calendar_weeks": {"type": "array", "items": {"$ref": "#/$defs/CalendarWeek"}, "description": "Week labels and phases typed on the calendar (I-15), one item per week that has one; also for weeks without entries. Order: by week_start."},
+    "plan_instances": {"type": "array", "items": {"$ref": "#/$defs/PlanInstance"}},
+    "garmin_sync": {"$ref": "#/$defs/GarminSync"},
+    "strength_phases": {"type": "array", "items": {"$ref": "#/$defs/StrengthPhase"}},
+    "exercises": {"type": "array", "items": {"$ref": "#/$defs/Exercise"}, "description": "Schema 6, optional (omitted = none): the athlete's own exercises (My exercises, sports/strength.md#my-exercises), ids unique."},
+    "google_calendar": {"$ref": "#/$defs/GoogleCalendar", "description": "QoL-21 (D-W320), optional (omitted until Google is set up; schema stays 4, no migration): the Google calendar this athlete's plan is synced to."}
+  },
+
+  "$defs": {
+    "Mmss": {"type": "string", "pattern": "^[0-9]{1,3}:[0-5][0-9]$", "description": "Minutes:seconds, e.g. \"75:00\" (a duration). Minutes may exceed 59."},
+    "Pace": {"type": "string", "pattern": "^[0-9]{1,3}:[0-5][0-9](\\.[0-9])?$", "description": "A pace per km as minutes:seconds, e.g. \"4:25\". QoL-15 (D-W251): optionally with tenths of a second, \"6:10.3\", when it was typed per mile (additive, no migration)."},
+    "Duration": {"type": "string", "pattern": "^([0-9]{1,2}:[0-5][0-9]|[0-9]{1,3}):[0-5][0-9]$", "description": "A result time: \"mm:ss\" or \"h:mm:ss\" (e.g. \"48:00\", \"3:29:30\")."},
+    "HourMinutes": {"type": "string", "pattern": "^(?!0{1,2}:00$)[0-9]{1,2}:[0-5][0-9]$", "description": "Schema 5: a session's planned time as h:mm, e.g. \"1:15\" (above 0:00)."},
+    "Date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date"},
+    "LocalDateTime": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$", "description": "ISO 8601 local wall-clock time of the PC that wrote it, no offset (see docs/DECISIONS.md D-W12)."},
+    "Sport": {"type": "string", "enum": ["run", "bike", "swim", "strength"], "description": "v1 ships 'run' only; the others are reserved (WP17). A value is only valid when its sport module is installed (checked by alex/validate.py, not by the schema); new items need an enabled sport (profile.sports)."},
+    "Weekday": {"type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]},
+    "Key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$", "maxLength": 40, "description": "Stable lower_snake key (zones, types, profile paces; strength phases use their own key rules)."},
+    "TargetRef": {"allOf": [{"$ref": "#/$defs/Key"}], "description": "A run step's target (what the step sends to the watch): a zone key, or the reserved word \"none\" = explicitly no target. Omitted on a step = the workout type's default zone. No zone may use the key \"none\"."},
+    "BlockId": {"type": "string", "pattern": "^[bd][0-9a-z]{1,12}$", "description": "Stable id of a block within its workout: 'b' + base-36 for library blocks (legacy import: b + the Excel Step #), 'd' + base-36 for blocks added on a day. Never reused after a deletion."},
+    "SetId": {"type": "string", "pattern": "^set_[a-z0-9_]+$", "maxLength": 60},
+    "WorkoutId": {"type": "string", "pattern": "^wo_[a-z0-9_]+$", "maxLength": 60},
+    "PlanId": {"type": "string", "pattern": "^plan_[a-z0-9_]+$", "maxLength": 60},
+    "CalendarId": {"type": "string", "pattern": "^c_[0-9a-z]{6,}$", "description": "Opaque: 'c_' + random lowercase base-36/hex, never derived from the date. Kept when the entry moves."},
+    "InstanceId": {"type": "string", "pattern": "^pi_[0-9a-z]{2,}$", "description": "Opaque plan-instance id."},
+    "PlanDayId": {"type": "string", "pattern": "^pd_[0-9a-z]{2,}$", "maxLength": 40, "description": "Added by the Phase 1 fix pack (D-W67): stable id of a plan day, unique within its plan ('pd_' + random base-36). The identity of a plan day everywhere (from_plan.day, conflict keys, shift matching, save-back, instance overrides), never (week, weekday)."},
+    "Color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "ExerciseId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$", "maxLength": 60},
+    "Rest": {"type": "string", "pattern": "^(lap|(?!0{1,3}:00$)[0-9]{1,3}:[0-5][0-9])$", "description": "Schema 6: rest between sets, \"lap\" (until the lap button) or m:ss above 0:00."},
+    "GarminExercise": {
+      "type": "object", "additionalProperties": false, "required": ["category"],
+      "description": "Schema 6: an exercise of Garmin's list, by its keys; key omitted = the category's general entry.",
+      "properties": {"category": {"type": "string", "minLength": 1, "maxLength": 80}, "key": {"type": "string", "minLength": 1, "maxLength": 160}}
+    },
+    "Exercise": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "sport"],
+      "description": "Schema 6 (sports/strength.md#my-exercises): one of My exercises.",
+      "properties": {
+        "id": {"$ref": "#/$defs/ExerciseId"},
+        "name": {"type": "string", "minLength": 1},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "garmin": {"$ref": "#/$defs/GarminExercise", "description": "Omitted = not matched with Garmin's list."},
+        "per_side": {"type": "boolean", "description": "The default of the exercise's lines."},
+        "cue": {"type": "string", "description": "Shown with every line of the exercise."}
+      }
+    },
+    "WeekNote": {"type": "string", "maxLength": 500, "description": "Schema 4, QoL-19 (D-W286): a week's note, free text up to 500 characters, line breaks kept. Never sent to Garmin."},
+    "ClockTime": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "description": "QoL-21: a local time of day, HH:MM (24 hours), e.g. 06:30."},
+    "Slot": {"type": "string", "enum": ["am", "pm"], "description": "Added by WP10c (D-W190), optional on sessions and plan days: the time of day. Omitted = any time. It orders the sessions of one day (am, any, pm, then a stable order), is never sent to Garmin (it doesn't change a workout's hash) and is kept for timed calendar events later (QoL-21)."},
+
+    "Tolerance": {
+      "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 1,
+      "description": "One side of a pace tolerance: seconds per km or % of the centre.",
+      "properties": {"s": {"type": "number", "minimum": 0}, "pct": {"type": "number", "minimum": 0}}
+    },
+
+    "Settings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["workspace_name", "garmin_prefix", "garmin_tag", "fill_round_km", "fill_min_km",
+                   "progression_stage_km", "hr_cap_floor_bpm", "default_pace_tolerance", "default_pace",
+                   "week_starts", "units", "language", "ics_auto_export"],
+      "properties": {
+        "workspace_name": {"type": "string"},
+        "garmin_prefix": {"type": "string", "minLength": 1, "description": "Per user. The tool only touches Garmin workouts whose name starts with it."},
+        "garmin_tag": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$", "description": "Description tag [tag:hash]."},
+        "fill_round_km": {"type": "number", "exclusiveMinimum": 0},
+        "fill_min_km": {"type": "number", "minimum": 0},
+        "progression_stage_km": {"type": "number", "exclusiveMinimum": 0},
+        "hr_cap_floor_bpm": {"type": "integer", "minimum": 0, "description": "Low bpm sent for HR caps (zones with low_pct null)."},
+        "default_pace_tolerance": {"$ref": "#/$defs/Tolerance", "description": "Used for a pace definition side that has no tolerance."},
+        "default_pace": {"$ref": "#/$defs/Pace", "description": "Assumed pace for timed steps with no zone."},
+        "week_starts": {"type": "string", "enum": ["Mon", "Sun"]},
+        "units": {"type": "string", "enum": ["metric", "imperial"], "description": "QoL-15 (D-W250): how distances and paces are shown and typed (km, min/km or mi, min/mi); everything stored stays metric."},
+        "language": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$", "description": "v1: 'en' only."},
+        "rest_between_sets": {"$ref": "#/$defs/Rest", "description": "Schema 6, optional (omitted = until the lap button): the athlete's rest between sets (sports/strength.md#a-line)."},
+        "ics_auto_export": {"type": "boolean", "description": "Added by WPD (D-W05, decided): write plan.ics to the data folder after every change. Toggled with PUT /api/settings."},
+        "default_sport": {"$ref": "#/$defs/Sport", "description": "Added by the Phase 1 fix pack (D-W66), optional: the sport the API gives a new item sent without one. Omitted = the only installed sport module. The core model names no sport."},
+        "garmin_backup_first": {"type": "boolean", "description": "Added by D-W148, optional (no migration): the Sync view's \"Back up Garmin first\". A push that changes Garmin first saves a full backup to garmin-backups/, at most once a day. Omitted = true (the file leaves the key out when it is the default)."},
+        "garmin_cleanup": {"type": "boolean", "description": "Added by D-W149, optional (no migration): the Sync view's \"Clean up past workouts\". A push also deletes the prefixed Garmin workouts with no calendar entry on or after today minus the grace days. Omitted = false."},
+        "garmin_cleanup_grace_days": {"type": "integer", "minimum": 0, "maximum": 30, "description": "Added by D-W149, optional (no migration): days a workout is kept after its last calendar entry before the cleanup deletes it. Omitted = 7."},
+        "new_workout": {"type": "object", "propertyNames": {"$ref": "#/$defs/Sport"}, "additionalProperties": {"$ref": "#/$defs/WorkoutTemplate"}, "description": "Schema 4, QoL-20 (D-W288), optional (omitted when null): per sport, the template New workout starts from. A sport left out uses the built-in (the sport module's new_workout_default()). Written only by /api/workout-template; PUT /api/settings keeps the stored one. Never in share files."},
+        "activity_location": {"type": "string", "enum": ["none", "area", "track"], "description": "Schema 4, QoL-18 (D-W264), optional: how much of a completed activity's position is stored. none = no coordinates at all; area = the start point rounded to 0.1 degree; track = the full track, in a separate file. Omitted = none."},
+        "ai_activity_level": {"type": "integer", "enum": [2, 3], "description": "Schema 4, QoL-22 (D-W280, amended Nov 22): the activity detail shared with an AI. 2 = training only (no titles, start time to the hour); 3 = anonymous (day numbers, relative elevation, no names). Level 1 (with area) is not offered while no location is stored. A tool may only ask for a stricter level. Omitted = 2."},
+        "event_times": {"$ref": "#/$defs/EventTimes", "description": "QoL-21 (D-W320), optional (omitted = every calendar event all-day): the default start time of the sessions' calendar events (.ics and Google calendar)."}
+      }
+    },
+
+    "EventTimes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "pm"],
+      "description": "QoL-21 (D-W320, sync.md#events): the default start of a session's calendar event per weekday (AM and any-time sessions) and for PM sessions; null = all-day. Local time of this PC.",
+      "properties": {
+        "mon": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "tue": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "wed": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "thu": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "fri": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "sat": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "sun": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}]},
+        "pm": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}], "description": "The start of PM sessions."}
+      }
+    },
+
+    "WorkoutTemplate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "name_pattern", "description", "fill_min_km", "halfway", "blocks"],
+      "description": "Schema 4, QoL-20 (D-W288): a workout without id, name and sport: what New workout starts from. Same rules as a Workout's fields; the builder puts the name in front of name_pattern. A set, zone or type it names may have been deleted since (a warning, not an error: D-W289).",
+      "properties": {
+        "type": {"anyOf": [{"$ref": "#/$defs/Key"}, {"type": "null"}], "description": "WorkoutType key; null = the type most of the library's workouts use."},
+        "name_pattern": {"type": "string", "description": "As Workout.name_pattern, without the name (the built-in: '{extras} · {dist}')."},
+        "description": {"type": "string"},
+        "fill_min_km": {"type": ["number", "null"], "minimum": 0, "description": "null = settings.fill_min_km."},
+        "halfway": {"type": "boolean"},
+        "blocks": {"type": "array", "items": {"$ref": "#/$defs/Block"}},
+        "duration": {"$ref": "#/$defs/HourMinutes", "description": "Schema 6, as Workout.duration (strength)."},
+        "rest": {"$ref": "#/$defs/Rest", "description": "Schema 6, as Workout.rest (strength)."},
+        "pool": {"$ref": "#/$defs/Pool", "description": "Schema 8, as Workout.pool (swim)."}
+      }
+    },
+
+    "ProfileHr": {
+      "type": "object", "additionalProperties": false, "required": ["max", "rest", "lthr"],
+      "properties": {
+        "max": {"type": ["integer", "null"], "minimum": 60, "maximum": 250},
+        "rest": {"type": ["integer", "null"], "minimum": 20, "maximum": 150},
+        "lthr": {"type": ["integer", "null"], "minimum": 60, "maximum": 250}
+      }
+    },
+    "RaceResult": {
+      "type": "object", "additionalProperties": false, "required": ["distance_km", "time", "date"],
+      "properties": {
+        "distance_km": {"type": "number", "exclusiveMinimum": 0},
+        "time": {"$ref": "#/$defs/Duration"},
+        "date": {"anyOf": [{"$ref": "#/$defs/Date"}, {"type": "null"}]}
+      }
+    },
+    "ZoneMode": {"type": "string", "enum": ["hr", "pace", "power", "css", "effort"], "description": "Which definition of a zone is sent to Garmin (schema 7: power, a bike zone; schema 8: css and effort, a swim zone)."},
+    "ProfileRun": {
+      "type": "object", "additionalProperties": false, "required": ["paces", "race_results", "zone_mode"],
+      "properties": {
+        "paces": {"type": "object", "propertyNames": {"$ref": "#/$defs/Key"}, "additionalProperties": {"$ref": "#/$defs/Pace"},
+                  "description": "Named profile paces per km: easy, lt, vo2, 5k, mp, hmp, more as needed."},
+        "race_results": {"type": "array", "items": {"$ref": "#/$defs/RaceResult"}},
+        "zone_mode": {"type": "string", "enum": ["hr", "pace"], "description": "Default for run zones: send the HR or the pace definition to Garmin. A zone's own 'mode' overrides it; a zone without the chosen definition sends the other one. Migrated: 'pace' (caps override it with 'hr')."}
+      }
+    },
+    "ProfileBikeHr": {
+      "type": "object", "additionalProperties": false,
+      "description": "Schema 7: heart-rate values of the bike alone; each omitted = the shared one (profile.hr).",
+      "properties": {
+        "max": {"type": "integer", "minimum": 60, "maximum": 250},
+        "lthr": {"type": "integer", "minimum": 60, "maximum": 250}
+      }
+    },
+    "ProfileBike": {
+      "type": "object", "additionalProperties": false,
+      "description": "Schema 7 (docs/sports/bike.md#data). Every key is omitted when unset; none is needed to plan a ride.",
+      "properties": {
+        "ftp": {"type": "integer", "minimum": 50, "maximum": 600, "description": "Functional threshold power, W. Omitted = no power target."},
+        "hr": {"$ref": "#/$defs/ProfileBikeHr"},
+        "zone_mode": {"type": "string", "enum": ["power", "hr"], "description": "Default for bike zones: which definition is sent. Omitted = power. A definition whose value the profile lacks is never sent: the other one is."},
+        "speed_kmh": {"type": "number", "minimum": 10, "maximum": 60, "description": "Average speed for estimates, one decimal. Omitted = 28."}
+      }
+    },
+    "Pool": {
+      "type": "object", "additionalProperties": false, "required": ["length", "unit"],
+      "description": "Schema 8 (docs/sports/swim.md#data): a pool's length in its own unit, up to 2 decimals.",
+      "properties": {
+        "length": {"type": "number", "minimum": 10, "maximum": 100},
+        "unit": {"type": "string", "enum": ["m", "yd"]}
+      }
+    },
+    "SwimPace": {"type": "string", "pattern": "^(0:5[0-9]|[1-3]:[0-5][0-9]|4:00)(\\.[0-9])?$", "description": "Schema 8: a swim pace per 100 m, m:ss or m:ss.d, 0:50 to 4:00."},
+    "ProfileSwim": {
+      "type": "object", "additionalProperties": false,
+      "description": "Schema 8 (docs/sports/swim.md#data). Every key is omitted when unset; none is needed to plan a swim.",
+      "properties": {
+        "css": {"$ref": "#/$defs/SwimPace", "description": "Critical swim speed, per 100 m. Omitted = no pace target."},
+        "pool": {"$ref": "#/$defs/Pool", "description": "The athlete's own pool. Omitted = 25 m. Not dated."},
+        "zone_mode": {"type": "string", "enum": ["css", "effort"], "description": "Default for swim zones: which definition is sent. Omitted = css."}
+      }
+    },
+    "Profile": {
+      "type": "object", "additionalProperties": false, "required": ["name", "hr", "run"],
+      "description": "User inputs. Never included in share files. Other sports have an optional part each (schema 7: bike; schema 8: swim).",
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "hr": {"$ref": "#/$defs/ProfileHr"},
+        "run": {"$ref": "#/$defs/ProfileRun"},
+        "sources": {
+          "type": "object", "propertyNames": {"type": "string", "pattern": "^[a-z0-9_]+[a-z0-9_.]*$"},
+          "additionalProperties": {"$ref": "#/$defs/ProfileSource"},
+          "description": "WP6b (D-W167), optional: where a profile value came from, keyed by its path ('run.paces.lt', 'hr.lthr'). Set when a method's value is applied, removed when the value is typed; omitted when empty."
+        },
+        "history": {"type": "array", "items": {"$ref": "#/$defs/ProfileChange"}, "description": "Schema 4, QoL-16 (D-W282), optional (omitted when empty): dated pace and HR changes. run.paces and hr stay the values in effect today; a calendar session uses today's profile with every change not yet applied whose 'from' is on or before its date laid over it, oldest first. Never in share files."},
+        "sports": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/Sport"}, "description": "Schema 5 (D-W354), optional: the enabled sports, in display order. Omitted = run only. A sport that isn't listed is hidden: nothing new of it can be made, its past sessions stay."},
+        "bike": {"$ref": "#/$defs/ProfileBike", "description": "Schema 7, optional."},
+        "swim": {"$ref": "#/$defs/ProfileSwim", "description": "Schema 8, optional."}
+      }
+    },
+
+    "ProfileChange": {
+      "type": "object", "additionalProperties": false, "required": ["from", "applied"],
+      "description": "Schema 4, QoL-16 (D-W282, D-W284): values that take effect from a date. A change only sets values, never clears one. At most one change per date. Keys other than from / applied are omitted when null.",
+      "properties": {
+        "from": {"$ref": "#/$defs/Date", "description": "The first day the values apply. A planned change (applied false) is dated today or later."},
+        "note": {"type": "string"},
+        "run": {"$ref": "#/$defs/ProfileChangeRun"},
+        "hr": {"$ref": "#/$defs/ProfileChangeHr"},
+        "bike": {"$ref": "#/$defs/ProfileChangeBike", "description": "Schema 7: the bike's values."},
+        "swim": {"$ref": "#/$defs/ProfileChangeSwim", "description": "Schema 8: the swim's values."},
+        "sources": {"type": "object", "propertyNames": {"type": "string", "pattern": "^[a-z0-9_]+[a-z0-9_.]*$"}, "additionalProperties": {"$ref": "#/$defs/ProfileSource"}, "description": "As Profile.sources (D-W167), for the values of this change; copied into the profile when it is folded."},
+        "applied": {"type": "boolean", "description": "Set by the server (D-W283), never by a client: true once the freeze pass has folded the change into the profile (the change is then history)."}
+      }
+    },
+    "ProfileChangeRun": {
+      "type": "object", "additionalProperties": false, "required": ["paces"],
+      "properties": {
+        "paces": {"type": "object", "propertyNames": {"$ref": "#/$defs/Key"}, "additionalProperties": {"$ref": "#/$defs/Pace"}, "description": "Profile pace key -> the pace from the change's date (only the paces that change)."}
+      }
+    },
+    "ProfileChangeBike": {
+      "type": "object", "additionalProperties": false,
+      "description": "Schema 7: the bike's values that change (each omitted when unchanged).",
+      "properties": {
+        "ftp": {"type": "integer", "minimum": 50, "maximum": 600},
+        "hr": {"$ref": "#/$defs/ProfileBikeHr"}
+      }
+    },
+    "ProfileChangeSwim": {
+      "type": "object", "additionalProperties": false,
+      "description": "Schema 8: the swim's values that change (each omitted when unchanged).",
+      "properties": {"css": {"$ref": "#/$defs/SwimPace"}}
+    },
+    "ProfileChangeHr": {
+      "type": "object", "additionalProperties": false,
+      "description": "The heart-rate values that change (each omitted when unchanged).",
+      "properties": {
+        "max": {"type": "integer", "minimum": 60, "maximum": 250},
+        "rest": {"type": "integer", "minimum": 20, "maximum": 150},
+        "lthr": {"type": "integer", "minimum": 60, "maximum": 250}
+      }
+    },
+
+    "ProfileSource": {
+      "type": "object", "additionalProperties": false, "required": ["method", "date"],
+      "properties": {
+        "method": {"type": "string", "minLength": 1},
+        "date": {"anyOf": [{"$ref": "#/$defs/Date"}, {"type": "null"}]}
+      }
+    },
+
+    "PaceRef": {
+      "type": "object", "additionalProperties": false, "required": ["from_profile"],
+      "description": "A profile pace, optionally +/- seconds.",
+      "properties": {"from_profile": {"$ref": "#/$defs/Key"}, "offset_s": {"type": "number", "description": "Omitted when null/0."}}
+    },
+    "PaceCentre": {
+      "description": "Centre of a pace definition (data-model.md#zones-and-types): profile pace (± s), % of a profile pace, or absolute.",
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["from_profile"],
+         "properties": {"from_profile": {"$ref": "#/$defs/Key"}, "offset_s": {"type": "number"}}},
+        {"type": "object", "additionalProperties": false, "required": ["pct_of", "pct"],
+         "properties": {"pct_of": {"$ref": "#/$defs/Key"}, "pct": {"type": "number", "exclusiveMinimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["pace"],
+         "properties": {"pace": {"$ref": "#/$defs/Pace"}}}
+      ]
+    },
+    "PaceSpec": {
+      "type": "object", "additionalProperties": false, "required": ["centre"],
+      "properties": {
+        "centre": {"$ref": "#/$defs/PaceCentre"},
+        "faster": {"$ref": "#/$defs/Tolerance", "description": "Omitted = settings.default_pace_tolerance. Low (fast end) = centre - faster."},
+        "slower": {"$ref": "#/$defs/Tolerance", "description": "Omitted = settings.default_pace_tolerance. High (slow end) = centre + slower."}
+      }
+    },
+    "HrSpec": {
+      "type": "object", "additionalProperties": false, "required": ["basis", "low_pct", "high_pct"],
+      "properties": {
+        "basis": {"type": "string", "enum": ["max", "hrr", "lthr"]},
+        "low_pct": {"type": ["number", "null"], "description": "null = a cap; the engine sends settings.hr_cap_floor_bpm as low."},
+        "high_pct": {"type": "number"}
+      }
+    },
+    "PowerSpec": {
+      "type": "object", "additionalProperties": false, "required": ["low_pct", "high_pct"],
+      "description": "Schema 7: a power range in % of the profile's FTP, low below high.",
+      "properties": {
+        "low_pct": {"type": "number", "minimum": 1, "maximum": 300},
+        "high_pct": {"type": "number", "minimum": 1, "maximum": 300}
+      }
+    },
+    "CssSpec": {
+      "type": "object", "additionalProperties": false, "required": ["offset_s"],
+      "description": "Schema 8: a swim pace, as whole seconds added to the profile's CSS per 100 of the profile pool's unit (+ = slower).",
+      "properties": {"offset_s": {"type": "integer", "minimum": -60, "maximum": 60}}
+    },
+    "Effort": {"type": "string", "enum": ["recovery", "easy", "moderate", "hard", "very_hard", "all_out", "ascend", "descend"], "description": "Schema 8: one of Garmin's effort words for a swim step."},
+    "Stroke": {"type": "string", "enum": ["free", "back", "breast", "fly", "im", "mixed", "any"], "description": "Schema 8: a swim line's stroke."},
+    "Drill": {"type": "string", "enum": ["kick", "pull", "drill", "none"], "description": "Schema 8."},
+    "Equipment": {"type": "string", "enum": ["fins", "kickboard", "paddles", "pull_buoy", "snorkel", "none"], "description": "Schema 8."},
+    "LineRest": {"type": "string", "pattern": "^(lap|none|@?(?!0{1,3}:00$)[0-9]{1,3}:[0-5][0-9])$", "description": "The rest of a line: m:ss, \"lap\", \"none\" or, a swim line only (schema 8), \"@m:ss\" = a send-off, leave every m:ss."},
+    "Cadence": {
+      "type": "object", "additionalProperties": false, "required": ["low", "high"],
+      "description": "Schema 7: a cadence range in rpm (low at most high), sent beside the step's target, or as the target when nothing else is sent.",
+      "properties": {
+        "low": {"type": "integer", "minimum": 30, "maximum": 200},
+        "high": {"type": "integer", "minimum": 30, "maximum": 200}
+      }
+    },
+    "AssumedPace": {
+      "description": "Assumed pace of a zone without a pace definition: absolute mm:ss or a profile pace (± s). A zone with a pace definition has none (its centre is the assumed pace).",
+      "anyOf": [{"$ref": "#/$defs/Pace"}, {"$ref": "#/$defs/PaceRef"}]
+    },
+    "Zone": {
+      "type": "object", "additionalProperties": false, "required": ["key", "name", "sport"],
+      "description": "A zone: a named intensity (docs/data-model.md#zones-and-types; 'Target' before schema 3, D-W86). It may carry an HR definition, a pace definition, both, or neither (e.g. Jog: nothing is sent, only an assumed pace). What is sent to Garmin: the definition named by 'mode', else by profile.<sport>.zone_mode; if the zone lacks that definition it sends the other one; with neither, no target. Keys other than key/name/sport are omitted when null.",
+      "properties": {
+        "key": {"allOf": [{"$ref": "#/$defs/Key"}, {"not": {"const": "none"}}], "description": "\"none\" is reserved (TargetRef)."},
+        "name": {"type": "string", "minLength": 1},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "hr": {"$ref": "#/$defs/HrSpec", "description": "HR definition."},
+        "pace": {"$ref": "#/$defs/PaceSpec", "description": "Pace definition (centre + tolerance)."},
+        "mode": {"$ref": "#/$defs/ZoneMode", "description": "Per-zone override of the profile's zone_mode (what is sent to the watch); must name a definition the zone has. Omitted = the profile default."},
+        "assumed_pace": {"$ref": "#/$defs/AssumedPace", "description": "Zones without a pace definition; omitted = settings.default_pace."},
+        "power": {"$ref": "#/$defs/PowerSpec", "description": "Schema 7: power definition (a bike zone; a bike zone has no pace)."},
+        "css": {"$ref": "#/$defs/CssSpec", "description": "Schema 8: pace definition of a swim zone, from the profile's CSS."},
+        "effort": {"$ref": "#/$defs/Effort", "description": "Schema 8: effort definition of a swim zone."}
+      },
+      "allOf": [
+        {"if": {"required": ["pace"]}, "then": {"not": {"required": ["assumed_pace"]}}},
+        {"if": {"properties": {"mode": {"const": "hr"}}, "required": ["mode"]}, "then": {"required": ["hr"]}},
+        {"if": {"properties": {"mode": {"const": "pace"}}, "required": ["mode"]}, "then": {"required": ["pace"]}},
+        {"if": {"properties": {"mode": {"const": "power"}}, "required": ["mode"]}, "then": {"required": ["power"]}},
+        {"if": {"properties": {"mode": {"const": "css"}}, "required": ["mode"]}, "then": {"required": ["css"]}},
+        {"if": {"properties": {"mode": {"const": "effort"}}, "required": ["mode"]}, "then": {"required": ["effort"]}}
+      ]
+    },
+
+    "WorkoutType": {
+      "type": "object", "additionalProperties": false, "required": ["key", "name", "sport", "color", "quality", "default_zone"],
+      "description": "Workout type, its colour, whether its sessions are quality sessions and its default zone. Identified by 'key' (D-W07, decided); references use the key, so renaming never rewrites anything. Optional keys are omitted when null.",
+      "properties": {
+        "key": {"$ref": "#/$defs/Key"},
+        "name": {"type": "string", "minLength": 1},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "color": {"$ref": "#/$defs/Color"},
+        "quality": {"type": "boolean", "description": "D-W92: sessions of this type count as quality sessions (the weekly \"quality\" count). A speed variant (the type another type names as its speed_type) takes its base type's value. Migrated from schema 2: true when main_kinds is not empty."},
+        "default_zone": {"anyOf": [{"$ref": "#/$defs/Key"}, {"type": "null"}], "description": "Default zone: run steps of a workout of this type that have no target use it. null = no zone (no target)."},
+        "main_kinds": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Set kinds for which the workout builder proposes this type when a main set of that kind is flagged (the user can change it). Not the quality rule any more (D-W92)."},
+        "speed_type": {"$ref": "#/$defs/Key", "description": "Type shown on the calendar when a day of this type has a set of a speed kind (run: Strides, Hill sprints), e.g. ga -> ga_speed ('GA + speed')."}
+      }
+    },
+
+    "Recovery": {
+      "type": "object", "additionalProperties": false, "required": ["by"],
+      "description": "Recovery after each rep. Keys other than 'by' are omitted when null.",
+      "properties": {
+        "by": {"type": "string", "enum": ["% of rep", "Time", "Distance", "Lap button"]},
+        "pct": {"type": "number", "exclusiveMinimum": 0, "description": "'% of rep': recovery = ROUND(pct/100 x rep seconds / 5) x 5 s. For a pattern it is the default."},
+        "km": {"type": "number", "exclusiveMinimum": 0, "description": "'Distance'."},
+        "time": {"$ref": "#/$defs/Mmss", "description": "'Time'."},
+        "lap_km": {"type": "number", "minimum": 0, "description": "'Lap button': estimated km."},
+        "target": {"$ref": "#/$defs/Key"},
+        "note": {"type": "string"}
+      }
+    },
+    "Segment": {
+      "type": "object", "additionalProperties": false, "required": ["reps", "length", "unit", "target", "note", "recovery"],
+      "properties": {
+        "reps": {"type": ["integer", "null"], "minimum": 1, "description": "A pattern's default count (D-W96); null when it has none. The block or the day gives it where the set is used."},
+        "length": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "In 'unit'. A pattern's default length (D-W96); null when it has none."},
+        "unit": {"type": "string", "enum": ["m", "km", "mi", "min", "s"], "description": "m/km/mi = distance, min/s = time. A pattern's unit is the default. QoL-15 (D-W253) added mi; a rep length keeps its own unit whatever settings.units says."},
+        "target": {"anyOf": [{"$ref": "#/$defs/Key"}, {"type": "null"}]},
+        "note": {"type": ["string", "null"], "description": "Watch note; {length} is replaced by the rep length text."},
+        "recovery": {"anyOf": [{"$ref": "#/$defs/Recovery"}, {"type": "null"}]},
+        "cadence": {"$ref": "#/$defs/Cadence", "description": "Schema 7, a bike set: the cadence of the rep."}
+      }
+    },
+    "Set": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "sport", "kind", "pattern", "sets", "skip_last_recovery", "between_sets", "name_override", "segments"],
+      "properties": {
+        "id": {"$ref": "#/$defs/SetId"},
+        "name": {"type": "string", "minLength": 1, "description": "Library display name (the Garmin step name comes from the auto name or name_override)."},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "kind": {"type": "string", "minLength": 1, "description": "Sport-module set kind. Run: Hill sprints, Strides, VO2max, Tempo, Hill repeats, Race pace, Race. Every kind is an ordinary set: any number of set blocks of any kind, in any order, in a workout."},
+        "pattern": {"type": "boolean", "description": "true = parametric: one segment whose reps / length (when given) and recovery are the defaults, and 'sets' / 'between_sets' too; the set block (and a day's override) gives sets/reps/length/unit/recovery/between sets, and the server copies these defaults into a set block written without params (D-W97). Strides and hill sprints are patterns (D-W96): one 'Strides' set and one 'Hill sprints' set."},
+        "sets": {"type": "integer", "minimum": 1},
+        "skip_last_recovery": {"type": "boolean"},
+        "between_sets": {"anyOf": [{"$ref": "#/$defs/Mmss"}, {"type": "null"}]},
+        "name_override": {"type": ["string", "null"]},
+        "segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Segment"}}
+      },
+      "if": {"properties": {"pattern": {"const": true}}},
+      "then": {"properties": {"segments": {"maxItems": 1}}}
+    },
+
+    "Params": {
+      "type": "object", "additionalProperties": false,
+      "description": "Pattern parameters. Canonical form omits null keys; null is accepted on read. Missing = the pattern's default; the server copies the set's current defaults into a set block written without params (D-W97), so a later change of the defaults never changes an existing use.",
+      "properties": {
+        "sets": {"type": ["integer", "null"], "minimum": 1},
+        "reps": {"type": ["integer", "null"], "minimum": 1},
+        "length": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "unit": {"type": ["string", "null"], "enum": ["m", "km", "mi", "min", "s", null]},
+        "recovery_pct": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "recovery_km": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "D-W96: the recovery distance of a pattern whose recovery is by distance."},
+        "recovery_time": {"anyOf": [{"$ref": "#/$defs/Mmss"}, {"type": "null"}], "description": "D-W96: the recovery time of a pattern whose recovery is by time."},
+        "recovery_lap_km": {"type": ["number", "null"], "minimum": 0, "description": "D-W96: the estimated km of a pattern whose recovery ends with the lap button."},
+        "between_sets": {"anyOf": [{"$ref": "#/$defs/Mmss"}, {"type": "null"}], "description": "D-W96: the rest between the sets of a pattern (the set's own between_sets is the default)."}
+      }
+    },
+    "Block": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind"],
+      "description": "One block of a workout (docs/data-model.md#blocks): a run step, a set (a set from the library + params), or a repeat of child blocks (the tree shape allows nesting, but the run module refuses nested repeats and sets inside a repeat: DECISIONS D-W36). All blocks are equal: any can be added, removed or reordered, warm-up and cool-down included. Keys other than id/kind are omitted when null; keys that don't belong to the kind are refused.",
+      "properties": {
+        "id": {"$ref": "#/$defs/BlockId"},
+        "kind": {"type": "string", "enum": ["step", "set", "repeat", "exercise", "swim"]},
+        "type": {"type": "string", "enum": ["Warm-up", "Run", "Interval", "Recovery", "Rest", "Cool-down", "Progression", "Ride", "Swim", "Main"], "description": "step: the step type. swim (schema 8): Warm-up, Swim, Main or Cool-down (omitted = Swim)."},
+        "ends": {"type": "string", "enum": ["Distance", "Time", "Lap button", "Fill"], "description": "step: how it ends. Fill = takes a share of what the total km leaves (docs/data-model.md#blocks)."},
+        "km": {"type": "number", "exclusiveMinimum": 0, "description": "step, ends Distance."},
+        "time": {"$ref": "#/$defs/Mmss", "description": "step, ends Time."},
+        "lap_km": {"type": "number", "minimum": 0, "description": "step, ends Lap button: estimated km."},
+        "share": {"type": "number", "exclusiveMinimum": 0, "description": "step, ends Fill: share (omitted = 1)."},
+        "target": {"$ref": "#/$defs/TargetRef", "description": "step, swim: zone key; \"none\" = no target; omitted = the workout type's default zone."},
+        "progress_to": {"$ref": "#/$defs/Key", "description": "step, type Progression: end zone (both zones need a pace definition)."},
+        "note": {"type": "string", "description": "step, swim: watch note."},
+        "set": {"$ref": "#/$defs/SetId", "description": "set: the library set."},
+        "params": {"$ref": "#/$defs/Params", "description": "set: pattern parameters (the workout's defaults for this block)."},
+        "main": {"type": "boolean", "description": "set: true = the workout's main set (at most one per workout, optional). Its name fills {main}; its kind suggests the type."},
+        "reps": {"type": "integer", "minimum": 1, "description": "repeat: number of passes. swim: how many times the length is swum (omitted = 1)."},
+        "skip_last": {"type": "boolean", "description": "repeat: leave the last step out of the last pass; of a set or a repeat at its end, only the recovery it ends with."},
+        "blocks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Block"}, "description": "repeat: child blocks."},
+        "exercise": {"$ref": "#/$defs/ExerciseId", "description": "exercise (schema 6): the id of one of the exercises."},
+        "sets": {"type": "integer", "minimum": 1, "description": "exercise: number of sets (omitted = 1)."},
+        "length": {"type": "number", "exclusiveMinimum": 0, "description": "exercise: the amount of one set, in unit (omitted = until the lap button). swim: the length of one rep, in the pool's unit or in unit."},
+        "unit": {"type": "string", "enum": ["reps", "s", "min", "m"], "description": "exercise: the unit of length. swim: s or min (omitted = a distance in the pool's unit)."},
+        "per_side": {"type": "boolean", "description": "exercise: the amount is for each side (omitted = the exercise's default)."},
+        "load": {"type": "string", "description": "exercise: free text, e.g. \"backpack\", \"20 kg\"."},
+        "rest": {"$ref": "#/$defs/LineRest", "description": "exercise: rest after each set, m:ss, \"lap\" or \"none\" (omitted = the workout's). swim: rest after each rep."},
+        "cadence": {"$ref": "#/$defs/Cadence", "description": "step (schema 7, a ride): the cadence."},
+        "stroke": {"$ref": "#/$defs/Stroke", "description": "swim (schema 8): omitted = free."},
+        "drill": {"$ref": "#/$defs/Drill", "description": "swim: omitted = none."},
+        "equipment": {"$ref": "#/$defs/Equipment", "description": "swim: omitted = none."},
+        "after": {"$ref": "#/$defs/LineRest", "description": "swim: rest after the last rep (docs/sports/swim.md#rest says what an omitted one means)."}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "step"}}, "required": ["kind"]},
+         "then": {"required": ["type", "ends"], "not": {"anyOf": [{"required": ["set"]}, {"required": ["params"]}, {"required": ["main"]},
+                                                                 {"required": ["reps"]}, {"required": ["skip_last"]}, {"required": ["blocks"]},
+                                                                 {"required": ["exercise"]}, {"required": ["sets"]}, {"required": ["length"]}, {"required": ["unit"]}, {"required": ["per_side"]}, {"required": ["load"]}, {"required": ["rest"]}, {"required": ["stroke"]}, {"required": ["drill"]}, {"required": ["equipment"]}, {"required": ["after"]}]}}},
+        {"if": {"properties": {"kind": {"const": "set"}}, "required": ["kind"]},
+         "then": {"required": ["set"], "not": {"anyOf": [{"required": ["type"]}, {"required": ["ends"]}, {"required": ["km"]}, {"required": ["time"]},
+                                                         {"required": ["lap_km"]}, {"required": ["share"]}, {"required": ["target"]},
+                                                         {"required": ["progress_to"]}, {"required": ["note"]}, {"required": ["reps"]},
+                                                         {"required": ["skip_last"]}, {"required": ["blocks"]},
+                                                         {"required": ["exercise"]}, {"required": ["sets"]}, {"required": ["length"]}, {"required": ["unit"]}, {"required": ["per_side"]}, {"required": ["load"]}, {"required": ["rest"]}, {"required": ["cadence"]}, {"required": ["stroke"]}, {"required": ["drill"]}, {"required": ["equipment"]}, {"required": ["after"]}]}}},
+        {"if": {"properties": {"kind": {"const": "repeat"}}, "required": ["kind"]},
+         "then": {"required": ["reps", "blocks"], "not": {"anyOf": [{"required": ["type"]}, {"required": ["ends"]}, {"required": ["km"]}, {"required": ["time"]},
+                                                                    {"required": ["lap_km"]}, {"required": ["share"]}, {"required": ["target"]},
+                                                                    {"required": ["progress_to"]}, {"required": ["note"]}, {"required": ["set"]},
+                                                                    {"required": ["params"]}, {"required": ["main"]},
+                                                                    {"required": ["exercise"]}, {"required": ["sets"]}, {"required": ["length"]}, {"required": ["unit"]}, {"required": ["per_side"]}, {"required": ["load"]}, {"required": ["rest"]}, {"required": ["cadence"]}, {"required": ["stroke"]}, {"required": ["drill"]}, {"required": ["equipment"]}, {"required": ["after"]}]}}},
+        {"if": {"properties": {"kind": {"const": "exercise"}}, "required": ["kind"]},
+         "then": {"required": ["exercise"], "not": {"anyOf": [{"required": ["type"]}, {"required": ["ends"]}, {"required": ["km"]}, {"required": ["time"]},
+                                                              {"required": ["lap_km"]}, {"required": ["share"]}, {"required": ["target"]},
+                                                              {"required": ["progress_to"]}, {"required": ["set"]}, {"required": ["params"]},
+                                                              {"required": ["main"]}, {"required": ["reps"]}, {"required": ["skip_last"]},
+                                                              {"required": ["blocks"]}, {"required": ["cadence"]}, {"required": ["stroke"]}, {"required": ["drill"]}, {"required": ["equipment"]}, {"required": ["after"]}]}}},
+        {"if": {"properties": {"kind": {"const": "swim"}}, "required": ["kind"]},
+         "then": {"properties": {"type": {"enum": ["Warm-up", "Swim", "Main", "Cool-down"]}, "unit": {"enum": ["s", "min"]}, "reps": {"maximum": 99}},
+                  "not": {"anyOf": [{"required": ["ends"]}, {"required": ["km"]}, {"required": ["time"]}, {"required": ["lap_km"]},
+                                    {"required": ["share"]}, {"required": ["progress_to"]}, {"required": ["set"]}, {"required": ["params"]},
+                                    {"required": ["main"]}, {"required": ["skip_last"]}, {"required": ["blocks"]}, {"required": ["exercise"]},
+                                    {"required": ["sets"]}, {"required": ["per_side"]}, {"required": ["load"]}, {"required": ["cadence"]}]}}}
+      ]
+    },
+    "BlockOverride": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "description": "A day's change to one library block, keyed by block id (calendar entry or plan day). Only the keys given change. Set blocks: 'set' swaps the set; 'params' merge over the block's params when 'set' is absent, and stand alone when 'set' is given (missing values = the pattern's defaults, reps 1, as the Excel calendar did). Step blocks: km / time / lap_km / share / target / progress_to / note. Repeat blocks: reps. Keys are omitted when null.",
+      "properties": {
+        "set": {"$ref": "#/$defs/SetId"},
+        "params": {"$ref": "#/$defs/Params"},
+        "km": {"type": "number", "exclusiveMinimum": 0},
+        "time": {"$ref": "#/$defs/Mmss"},
+        "lap_km": {"type": "number", "minimum": 0},
+        "share": {"type": "number", "exclusiveMinimum": 0},
+        "target": {"$ref": "#/$defs/TargetRef"},
+        "progress_to": {"$ref": "#/$defs/Key"},
+        "note": {"type": "string"},
+        "reps": {"type": "integer", "minimum": 1},
+        "sets": {"type": "integer", "minimum": 1},
+        "length": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "enum": ["reps", "s", "min", "m"]},
+        "per_side": {"type": "boolean"},
+        "load": {"type": "string"},
+        "rest": {"$ref": "#/$defs/LineRest"},
+        "cadence": {"$ref": "#/$defs/Cadence"},
+        "type": {"type": "string", "enum": ["Warm-up", "Swim", "Main", "Cool-down"], "description": "Schema 8, a swim line only: a step's type never changes on a day."},
+        "stroke": {"$ref": "#/$defs/Stroke"},
+        "drill": {"$ref": "#/$defs/Drill"},
+        "equipment": {"$ref": "#/$defs/Equipment"},
+        "after": {"$ref": "#/$defs/LineRest"}
+      }
+    },
+    "AddedBlock": {
+      "type": "object", "additionalProperties": false, "required": ["after", "block"],
+      "description": "A block added on one day. It goes right after the block 'after' (in that block's list, at any depth), or first in the workout when 'after' is null. Several added blocks with the same 'after' keep their order in the list. Its id starts with 'd'.",
+      "properties": {
+        "after": {"anyOf": [{"$ref": "#/$defs/BlockId"}, {"type": "null"}]},
+        "block": {"$ref": "#/$defs/Block"}
+      }
+    },
+    "Workout": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "sport", "type", "name_pattern", "description", "fill_min_km", "halfway", "blocks"],
+      "properties": {
+        "id": {"$ref": "#/$defs/WorkoutId"},
+        "name": {"type": "string", "minLength": 1},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "type": {"$ref": "#/$defs/Key", "description": "WorkoutType key (same sport). Picked explicitly; when a main set exists the builder proposes the type whose main_kinds has the set's kind."},
+        "name_pattern": {"type": "string", "description": "Uses {km}, {main} (the main set's name, empty without one) and {extras} (what a day changes in the non-main sets: ' + 6 strides', ' (no strides)'; docs/data-model.md#workouts-and-sets)."},
+        "description": {"type": "string", "description": "Garmin + calendar description; {km} allowed."},
+        "fill_min_km": {"type": ["number", "null"], "minimum": 0, "description": "null = settings.fill_min_km."},
+        "halfway": {"type": "boolean", "description": "Halfway split on by default."},
+        "blocks": {"type": "array", "items": {"$ref": "#/$defs/Block"}, "description": "Ordered list of blocks (a tree: repeats hold child blocks). Block ids are unique across the whole tree."},
+        "duration": {"$ref": "#/$defs/HourMinutes", "description": "Schema 6 (strength): a typed duration; omitted = the estimate."},
+        "rest": {"$ref": "#/$defs/Rest", "description": "Schema 6 (strength): rest between the sets of its lines; omitted = settings.rest_between_sets."},
+        "pool": {"$ref": "#/$defs/Pool", "description": "Schema 8 (swim): the pool its lines' lengths are in; omitted = the profile's."},
+        "open_water": {"type": "boolean", "description": "Schema 8 (swim): true = swum in open water: no pool, no blocks, sized by duration, never sent to Garmin."}
+      }
+    },
+
+    "Multi": {
+      "type": "object", "additionalProperties": false, "required": ["id", "leg"],
+      "description": "Schema 9 (docs/sports/multisport.md#data): what makes a session (or a plan day) one leg of a multisport session: the ones with the same id, 2 to 9 of them, one after the other. They share the date and the slot (in a plan: week, weekday and slot) and are numbered 1 to n. Each stays a session of its own sport, with its own size. name, transitions, send_rest and race are on leg 1 only, like the calendar's 'start' and a plan day's 'race'.",
+      "properties": {
+        "id": {"type": "string", "pattern": "^ms_[0-9a-z_]{2,80}$", "description": "The same on every leg; another one for each multisport session. A session made by applying a plan has the plan's id + '_' + the applied plan's id."},
+        "leg": {"type": "integer", "minimum": 1, "maximum": 9},
+        "gap": {"type": "string", "pattern": "^[0-5]?[0-9]:[0-5][0-9]$", "description": "The planned transition after this leg, m:ss up to 59:59; not on the last leg. For the calendar only, never sent to Garmin. Omitted = none planned."},
+        "time": {"type": "string", "pattern": "^[0-9]{1,2}:[0-5][0-9]:[0-5][0-9]$", "description": "The time expected for this leg, h:mm:ss. Omitted = the session's own estimate."},
+        "km": {"type": "number", "minimum": 0.05, "maximum": 20, "description": "The distance of a leg that stays in the app (an open-water swim), which has none of its own."},
+        "name": {"type": "string", "minLength": 1, "maxLength": 60, "description": "Leg 1: the name of the whole. Omitted = the legs' names joined by ' + '."},
+        "transitions": {"type": "boolean", "description": "Leg 1: false = the watch doesn't pause for the transitions. Omitted = it does."},
+        "send_rest": {"type": "boolean", "description": "Leg 1: true = when a leg stays in the app (open water), the others are sent to Garmin anyway. Omitted = nothing is sent."},
+        "race": {"type": "string", "enum": ["tri_sprint", "tri_olympic", "tri_703", "tri_full", "du_sprint", "du_standard", "aquathlon"], "description": "Leg 1: the race form's distance it was made with."}
+      }
+    },
+    "PlanDay": {
+      "type": "object", "additionalProperties": false, "required": ["id", "week", "weekday", "workout"],
+      "description": "One day of a plan. Same day format as a calendar entry (workout + km + overrides / removed / added / local_blocks + strength, note, halfway); optional keys are omitted when null or empty. A plan may hold days of several sports (D-W67), and any number of days on one week and weekday, of any sport (doubles, WP10c, D-W188); the slot orders them.",
+      "properties": {
+        "id": {"$ref": "#/$defs/PlanDayId"},
+        "week": {"type": "integer", "minimum": 1},
+        "weekday": {"$ref": "#/$defs/Weekday"},
+        "slot": {"anyOf": [{"$ref": "#/$defs/Slot"}, {"type": "null"}], "description": "WP10c (D-W190): am / pm; omitted = any time."},
+        "sport": {"anyOf": [{"$ref": "#/$defs/Sport"}, {"type": "null"}], "description": "D-W67: omitted = the plan's sport."},
+        "workout": {"$ref": "#/$defs/WorkoutId"},
+        "km": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "Total km. Omitted for sports without distance; the run module requires it (D-W93: a plan that isn't a draft is refused on save without it)."},
+        "duration": {"anyOf": [{"$ref": "#/$defs/HourMinutes"}, {"type": "null"}], "description": "Schema 5 (D-W357), optional: the size of a day whose sport is sized by time (never both km and duration)."},
+        "overrides": {"type": ["object", "null"], "propertyNames": {"$ref": "#/$defs/BlockId"}, "additionalProperties": {"$ref": "#/$defs/BlockOverride"},
+                      "description": "Block id -> change, for library blocks."},
+        "removed": {"type": ["array", "null"], "items": {"$ref": "#/$defs/BlockId"}, "uniqueItems": true, "description": "Library block ids left out that day."},
+        "added": {"type": ["array", "null"], "items": {"$ref": "#/$defs/AddedBlock"}},
+        "local_blocks": {"type": ["array", "null"], "items": {"$ref": "#/$defs/Block"},
+                         "description": "Non-null = the day has its own copy of the block list (it was reordered); see CalendarEntry.local_blocks."},
+        "strength": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]},
+        "halfway": {"type": ["boolean", "null"]},
+        "race": {"anyOf": [{"$ref": "#/$defs/RaceKind"}, {"type": "null"}], "description": "D-W45: 'final' = the plan's final race (at most one per plan; a 'race' anchor puts it on the chosen date; the day shift never moves it); 'tune_up' = a race inside the block that anchors nothing and moves with the day shift like any other day. Omitted for ordinary days."},
+        "multi": {"anyOf": [{"$ref": "#/$defs/Multi"}, {"type": "null"}], "description": "Schema 9, optional: this day is a leg of a multisport session. The legs of the final race are all fixed on race day; race 'final' is on leg 1."}
+      }
+    },
+    "RaceKind": {"type": "string", "enum": ["final", "tune_up"], "description": "D-W45: the kind of race on a plan day."},
+    "Anchor": {"type": "string", "enum": ["race", "start"], "description": "D-W46: race = the plan's final race lands on the chosen date and every day moves by the same number of days (needs exactly one final race); start = week 1 is the week of the chosen date (its Monday is week 1's Monday). Plan weeks are always Mon-Sun internally (I-16); settings.week_starts only changes the display and which week the chosen date falls in. Tune-up races never anchor anything."},
+    "Plan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "sport", "weeks", "anchor", "days", "week_labels", "phase", "notes"],
+      "properties": {
+        "id": {"$ref": "#/$defs/PlanId"},
+        "name": {"type": "string", "minLength": 1},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "weeks": {"type": "integer", "minimum": 1},
+        "anchor": {"$ref": "#/$defs/Anchor", "description": "The plan's default anchor; a plan without a final race can only be start-anchored."},
+        "days": {"type": "array", "items": {"$ref": "#/$defs/PlanDay"},
+                 "contains": {"type": "object", "required": ["race"], "properties": {"race": {"const": "final"}}},
+                 "minContains": 0, "maxContains": 1,
+                 "description": "At most one day has race 'final'. Days after the final race are allowed (D-W46)."},
+        "week_labels": {"type": "array", "items": {"type": ["string", "null"]}, "description": "Index 0 = week 1. May be shorter than weeks."},
+        "week_phases": {"type": "array", "items": {"type": ["string", "null"]}, "description": "Added by WPD (D-W08), optional: per-week phase overriding 'phase' (a block with several phases, e.g. recovery + 5K block). Omitted when unused."},
+        "phase": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]},
+        "archived": {"type": ["boolean", "null"], "description": "D-W68, optional (omitted when null/false): hidden from the plan library list, restorable. A plan still referenced (an instance, history included) can't be deleted, only archived."},
+        "draft": {"type": ["boolean", "null"], "description": "D-W95, optional (omitted when null/false): the plan was saved incomplete. A draft may break the mandatory-field rule of D-W93 (a run day without km); validation lists what is missing, and applying a draft is refused (422) until it is complete."},
+        "week_notes": {"type": "array", "items": {"anyOf": [{"$ref": "#/$defs/WeekNote"}, {"type": "null"}]}, "description": "Schema 4, QoL-19 (D-W286), optional (omitted when unused): a note per plan week, index 0 = week 1, like week_labels (may be shorter than weeks). Apply copies a week's note into each session of that week (calendar[].week_note). Travels in share files with its plan."}
+      },
+      "allOf": [
+        {"if": {"properties": {"anchor": {"const": "race"}}, "required": ["anchor"]},
+         "then": {"properties": {"days": {"contains": {"type": "object", "required": ["race"], "properties": {"race": {"const": "final"}}}}}},
+         "description": "A race-anchored plan has a final race."}
+      ]
+    },
+
+    "FromPlan": {
+      "type": "object", "additionalProperties": false, "required": ["instance", "plan", "day", "week", "weekday"],
+      "properties": {
+        "instance": {"$ref": "#/$defs/InstanceId"},
+        "plan": {"$ref": "#/$defs/PlanId"},
+        "day": {"$ref": "#/$defs/PlanDayId", "description": "D-W67: the plan day this entry comes from (its identity)."},
+        "week": {"type": "integer", "minimum": 1, "description": "Display only: the plan day's week when it was applied."},
+        "weekday": {"$ref": "#/$defs/Weekday", "description": "Display only: the plan day's weekday before any day shift."}
+      }
+    },
+    "NormTarget": {
+      "type": "object", "additionalProperties": false, "required": ["type"],
+      "description": "Normalised target (what a step sends). Pace: low/high in s/km, low = fast end (smaller number). HR: bpm. Values rounded to whole units.",
+      "properties": {
+        "type": {"type": "string", "enum": ["none", "pace", "hr", "power", "cadence", "speed", "effort"], "description": "effort: schema 8, its word in 'word'."},
+        "low": {"type": "number"},
+        "high": {"type": "number"},
+        "word": {"$ref": "#/$defs/Effort", "description": "Schema 8, type effort only."}
+      }
+    },
+    "NormStep": {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "description": "Normalised Garmin step used by snapshots, pull (WP18) and custom_steps: no Garmin ids, orders or display fields. Keys irrelevant to the kind are omitted. See docs/sync.md#what-a-push-stores.",
+      "properties": {
+        "kind": {"type": "string", "enum": ["step", "repeat"]},
+        "step_type": {"type": "string", "enum": ["warmup", "cooldown", "interval", "recovery", "rest", "other"]},
+        "end": {"type": "string", "enum": ["distance", "time", "lap", "open", "reps", "send_off"], "description": "reps: schema 5. send_off: schema 8, a rest that ends a time after the step before it began."},
+        "end_value": {"type": "number", "description": "Metres for distance (a swim: to 2 decimals), seconds for time and send_off, the count for reps."},
+        "target": {"$ref": "#/$defs/NormTarget"},
+        "note": {"type": "string"},
+        "exercise": {"$ref": "#/$defs/GarminExercise", "description": "Schema 6: the Garmin exercise of a step."},
+        "weight_kg": {"type": "number", "exclusiveMinimum": 0, "description": "Schema 6: the weight of a step, in kg."},
+        "count": {"type": "integer", "minimum": 1, "description": "repeat: iterations."},
+        "skip_last": {"type": "boolean", "description": "repeat: Garmin skipLastRestStep."},
+        "steps": {"type": "array", "items": {"$ref": "#/$defs/NormStep"}, "description": "repeat: child steps."},
+        "secondary": {"$ref": "#/$defs/NormTarget", "description": "Schema 7: a second target beside 'target' (a cadence in rpm beside a power in W)."},
+        "stroke": {"$ref": "#/$defs/Stroke", "description": "Schema 8, a swim: omitted when free."},
+        "drill": {"$ref": "#/$defs/Drill", "description": "Schema 8, a swim: omitted when none."},
+        "equipment": {"$ref": "#/$defs/Equipment", "description": "Schema 8, a swim: omitted when none."},
+        "main": {"type": "boolean", "description": "Schema 8: true for Garmin's step type 'main' (step_type is interval for both)."}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "repeat"}}}, "then": {"required": ["count", "steps"]}, "else": {"required": ["step_type", "end"]}}
+      ]
+    },
+    "PushedSnapshot": {
+      "type": "object", "additionalProperties": false, "required": ["date", "name", "steps"],
+      "properties": {
+        "date": {"$ref": "#/$defs/Date", "description": "Date the entry was scheduled on when pushed (detects moves made on Garmin)."},
+        "name": {"type": "string", "description": "Garmin workout name as pushed."},
+        "steps": {"type": "array", "items": {"$ref": "#/$defs/NormStep"}},
+        "extras": {"type": "object", "description": "Schema 5, optional: the fields of the Garmin workout that are the sport's own (a pool's length), as sent. Omitted when there are none (run)."},
+        "summary": {"type": "string", "description": "Schema 7, optional, as the six below: what the day was when it was pushed, as FrozenSnapshot has it, so that a later change (a pace, a new FTP) can't lose it. Omitted in a link made before the app kept them."},
+        "description": {"type": "string"},
+        "type": {"$ref": "#/$defs/Key"},
+        "duration_s": {"type": "number", "minimum": 0},
+        "quality": {"type": "boolean"},
+        "est_km": {"type": "number", "minimum": 0, "description": "The day's km when it was pushed: its own, or the estimated one of a day that isn't sized by km."},
+        "lines": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "GarminLink": {
+      "type": "object", "additionalProperties": false,
+      "required": ["workout_id", "calendar_item_id", "pushed_hash", "pushed_at", "pushed_snapshot"],
+      "description": "Set by push (WP12); read by pull (WP18) and the activity overlay (QoL-18).",
+      "properties": {
+        "workout_id": {"type": "integer"},
+        "calendar_item_id": {"type": ["integer", "null"]},
+        "pushed_hash": {"type": "string", "pattern": "^[0-9a-f]{8}$", "description": "The [tag:hash] version of the payload pushed."},
+        "pushed_at": {"$ref": "#/$defs/LocalDateTime"},
+        "pushed_snapshot": {"$ref": "#/$defs/PushedSnapshot"},
+        "multi_hash": {"type": ["string", "null"], "pattern": "^[0-9a-f]{8}$", "description": "Schema 9, optional: the version of the workout this session was sent in, as a leg of a multisport session (the joined workout, or this leg alone under the whole's name). Omitted on a session of its own."},
+        "multi_name": {"type": ["string", "null"], "description": "Schema 9, optional: the name of that workout on Garmin."}
+      }
+    },
+    "FrozenSnapshot": {
+      "type": "object", "additionalProperties": false, "required": ["frozen_at", "name", "km", "hash", "steps"],
+      "description": "Added by WPD (D-W09): what the engine resolved for this day when it froze, so past days display unchanged even if they were never pushed. See docs/architecture.md#frozen-past-days.",
+      "properties": {
+        "frozen_at": {"$ref": "#/$defs/LocalDateTime"},
+        "name": {"type": "string"},
+        "km": {"type": "number"},
+        "hash": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+        "summary": {"type": "string"},
+        "description": {"type": "string", "description": "Phase 1 fix pack (D-W69), optional: the day's description as plan.ics shows it."},
+        "type": {"$ref": "#/$defs/Key", "description": "D-W69, optional: the calendar type key of the day (weekly totals by type)."},
+        "duration_s": {"type": "number", "minimum": 0, "description": "D-W69, optional: the engine's time estimate (weekly time)."},
+        "quality": {"type": "boolean", "description": "D-W69, optional: the day's type was a quality type when it froze (weekly quality count, D-W92)."},
+        "steps": {"type": "array", "items": {"$ref": "#/$defs/NormStep"}},
+        "est_km": {"type": "number", "minimum": 0, "description": "Schema 5, optional: the estimated km of a day that isn't sized by km (weekly km of its sport, D-W358). 'km' stays 0 for such a day."},
+        "extras": {"type": "object", "description": "Schema 5, optional: as PushedSnapshot.extras; a frozen day rebuilt from its snapshot keeps them."},
+        "lines": {"type": "array", "items": {"type": "string"}, "description": "Schema 6, optional: the day one line per line, as shown when it froze (a sport of exercise lines)."}
+      }
+    },
+    "Actual": {
+      "type": "object", "additionalProperties": false, "required": ["activity_id"],
+      "description": "QoL-18 (D-W263): the link to the completed Garmin activity and its headline (the full activity lives in the athlete's garmin-cache, never here). Keys other than activity_id are omitted when null. Written by the activity read (system change) and the day editor's Change / Unlink / Not done (D-W266); an ordinary PUT of the session ignores it. Status (done, short, long, missed) is computed, never stored (D-W268).",
+      "properties": {
+        "activity_id": {"type": "integer", "minimum": 0, "description": "Garmin's activity id; 0 with match 'none'."},
+        "match": {"type": "string", "enum": ["auto", "manual", "none"], "description": "Schema 4: how the link was made. auto = the matching rules (D-W265); manual = chosen in the day editor; none = marked 'not done' (activity_id 0, never auto-linked)."},
+        "linked_at": {"$ref": "#/$defs/LocalDateTime"},
+        "start_time": {"$ref": "#/$defs/LocalDateTime", "description": "The activity's local start time."},
+        "type": {"type": "string", "minLength": 1, "description": "Schema 4: Garmin's activity type key ('running', 'trail_running', 'treadmill_running' ...)."},
+        "distance_km": {"type": "number", "minimum": 0},
+        "duration_s": {"type": "number", "minimum": 0},
+        "avg_hr": {"type": "integer"},
+        "sets": {"type": "integer", "minimum": 0, "description": "Schema 6: sets done (strength)."},
+        "reps": {"type": "integer", "minimum": 0, "description": "Schema 6: reps done."},
+        "shift_days": {"type": "integer", "minimum": -3, "maximum": 3, "description": "Schema 4: the activity's date minus the session's date (-1 = a day early, 1 = a day late); 0 or omitted = the same day. Auto links use -1..1, a manual link up to 3 days away."}
+      }
+    },
+    "CalendarEntry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "date", "sport", "workout", "km", "overrides", "removed", "added", "local_blocks", "strength", "note",
+                   "halfway", "week", "phase", "from_plan", "garmin", "frozen", "custom_steps", "actual"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CalendarId"},
+        "date": {"$ref": "#/$defs/Date"},
+        "slot": {"anyOf": [{"$ref": "#/$defs/Slot"}, {"type": "null"}], "description": "WP10c (D-W190), optional; omitted when null: am / pm, the time of day. A day may hold any number of sessions of any sport (D-W188); the slot orders them. Not sent to Garmin."},
+        "start": {"anyOf": [{"$ref": "#/$defs/ClockTime"}, {"type": "null"}], "description": "QoL-21 (D-W320), optional; omitted when null: this session's own calendar event start (local HH:MM), over the settings' event_times. Display only like slot: never sent to Garmin, not in the workout hash nor in a plan day's fingerprint; plan days have none."},
+        "sport": {"$ref": "#/$defs/Sport"},
+        "workout": {"$ref": "#/$defs/WorkoutId", "description": "The library workout. The day stays linked: library edits flow through, except for the block list of a day with local_blocks."},
+        "km": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "Total km. Required (non-null) for run (D-W93: a write without it is refused); null for sports without distance (strength)."},
+        "duration": {"anyOf": [{"$ref": "#/$defs/HourMinutes"}, {"type": "null"}], "description": "Schema 5 (D-W357), optional; omitted when null: the planned time of a session whose sport is sized by time (never both km and duration)."},
+        "overrides": {"type": "object", "propertyNames": {"$ref": "#/$defs/BlockId"}, "additionalProperties": {"$ref": "#/$defs/BlockOverride"},
+                      "description": "Block id -> that day's change to the library block (params, set swap, step values). {} = none."},
+        "removed": {"type": "array", "items": {"$ref": "#/$defs/BlockId"}, "uniqueItems": true, "description": "Library block ids left out that day (Excel 'None')."},
+        "added": {"type": "array", "items": {"$ref": "#/$defs/AddedBlock"}, "description": "Blocks added that day, each placed after a block id."},
+        "local_blocks": {"anyOf": [{"type": "array", "items": {"$ref": "#/$defs/Block"}}, {"type": "null"}],
+                         "description": "null = linked to the library block list (the normal case). Non-null = this day's own copy of the block list, made when its blocks were reordered (the flag shown as 'own order'); overrides/removed/added are then folded into it and empty. 'Revert to library workout' sets it back to null; 'Save this day as a new workout' turns it into a library workout."},
+        "strength": {"type": ["string", "null"], "description": "strength_phases key; .ics only."},
+        "note": {"type": ["string", "null"], "description": ".ics only."},
+        "halfway": {"type": ["boolean", "null"], "description": "null = the workout's default."},
+        "week": {"type": ["string", "null"], "description": "Week label carried by the entry (migrated, or from its plan when applied). A label typed on the calendar for the whole week lives in calendar_weeks and wins."},
+        "phase": {"type": ["string", "null"], "description": "Phase carried by the entry; calendar_weeks wins, as for 'week'."},
+        "from_plan": {"anyOf": [{"$ref": "#/$defs/FromPlan"}, {"type": "null"}], "description": "null when added by hand."},
+        "garmin": {"anyOf": [{"$ref": "#/$defs/GarminLink"}, {"type": "null"}]},
+        "frozen": {"type": "boolean", "description": "QoL-1: true once the date has passed (set by the freeze pass, never by the user)."},
+        "frozen_snapshot": {"anyOf": [{"$ref": "#/$defs/FrozenSnapshot"}, {"type": "null"}], "description": "Added by WPD (D-W09), optional; omitted when null."},
+        "corrected": {"type": ["boolean", "null"], "description": "Schema 9 (D-W535), optional; omitted when null: a past day that was sent, and that the user changed after Unfreeze. It counts and freezes as it is now, not as the watch had it. Set by the app only; a move to today or later takes it out."},
+        "custom_steps": {"anyOf": [{"type": "array", "items": {"$ref": "#/$defs/NormStep"}}, {"type": "null"}], "description": "WP18: steps taken from Garmin when they can't map back to parameters."},
+        "actual": {"anyOf": [{"$ref": "#/$defs/Actual"}, {"type": "null"}], "description": "QoL-18: the completed activity linked to this session; null = not linked."},
+        "week_note": {"anyOf": [{"$ref": "#/$defs/WeekNote"}, {"type": "null"}], "description": "Schema 4, QoL-19 (D-W286), optional (omitted when null): the note of the plan week the session came from (copied on apply, like 'week'). A note typed on the calendar for the whole week lives in calendar_weeks and wins."},
+        "multi": {"anyOf": [{"$ref": "#/$defs/Multi"}, {"type": "null"}], "description": "Schema 9, optional; omitted when null: this session is a leg of a multisport session."}
+      }
+    },
+
+    "CalendarWeek": {
+      "type": "object", "additionalProperties": false, "required": ["week_start", "label", "phase"],
+      "description": "A label, phase and/or note typed on the calendar for one week (I-15, decided Oct 21, 2026; note: schema 4, D-W286), including weeks without entries. Shown instead of the entries' own week/phase/week_note.",
+      "properties": {
+        "week_start": {"$ref": "#/$defs/Date", "description": "The Monday of the week (weeks are Mon-Sun internally, I-16); with week_starts Sun, a displayed Sun-Sat week shows the label of the Monday inside it."},
+        "label": {"type": ["string", "null"]},
+        "phase": {"type": ["string", "null"]},
+        "note": {"$ref": "#/$defs/WeekNote", "description": "Schema 4, QoL-19 (D-W286), optional (omitted when null): the week's note; wins over the sessions' week_note."}
+      }
+    },
+
+    "InstanceOverride": {
+      "type": "object", "additionalProperties": false, "required": ["day", "action"],
+      "description": "Added by WPD (D-W10): a conflict decision kept with the instance so a re-shift recalculated from the plan does not lose it. The conflict: a day shifted onto the final race day (D-W47). Keyed by the plan day's id (D-W67).",
+      "properties": {
+        "day": {"$ref": "#/$defs/PlanDayId"},
+        "action": {"type": "string", "enum": ["keep_original_day", "move_to", "drop"]},
+        "date": {"anyOf": [{"$ref": "#/$defs/Date"}, {"type": "null"}], "description": "move_to only: an absolute date, relative to the instance's current anchor_date; moving the whole plan (move_days) moves it by the same number of days (D-W82)."}
+      }
+    },
+    "PlanInstance": {
+      "type": "object", "additionalProperties": false, "required": ["id", "plan", "anchor_date", "anchor", "day_shift", "applied"],
+      "properties": {
+        "id": {"$ref": "#/$defs/InstanceId"},
+        "plan": {"$ref": "#/$defs/PlanId"},
+        "anchor_date": {"$ref": "#/$defs/Date", "description": "race anchor: the final race's date; start anchor: a date in week 1."},
+        "anchor": {"$ref": "#/$defs/Anchor"},
+        "day_shift": {"type": "integer", "minimum": -3, "maximum": 3, "description": "Every day except the final race moves by this many days (tune-up races and days after the final race too); a day landing on the final race day is a conflict decided in overrides (D-W47)."},
+        "applied": {"$ref": "#/$defs/Date"},
+        "overrides": {"type": "array", "items": {"$ref": "#/$defs/InstanceOverride"}, "description": "Optional; omitted when empty."},
+        "removed": {"anyOf": [{"$ref": "#/$defs/Date"}, {"type": "null"}], "description": "D-W68, optional (omitted when null): the date the applied plan was removed from the calendar. Its future days went; the instance stays as history for its past days and can't be shifted any more."},
+        "day_hashes": {"type": "object", "propertyNames": {"$ref": "#/$defs/PlanDayId"}, "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{16}$"}, "description": "D-W185, optional (omitted when null): plan day id -> fingerprint of what a session made from that plan day holds (workout, km, block changes, strength, note, halfway, week label, phase), for every day of the plan as it was when the instance was applied or last updated from the plan. 'Update from plan' compares it with the plan now (did the plan change?) and with each session (was it edited on the calendar?). A plan day missing here was added to the plan since. Instances applied before D-W185 have none until the plan is next saved (D-W186)."}
+      }
+    },
+    "GarminSync": {
+      "type": "object", "additionalProperties": false, "required": ["last_push", "last_pull"],
+      "properties": {
+        "last_push": {"anyOf": [{"$ref": "#/$defs/LocalDateTime"}, {"type": "null"}], "description": "null = never pushed: WP19a takes an automatic Garmin backup before the first push."},
+        "last_pull": {"anyOf": [{"$ref": "#/$defs/LocalDateTime"}, {"type": "null"}]},
+        "account": {"type": "string", "minLength": 1, "description": "QoL-23 (D-W248), optional (omitted when null): the Garmin account's display name the first push from this data folder went to. Before any Garmin change, the logged-in account must be this one (409 account_mismatch); 'Use this account from now on' clears it."},
+        "last_activities_read": {"$ref": "#/$defs/Date", "description": "Schema 4, QoL-18 (D-W269), optional (omitted when never read): the last day whose activities were read completely. The next read covers this day to today, both included."},
+        "activities_unlinked": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true, "description": "Schema 4, QoL-18 (D-W266), optional (omitted when empty): Garmin activity ids the user unlinked; never auto-linked again."},
+        "hr_marks": {"type": "object", "minProperties": 1, "propertyNames": {"pattern": "^[1-9][0-9]{0,18}$"}, "additionalProperties": {"enum": ["real", "spike"]}, "description": "D-W345 (docs/planned-vs-done.md#max-hr-log), additive in schema 4, optional (omitted when empty): the user's judgement of a run's max HR in the max HR log, Garmin activity id (as text) -> 'real' (overrides a spike flag) or 'spike' (never offered). Kept in the workspace, not the disposable activity cache, so forgetting what was read keeps it. Never in share files."}
+      }
+    },
+    "GoogleCalendar": {
+      "type": "object", "additionalProperties": false, "required": ["week_notes", "session_notes"],
+      "description": "QoL-21 (D-W320, sync.md#google-calendar): which Google calendar this athlete's plan goes to and the sync's options. Nothing secret: the Google login is kept encrypted in the per-user config folder, never here. No per-event link: Google holds it.",
+      "properties": {
+        "calendar_id": {"type": "string", "minLength": 1, "description": "Optional (omitted before the calendar is created): Google's calendar id."},
+        "name": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Optional: the calendar's name (\"ALEX \u2013 runs\")."},
+        "account": {"type": "string", "minLength": 1, "description": "Optional: the email of the Google account that owns the calendar; a sync from another account asks first (9.3)."},
+        "last_sync": {"$ref": "#/$defs/LocalDateTime", "description": "Optional: when the last sync ended."},
+        "synced_hash": {"type": "string", "minLength": 1, "description": "Optional: a hash of every event the last sync left on Google (the Sync tab's out-of-date dot)."},
+        "week_notes": {"type": "boolean", "description": "Week-note events (QoL-19) on the calendar; default true."},
+        "session_notes": {"type": "boolean", "description": "Session notes in the events; default false (they can be personal, D-W326)."}
+      }
+    },
+    "StrengthPhase": {
+      "type": "object", "additionalProperties": false, "required": ["key", "phase", "when", "how_often", "exercises", "notes"],
+      "properties": {
+        "key": {"type": "string", "pattern": "^[A-Za-z0-9_]+$"},
+        "phase": {"type": ["string", "null"]},
+        "when": {"type": ["string", "null"]},
+        "how_often": {"type": ["string", "null"]},
+        "exercises": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

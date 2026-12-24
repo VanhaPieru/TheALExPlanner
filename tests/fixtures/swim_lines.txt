@@ -1,0 +1,488 @@
+# Coach-style swim lines and what the reader makes of them (tests/test_wp17_swim_fixes.py), checked by hand.
+# Metre pool, the module's own zones. "line | what is read"; "! code": a warning of a line that is read, or why it isn't.
+# reps x length (a unit for a time only), then what isn't the default; ";" between two items, "3(...)" is a round.
+# English: read
+WU: 400 easy choice | 400 type=Warm-up stroke=any zone=easy
+4x50 kick w/ board on 1:15 | 4x50 drill=kick eq=kickboard rest=@1:15
+8 x 25 kick on :40 | 8x25 drill=kick rest=@0:40
+10x100 free on the 1:50 | 10x100 rest=@1:50
+10x100 @ 1:50 | 10x100 rest=@1:50
+10x200 @ CSS, 20 s rest | 10x200 zone=css rest=0:20
+10x200 at CSS w/ 20 sec rest | 10x200 zone=css rest=0:20
+8x25 fast/35 s rest | 8x25 zone=fast rest=0:35
+8x25 sprint, 45s rest | 8x25 zone=sprint rest=0:45
+4x100 descend 1-4 on 2:00 | 4x100 rest=@2:00 note=descend 1-4
+4x100 descending on 2:00 | 4x100 rest=@2:00 note=descending
+4x100 build by 25, 15s rest | 4x100 rest=0:15 note=build by 25
+4x100 descend 1-4 on 2:00 then 1:00 | 4x100 rest=@2:00 after=1:00 note=descend 1-4
+4x50 build then lap | 4x50 after=lap note=build
+200 easy choice | 200 stroke=any zone=easy
+6x50 as 25 drill/25 swim 15 s rest | 6x50 drill=drill rest=0:15 note=as 25 drill/25 swim
+6x50 (25 drill/25 swim) on 1:10 | 6x50 rest=@1:10 note=25 drill/25 swim
+3x(4x50 CSS + 100 easy) | 3(4x50 zone=css + 100 zone=easy)
+3x(4x100 CSS + 50 easy) / 1:00 | 3(4x100 zone=css + 50 zone=easy + Rest 1:00) skip
+3x(4x100 CSS + 100) | 3(4x100 zone=css + 100)
+4x100 CSS + 4x50 easy | 4x100 zone=css; 4x50 zone=easy
+WU 400 easy + 10x100 CSS + 200 easy | 400 type=Warm-up zone=easy; 10x100 type=Warm-up zone=css; 200 type=Warm-up zone=easy
+WU 400 easy + 10x100 CSS+5 / 15 s + CD 200 easy | 400 type=Warm-up zone=easy; 10x100 type=Warm-up zone=endurance rest=0:15; 200 type=Cool-down zone=easy
+10x100 CSS+5 | 10x100 zone=endurance
+10x100 CSS + 5 | 10x100 zone=endurance
+10x100 CSS +5 s on 1:55 | 10x100 zone=endurance rest=@1:55
+10x100 CSS-3 / 20s | 10x100 zone=fast rest=0:20
+10x100 CSS - 3 | 10x100 zone=fast
+10x100 CSS - 20 s rest | 10x100 zone=css rest=0:20
+10x100 CSS+5 pull | 10x100 drill=pull zone=endurance
+10x100 CSS + 5 pull | 10x100 drill=pull zone=endurance
+10x100 CSS + 50 pull | 10x100 zone=css; 50 drill=pull
+10x100 CSS+50 easy | 10x100 zone=css; 50 zone=easy
+10x100 CSS + 5x50 kick | 10x100 zone=css; 5x50 drill=kick
+10x100 CSS + 200m easy | 10x100 zone=css; 200 zone=easy
+10x100 CSS + 5 min easy | 10x100 zone=css; 5 min zone=easy
+10x100 CSS + 5:00 easy | 10x100 zone=css; 5 min zone=easy
+10x100 CSS / 20 s + 1:00 rest | 10x100 zone=css rest=0:20; Rest 1:00
+10x100 CSS + 200 | 10x100 zone=css; 200
+10x100 CSS + paddles | 10x100 eq=paddles zone=css
+200 easy + 100 | 200 zone=easy; 100
+200 easy + 10 min hard | 200 zone=easy; 10 min zone=css
+200 easy + 30 s sprint | 200 zone=easy; 30 s zone=sprint
+300 pull + paddles | 300 drill=pull eq=paddles
+300 pull w/ paddles and buoy | 300 drill=pull eq=paddles note=+ pull buoy
+400 IM / 30 s | 400 stroke=im rest=0:30
+4x100 IM on 2:10 | 4x100 stroke=im rest=@2:10
+200 breast stroke easy | 200 stroke=breast zone=easy
+200 back easy (long strokes) | 200 stroke=back zone=easy note=long strokes
+12x25 fly / 20 s | 12x25 stroke=fly rest=0:20
+4x25 all out r 60 | 4x25 zone=sprint rest=1:00
+4x25 all-out, rest 1 min | 4x25 zone=sprint rest=1:00
+4x25 all out, rest 1:00 | 4x25 zone=sprint rest=1:00
+4x25 sprint / 1 min rest | 4x25 zone=sprint rest=1:00
+4x25 sprint / 1' rest | 4x25 zone=sprint rest=1:00
+4x25 / 45" | 4x25 rest=0:45
+4x25 / 45'' | 4x25 rest=0:45
+4x25 / 1'30'' | 4x25 rest=1:30
+4x25 / 1'30" | 4x25 rest=1:30
+4x25 sprint, rest until lap | 4x25 zone=sprint rest=lap
+4x25 sprint / lap | 4x25 zone=sprint rest=lap
+1000 pull | 1000 drill=pull
+1,000 pull | 1000 drill=pull
+1 000 pull | 1000 drill=pull
+2x(200 pull, 4x50 fast on 1:00, 100 easy), 1:00 rest | 2(200 drill=pull + 4x50 zone=fast rest=@1:00 + 100 zone=easy + Rest 1:00) skip
+2x(200 pull; 100 easy) | 2(200 drill=pull + 100 zone=easy)
+2x(200 pull, 20 s rest, 100 easy) | 2(200 drill=pull rest=0:20 + 100 zone=easy)
+2 rounds: (200 + 100) | 2(200 + 100)
+3 rounds of (100 easy + 50 fast) / lap | 3(100 zone=easy + 50 zone=fast + Rest lap) skip
+rest 1:00 | Rest 1:00
+1:00 rest | Rest 1:00
+1 min rest | Rest 1:00
+rest 1 min | Rest 1:00
+rest 60 s | Rest 1:00
+lap rest | Rest lap
+recovery 1:00 | Rest 1:00
+recovery 2 min | Rest 2:00
+200 recovery | 200 zone=recovery
+200 recovery / 20 s | 200 zone=recovery rest=0:20
+200 recovery 0:20 | 200 rest=0:20
+10 min recovery | 10 min zone=recovery
+2 min recovery | 2 min zone=recovery ! swim_not_rest
+4x50 fast 20 s recovery | 4x50 zone=fast rest=0:20
+easy 200 | 200 zone=easy
+Easy: 200 | 200 zone=easy
+fast 8x25 on :45 | 8x25 zone=fast rest=@0:45
+CSS 10x100 / 15 s | 10x100 zone=css rest=0:15
+CSS+5 10x100 / 15 s | 10x100 zone=endurance rest=0:15
+paddles 4x100 | 4x100 eq=paddles
+easy 10 min | 10 min zone=easy
+back 100 | 100 stroke=back
+swim 400 | 400
+Swim: 400 | 400
+warm up 300 | 300 type=Warm-up
+Warmup - 300 easy | 300 type=Warm-up zone=easy
+WU easy 300 | 300 type=Warm-up zone=easy
+main 10x100 | 10x100 type=Main
+Main: CSS 10x100 on 1:50 | 10x100 type=Main zone=css rest=@1:50
+cool down 200 choice | 200 type=Cool-down stroke=any
+cooldown: easy 200 | 200 type=Cool-down zone=easy
+CD 200 easy (relax) | 200 type=Cool-down zone=easy note=relax
+CD - 200 | 200 type=Cool-down
+200 easy | 200 zone=easy
+200 @ easy | 200 zone=easy
+200 (easy) | 200 note=easy
+200 easy (no fins) | 200 zone=easy note=no fins
+200 easy (fins) | 200 eq=fins zone=easy
+200 (kick with fins) | 200 drill=kick eq=fins
+4x50 (rest 20 s) | 4x50 rest=0:20
+4x50 (on 1:00) | 4x50 rest=@1:00
+4x50 (r15) | 4x50 rest=0:15
+4x50 (15s) easy | 4x50 zone=easy note=15s ! time_in_note
+4x50 / 20 s (20 s rest) | 4x50 rest=0:20
+4x50 on 1:00 then 2:00 | 4x50 rest=@1:00 after=2:00
+4x50 on 1:00, then 1 min rest | 4x50 rest=@1:00 after=1:00
+4x50 on 1:00 then on 2:00 | 4x50 rest=@1:00 after=@2:00
+4x50 every 1:00 | 4x50 rest=@1:00
+4x50 r:30 | 4x50 rest=0:30
+4x50 RI: 30s | 4x50 rest=0:30
+4x50 RI=20 | 4x50 rest=0:20
+4x50 r 90 | 4x50 rest=1:30
+50s | 50 s ! time_or_length
+4x50s | 4x50 s ! time_or_length
+4x50 s easy | 4x50 s zone=easy ! time_or_length
+4x50 sec easy | 4x50 s zone=easy
+4x50 seconds easy | 4x50 s zone=easy
+4x50 m easy | 4x50 zone=easy
+4x30s easy | 4x30 s zone=easy
+5x1 min hard / 30 s | 5x1 min zone=css rest=0:30
+5x1:00 hard / 0:30 | 5x1 min zone=css rest=0:30
+5 x 2' easy r 20s | 5x2 min zone=easy rest=0:20
+100 as fast over 25 as you can | 100 note=as fast over 25 as you can
+100 as season 1:00 pace | 100 note=as season 1:00 pace
+33⅓ easy | 33.33 zone=easy
+66⅔ easy | 66.67 zone=easy
+2x133⅓ | 2x133.33
+½ min hard | 30 s zone=css
+4x50 / ½ min | 4x50 rest=0:30
+4x50 / 1½' | 4x50 rest=1:30
+4x50 / 1 ½ min | 4x50 rest=1:30
+400 (100 free/100 back/100 breast/100 free) | 400 note=100 free/100 back/100 breast/100 free
+8x50 (25 fast / 25 easy) / 20 s | 8x50 rest=0:20 note=25 fast / 25 easy
+1) 400 easy | 400 zone=easy
+2) 10x100 CSS | 10x100 zone=css
+2)10x100 CSS | 10x100 zone=css
+3. 200 easy | 200 zone=easy
+• 8x25 kick | 8x25 drill=kick
+– 8x25 kick | 8x25 drill=kick
+* 8x25 kick | 8x25 drill=kick
+500 m | 500
+500 meters easy | 500 zone=easy
+500 metres easy | 500 zone=easy
+12.5 kick | 12.5 drill=kick
+12,5 kick | 12.5 drill=kick
+4x12.5 sprint / 30 s | 4x12.5 zone=sprint rest=0:30
+# English: refused
+400 easy swim, 200 kick, 200 pull | ! not_read
+6x50 as 25 drill + 25 swim / 15 s | ! plus_line
+4x75 as 25 kick, 25 drill, 25 swim on 1:30 | ! not_read
+3x(4x100 CSS + 50) | ! plus_line
+10x100 CSS - 20 s | ! plus_time
+10x100 CSS+50 pull | ! plus_line
+10x100 CSS + 5 easy | ! not_read
+10x100 CSS + 1:00 rest | ! plus_time
+10x100 CSS + 90 | ! offset_range
+10x100 CSS + 20 s easy | ! plus_time
+200 easy + 10 | ! plus_line
+200 easy + 20 s | ! plus_time
+1.000 pull | ! two_numbers
+1500 TT | ! not_read
+1 500 easy | ! two_numbers
+4 100 easy | ! two_numbers
+4x100, 50 easy | ! not_read
+4x100,50 easy | ! two_numbers
+100,50 | ! two_numbers
+50, 100, 150 | ! not_read
+50,100,150 | ! distance_value
+3x(50, 100, 150) / 30 s | ! not_read
+3x(50,100,150) / 30 s | ! distance_value
+2x(200 pull, 30 easy) | ! not_read
+rest 60 | ! rest_or_swim
+rest | ! no_length
+recovery 100 | ! rest_or_swim
+recovery 200 m | ! rest_or_swim
+4x50 fast, 100 recovery | ! not_read
+4x50 fast recovery 50 | ! rest_or_swim
+CSS + 10x100 | ! no_length
+easy 1:00 | ! rest_or_swim
+200 easy (rest 20) | ! rest_or_swim
+4x50 / 20 s (on 1:00) | ! not_read
+4x50 / 20 s, then 5 min easy | ! not_read
+4x50 r 0 | ! rest_or_swim
+4x50 r 100 | ! rest_or_swim
+4x50's easy | ! not_read
+200y easy | ! pool_in_metres
+10 x 200y CSS | ! pool_in_metres
+200½ | ! not_read
+200² easy | ! not_read
+200⅛ | ! not_read
+50% easy | ! not_read
+200 easy @ 80% | ! not_read
+200 easy, HR 140 | ! not_read
+4x100 @ 1:45 pace | ! not_read
+4x100 1:45 on 2:00 | ! not_read
+4x100 @ 1:45/100 | ! pace_typed
+4x100 hold 1:45 | ! not_read
+4x100 neg split | ! not_read
+6x100 odds easy evens fast on 2:00 | ! not_read
+100 free/100 back | ! not_read
+8x50 25 fast / 25 easy | ! not_read
+4x100 easy, medium, fast, all out | ! not_read
+a) 200 easy | ! no_length
+1.5km easy | ! not_read
+1 mile | ! not_read
+500 yards easy | ! pool_in_metres
+0,500 easy | ! two_numbers
+# French: read
+Échauffement : 400 facile au choix | 400 type=Warm-up stroke=any zone=easy
+échauffement 300 nage libre facile | 300 type=Warm-up zone=easy
+Retour au calme : 200 dos facile | 200 type=Cool-down stroke=back zone=easy
+Série principale : 10x100 CSS départ 1:50 | 10x100 type=Main zone=css rest=@1:50
+10x100 CSS départ 1:50 | 10x100 zone=css rest=@1:50
+10x100 CSS, départ à 1:50 | 10x100 zone=css rest=@1:50
+10x100 CSS départ : 1:50 | 10x100 zone=css rest=@1:50
+10x100 CSS dép. 1'50 | 10x100 zone=css rest=@1:50
+10x100 CSS dép.: 1'50 | 10x100 zone=css rest=@1:50
+10x100 CSS dép 1'50" | 10x100 zone=css rest=@1:50
+10x100 CSS départ aux 1'50'' | 10x100 zone=css rest=@1:50
+10x100 départ toutes les 2:00 | 10x100 rest=@2:00
+10x100 toutes les 2 min | 10x100 rest=@2:00
+10x100 CSS repos 15 s | 10x100 zone=css rest=0:15
+10x100 CSS repos : 15 s | 10x100 zone=css rest=0:15
+10x100 CSS, 15 s de repos | 10x100 zone=css rest=0:15
+10x100 CSS 15 s. de repos | 10x100 zone=css rest=0:15
+10x100 CSS 15 sec. repos | 10x100 zone=css rest=0:15
+10x100 CSS récup. 20 s | 10x100 zone=css rest=0:20
+10x100 CSS récup 20'' | 10x100 zone=css rest=0:20
+10x100 CSS récup : 20" | 10x100 zone=css rest=0:20
+10x100 CSS, 20 s de récup | 10x100 zone=css rest=0:20
+10x100 CSS, 20 s de récupération | 10x100 zone=css rest=0:20
+10x100 CSS r 20'' | 10x100 zone=css rest=0:20
+10x100 CSS R=20'' | 10x100 zone=css rest=0:20
+10x100 CSS r: 20 s | 10x100 zone=css rest=0:20
+10x100 CSS r=15 | 10x100 zone=css rest=0:15
+200 récupération | 200 zone=recovery
+200 facile + récup 1:00 | 200 zone=easy; Rest 1:00
+repos 1:00 | Rest 1:00
+repos 1 min | Rest 1:00
+1 min de repos | Rest 1:00
+1 min 30 de repos | Rest 1:30
+repos 1 min 30 | Rest 1:30
+1'30 repos | Rest 1:30
+récup 1' | Rest 1:00
+récup 1 min | Rest 1:00
+6x50 dos sans repos | 6x50 stroke=back rest=none
+4x100 4 nages r 20 s | 4x100 stroke=im rest=0:20
+4 nages 100 | 100 stroke=im
+4 nages 4x100 | 4x100 stroke=im
+400 4 nages | 400 stroke=im
+4x100 4 nages, 30 s de repos | 4x100 stroke=im rest=0:30
+QNI 200 | 200 stroke=im
+200 QNI | 200 stroke=im
+200 papillon palmes | 200 stroke=fly eq=fins
+8x50 papillon avec palmes / 20 s | 8x50 stroke=fly eq=fins rest=0:20
+8x50 battements avec planche départ 1:15 | 8x50 drill=kick eq=kickboard rest=@1:15
+jambes 200 | 200 drill=kick
+200 jambes planche | 200 drill=kick eq=kickboard
+200 bras, pull-buoy et plaquettes | 200 drill=pull eq=pull_buoy note=+ paddles
+200 bras avec pull buoy + plaquettes | 200 drill=pull eq=pull_buoy note=+ paddles
+200 éducatif | 200 drill=drill
+8x25 éducatifs tuba | 8x25 drill=drill eq=snorkel
+8x50 progressif départ 1:10 | 8x50 rest=@1:10 note=progressif
+8x50 progressif de 1 à 4 départ 1:10 | 8x50 rest=@1:10 note=progressif de 1 à 4
+8x50 progressif 1-4, repos 15 s | 8x50 rest=0:15 note=progressif 1-4
+8x50 progressif / 15 s | 8x50 rest=0:15 note=progressif
+200 modéré | 200 zone=endurance
+200 modérée | 200 zone=endurance
+4x200 endurance / 20 s | 4x200 zone=endurance rest=0:20
+4x25 à fond repos 45 s | 4x25 zone=sprint rest=0:45
+4x25 sprint, 1 min de repos | 4x25 zone=sprint rest=1:00
+4x25 très fort r 30 | 4x25 zone=fast rest=0:30
+4x25 très rapide | 4x25 zone=fast
+facile 200 | 200 zone=easy
+Facile : 200 | 200 zone=easy
+fort 8x50 départ 1:00 | 8x50 zone=css rest=@1:00
+crawl 400 | 400
+dos 4x50 | 4x50 stroke=back
+nage 400 | 400
+200 nage facile | 200 zone=easy
+200 nage libre | 200
+1 000 crawl | 1000
+1 000 m crawl | 1000
+2 000 m facile | 2000 zone=easy
+33,33 facile | 33.33 zone=easy
+3x33,33 | 3x33.33
+33⅓ facile | 33.33 zone=easy
+2x(4x50 CSS + 100 facile) | 2(4x50 zone=css + 100 zone=easy)
+3x(4x50 CSS départ 1:00 + 100 facile) / 1:00 | 3(4x50 zone=css rest=@1:00 + 100 zone=easy + Rest 1:00) skip
+3 tours de (200 crawl, 100 dos), 1 min de repos | 3(200 + 100 stroke=back + Rest 1:00) skip
+3 tours : (200 crawl + 100 dos) | 3(200 + 100 stroke=back)
+3x(200 crawl, 100 dos, 50 brasse) | 3(200 + 100 stroke=back + 50 stroke=breast)
+3x(200 crawl ; 100 dos) | 3(200 + 100 stroke=back)
+3x (100 crawl , 50 dos) repos 30 s | 3(100 + 50 stroke=back + Rest 0:30) skip
+3x(4x25 sprint r 20, 100 récupération) | 3(4x25 zone=sprint rest=0:20 + 100 zone=recovery)
+400 facile (respirer aux 3) | 400 zone=easy note=respirer aux 3
+400 facile (respiration 3/5/7) | 400 zone=easy note=respiration 3/5/7
+4x100 (départ 2:00) | 4x100 rest=@2:00
+4x100 (repos 20 s) | 4x100 rest=0:20
+4x100 (r=20'') | 4x100 rest=0:20
+4x100 (20'') | 4x100 note=20'' ! time_in_note
+4x100 (jambes) | 4x100 drill=kick
+4x100 (palmes) | 4x100 eq=fins
+4x100 (palmes et plaquettes) | 4x100 eq=fins note=+ paddles
+4x100 (25 jambes / 75 nage) | 4x100 note=25 jambes / 75 nage
+jusqu'au lap facile | lap zone=easy
+jusqu'au bouton lap | lap
+200 mètres facile | 200 zone=easy
+10 min facile | 10 min zone=easy
+10' facile | 10 min zone=easy
+5x3' CSS r 30'' | 5x3 min zone=css rest=0:30
+5x3 min CSS, 30 s de repos | 5x3 min zone=css rest=0:30
+1½ min fort | 90 s zone=css
+½ min repos | Rest 0:30
+4x50 repos ½ min | 4x50 rest=0:30
+1) 400 facile | 400 zone=easy
+2. 8x50 dos r 15 | 8x50 stroke=back rest=0:15
+4x100 CSS−3 | 4x100 zone=fast
+4x100 CSS +5 | 4x100 zone=endurance
+4x100 / 15 s puis 1:00 | 4x100 rest=0:15 after=1:00
+4x100 / 15 s, puis 1 min de repos | 4x100 rest=0:15 after=1:00
+4x100 / 15 s puis départ 3:00 | 4x100 rest=0:15 after=@3:00
+4x50 dép1:00 | 4x50 rest=@1:00
+4x100 à CSS départ 2:00 | 4x100 zone=css rest=@2:00
+200 crawl + 100 dos + 50 brasse | 200; 100 stroke=back; 50 stroke=breast
+# French: refused
+10x100 CSS repos 15 | ! rest_or_swim
+10x100 CSS récup 100 | ! rest_or_swim
+4x50 vite récup 50 | ! rest_or_swim
+200 récup | ! not_read
+200 facile + récupération 100 | ! rest_or_swim
+10x100 récup 50 dos | ! rest_or_swim
+récup 100 | ! rest_or_swim
+récupération 200 m | ! rest_or_swim
+20 s récup | ! rest_or_swim
+2 min récupération | ! rest_or_swim
+sans repos | ! no_length
+4x100 facile, modéré, fort | ! not_read
+1 500 m facile | ! two_numbers
+1.500 m facile | ! two_numbers
+3x(4x25 sprint r 20 + 100 récup) | ! not_read
+4x100 (récup 50) | ! rest_or_swim
+4x100 dont 25 jambes | ! not_read
+200 verges facile | ! pool_in_metres
+200 vg | ! not_read
+4x100 CSS − 2 | ! no_zone_faster
+200 facile puis 100 fort | ! not_read
+400 souple | ! not_read
+400 relâché | ! not_read
+4x100 allure 1:45 | ! not_read
+4x100 à 1:45/100 | ! pace_typed
+4x100 à 1:45 | ! not_read
+4x100 en 1:45 | ! not_read
+4x100 au CSS | ! not_read
+100 crawl/100 dos | ! not_read
+200 crawl + dos | ! not_read
+# Edge cases, both: read
+4x100 + 4x50 kick + rest 1:00 + 200 easy | 4x100; 4x50 drill=kick; Rest 1:00; 200 zone=easy
+3x(4x50 easy / 10 s + 100) + 200 easy | 3(4x50 zone=easy rest=0:10 + 100); 200 zone=easy
+4x25 / 20 s + 1:00 rest + 200 easy | 4x25 rest=0:20; Rest 1:00; 200 zone=easy
+2x(100 descend, 50 easy) | 2(100 note=descend + 50 zone=easy)
+2x(100 paddles, 100 fins) | 2(100 eq=paddles + 100 eq=fins)
+200 easy, 15 s. rest | 200 zone=easy rest=0:15
+200 easy; 15 sec. rest | 200 zone=easy rest=0:15
+200 swim main | 200 type=Main
+Main: 200 swim | 200 type=Main
+200 warm up swim | 200 type=Warm-up
+200 (pull) kick | 200 drill=kick note=pull
+200 kick (kick) | 200 drill=kick
+200 free (free) | 200 note=free
+4x50 (no rest) | 4x50 rest=none
+4x50 (then 1:00) | 4x50 after=1:00
+400 (then 1:00) | 400 after=1:00
+400 / 1:00 | 400 rest=1:00
+400, then 1:00 | 400 after=1:00
+4x50 / lap, then 1:00 | 4x50 rest=lap after=1:00
+4x50 [fins, on 1:00] | 4x50 eq=fins rest=@1:00
+4x50 (fins, on 1:00, easy) | 4x50 note=fins, on 1:00, easy
+4x50 (paddles + buoy) | 4x50 eq=paddles note=+ pull buoy
+4x50 CSS [descend] | 4x50 zone=css note=descend
+200 easy - 20 s rest | 200 zone=easy rest=0:20
+200 easy – kick – fins | 200 drill=kick eq=fins zone=easy
+8x25 on the :45 | 8x25 rest=@0:45
+8x25 on 45 s | 8x25 rest=@0:45
+8x25 on 0:45, kick, fins | 8x25 drill=kick eq=fins rest=@0:45
+8x25 @ 45s | 8x25 rest=@0:45
+8x25 @:45 | 8x25 rest=@0:45
+2:00 easy | 2 min zone=easy
+5:30 | 330 s
+90 s easy | 90 s zone=easy
+90 seconds | 90 s
+100 s | 100 s ! time_or_length
+75s kick | 75 s drill=kick ! time_or_length
+150s | 150 s ! time_or_length
+25' easy | 25 min zone=easy
+2x50' easy | 2x50 min zone=easy ! time_or_length
+4x50 rest 0:10 | 4x50 rest=0:10
+4x50 RI10 | 4x50 rest=0:10
+4x50 ri 10 s | 4x50 rest=0:10
+4x50 r10s | 4x50 rest=0:10
+4x50 r1:30 | 4x50 rest=1:30
+4x50 r 5 | 4x50 rest=0:05
+10000 easy | 10000 zone=easy
+10,000 easy | 10000 zone=easy
+10 000 easy | 10000 zone=easy
+1650 free | 1650
+20 x 25 fly, 10 s rest, fins (hold form) | 20x25 stroke=fly eq=fins rest=0:10 note=hold form
+4x(100 easy) | 4(100 zone=easy)
+3x(100 easy) (1:00 rest) | 3(100 zone=easy + Rest 1:00) skip
+3x(100 easy), rest 1:00 | 3(100 zone=easy + Rest 1:00) skip
+3x(100 easy) / lap | 3(100 zone=easy + Rest lap) skip
+3x(100 easy) lap rest | 3(100 zone=easy + Rest lap) skip
+WU 3x(100 easy + 50 kick) | 3(100 type=Warm-up zone=easy + 50 type=Warm-up drill=kick)
+until lap easy | lap zone=easy
+lap | lap
+100 CSS-3 (kick) | 100 drill=kick zone=fast
+100 css | 100 zone=css
+100 CSS + 5 / 0:20 | 100 zone=endurance rest=0:20
+100 CSS +5 / 0:20, fins | 100 eq=fins zone=endurance rest=0:20
+100 CSS + 5, fins | 100 eq=fins zone=endurance
+100 CSS + 75 | 100 zone=css; 75
+100 CSS + 100 / 20 s | 100 zone=css; 100 rest=0:20
+100 CSS - 5:00 rest | 100 zone=css rest=5:00
+100 CSS -3 | 100 zone=fast
+400 facile + 4x50 éducatif / 15 s + 200 bras | 400 zone=easy; 4x50 drill=drill rest=0:15; 200 drill=pull
+100 (récup 20 s) | 100 rest=0:20
+100 facile, repos jusqu'au lap | 100 zone=easy rest=lap
+# Edge cases, both: refused
+10x100 CSS + 20 s | ! plus_time
+10x100 CSS + 20s rest | ! plus_time
+10x100 easy + 15 s rest | ! plus_time
+3x(4x50 easy) + 1:00 rest | ! plus_time
+100 as 50 kick / 50 swim + 100 easy | ! plus_line
+2x(100 as 50 drill, 50 swim) | ! not_read
+2x(4x50 CSS, 10 s, 100 easy) | ! not_read
+100 easy 100 hard | ! not_read
+100 easy hard | ! not_read
+200 back fly | ! not_read
+200 kick pull | ! not_read
+400 / 20 s, then 1:00 | ! two_rests
+100 (on 1:50 | ! not_read
+100 on 1:50) | ! not_read
+8x25 on 45 | ! not_read
+8x25 @45 | ! not_read
+4x50 rest 10 | ! rest_or_swim
+4x50 r 3 | ! rest_or_swim
+4x50 rest | ! not_read
+4x50 / 0:00 | ! not_read
+4x50 on 0:00 | ! not_read
+0x50 | ! reps_value
+100x50 | ! reps_value
+4x0 | ! distance_value
+4x12000 | ! distance_value
+12 000 easy | ! distance_value
+1650 yds free | ! pool_in_metres
+50 free from a dive | ! not_read
+50 free max | ! not_read
+50 dive sprint | ! not_read
+200 easy zzz | ! not_read
+200 easy, zzz / 20 s | ! not_read
+4x[100 easy + 50] | ! no_length
+2x(3x(50)) | ! round_in_round
+3 rounds | ! round_form
+3x(100 easy | ! bracket_open
+3x(100 easy) blah | ! not_read
+3x(100 easy) (blah) | ! not_read
+3x(100 easy) on 2:00 | ! not_read
+3x(100 easy) rest 60 | ! not_read
+10 min until lap | ! not_read
+100 CSS+7 | ! no_zone_slower
+CSS+5: 10x100 | ! no_length
+400 facile, 4x50 éducatif | ! not_read
+8x50 éducatif/nage par 25 | ! not_read
+100 facile r1 | ! rest_or_swim
+100 facile R 200 | ! rest_or_swim

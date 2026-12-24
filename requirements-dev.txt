@@ -1,0 +1,14 @@
+# Tests only, never needed to run the app (D-W78). python -m pip install -r requirements-dev.txt, then
+# python -m pytest tests -q. Every test that needs one of these is skipped cleanly without it.
+-r requirements.txt
+pytest==9.1.1
+httpx==0.28.1
+# Runs the tests in parallel: python -m pytest tests -n auto (full, ~10 min serial), or the quick tier without the
+# browser tests while working: python -m pytest tests -m "not slow" -n auto.
+pytest-xdist==3.8.0
+# JSON Schema tests (test_model_roundtrip.py, test_golden_workspace.py, test_api_core.py): jsonschema checks
+# workspace.json against docs/schema/workspace.schema.json. The app enforces the same rules without it (alex/schema_check.py).
+jsonschema==4.26.0
+# End-to-end tests of the front end (test_web_e2e.py): Playwright drives Chromium; its browser is installed with
+# "python -m playwright install chromium --only-shell" (PLAYWRIGHT_BROWSERS_PATH may point outside the project).
+playwright==1.64.1

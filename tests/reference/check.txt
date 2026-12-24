@@ -1,0 +1,456 @@
+
+Base 1
+  Mon 2026-10-12  Recovery · 4.5 km
+      Run 4.5 km HR ≤155
+  Wed 2026-10-14  Recovery · 5.5 km
+      Run 5.5 km HR ≤155
+  Sat 2026-10-17  GA · 7 km
+      Warm-up 1.0 km HR ≤162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Base 2
+  Mon 2026-10-19  Recovery · 5 km
+      Run 5.0 km HR ≤155
+  Wed 2026-10-21  GA · 6.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Thu 2026-10-22  Recovery · 4.5 km
+      Run 4.5 km HR ≤155
+  Sat 2026-10-24  GA · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 7.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Base 3
+  Mon 2026-10-26  Recovery · 5.5 km
+      Run 5.5 km HR ≤155
+  Wed 2026-10-28  GA + 5 strides · 7.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.5 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2026-10-29  GA · 6 km
+      Warm-up 1.0 km HR ≤162 → Run 4.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sat 2026-10-31  GA · 10.5 km
+      Warm-up 1.0 km HR ≤162 → Run 8.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Base 4
+  Mon 2026-11-02  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2026-11-04  GA + 8×10s hills + 5 strides · 8.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.7 km HR ≤162 → 8 × [Hill sprint 0:10, Recovery until lap] → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2026-11-05  GA · 6.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sat 2026-11-07  Endurance · 11.5 km
+      Warm-up 1.0 km HR ≤162 → Run 9.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+10K 1
+  Mon 2026-11-09  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2026-11-11  VO2 5×800 m · 10.5 km
+      Warm-up 2.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 5 × [Interval 800 m @ 5:02-5:14/km, Jog 3:05] (none after the last) → Cool-down 2.1 km HR ≤155
+  Thu 2026-11-12  GA · 7 km
+      Warm-up 1.0 km HR ≤162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sat 2026-11-14  Endurance · 13 km
+      Warm-up 1.0 km HR ≤162 → Run 11.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+10K 2
+  Mon 2026-11-16  GA + 5 strides · 7.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.5 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Wed 2026-11-18  Tempo 3×7 min · 10.5 km
+      Warm-up 3.0 km HR ≤162 → 3 × [Interval 7:00 @ 5:31-5:45/km, Jog 1:25] (none after the last) → Cool-down 3.4 km HR ≤155
+  Thu 2026-11-19  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Sat 2026-11-21  Endurance · 12 km
+      Warm-up 1.0 km HR ≤162 → Run 10.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+10K race week
+  Mon 2026-11-23  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Wed 2026-11-25  Race pace + speed 1000 m @ 5K pace · 8.5 km
+      Warm-up 4.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Interval 1.0 km @ 5:10-5:18/km → Cool-down 2.2 km HR ≤155
+  Thu 2026-11-26  Recovery + 4 strides · 4 km
+      Run 3.2 km HR ≤155 → 4 × [Stride 100 m, Jog 100 m]
+  Sat 2026-11-28  Race 10K · 15 km
+      Warm-up 2.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Race 10.0 km → Cool-down 2.2 km HR ≤155
+
+Winter 1
+  Wed 2026-12-02  Recovery · 5 km
+      Run 5.0 km HR ≤155
+  Thu 2026-12-03  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Sat 2026-12-05  GA · 9.5 km
+      Warm-up 1.0 km HR ≤162 → Run 7.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Winter 2
+  Mon 2026-12-07  GA · 7 km
+      Warm-up 1.0 km HR ≤162 → Run 5.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Wed 2026-12-09  GA + 2×4 strides · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 5.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Jog 3:00 → 4 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2026-12-10  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Sat 2026-12-12  Endurance · 12.5 km
+      Warm-up 1.0 km HR ≤162 → Run 10.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Winter 3
+  Mon 2026-12-14  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2026-12-16  Hills 7×1 min · 9.5 km
+      Warm-up 3.5 km HR ≤162 → 7 × [Hill effort 1:00, Recovery until lap] (none after the last) → Cool-down 3.7 km HR ≤155
+  Thu 2026-12-17  GA · 7.5 km
+      Warm-up 1.0 km HR ≤162 → Run 5.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sat 2026-12-19  Endurance · 14.5 km
+      Warm-up 1.0 km HR ≤162 → Run 12.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Winter 4
+  Mon 2026-12-21  Recovery · 5.5 km
+      Run 5.5 km HR ≤155
+  Wed 2026-12-23  GA · 8 km
+      Warm-up 1.0 km HR ≤162 → Run 6.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sat 2026-12-26  GA · 11 km
+      Warm-up 1.0 km HR ≤162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Winter 5
+  Mon 2026-12-28  GA · 7.5 km
+      Warm-up 1.0 km HR ≤162 → Run 5.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Wed 2026-12-30  Tempo 2×11 min · 10 km
+      Warm-up 3.0 km HR ≤162 → 2 × [Interval 11:00 @ 5:31-5:45/km, Jog 2:10] (none after the last) → Cool-down 2.8 km HR ≤155
+  Thu 2026-12-31  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Sat 2027-01-02  Endurance · 15.5 km
+      Warm-up 1.0 km HR ≤162 → Run 13.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Winter 6
+  Mon 2027-01-04  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Wed 2027-01-06  Hills 9×1 min · 10.5 km
+      Warm-up 3.5 km HR ≤162 → 9 × [Hill effort 1:00, Recovery until lap] (none after the last) → Cool-down 4.0 km HR ≤155
+  Thu 2027-01-07  GA + 5 strides · 8 km
+      Warm-up 1.0 km HR ≤162 → Run 5.0 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sat 2027-01-09  3K time trial · 11 km
+      Warm-up 3.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 3K effort 3.0 km → Cool-down 3.7 km HR ≤155
+
+Winter 7
+  Mon 2027-01-11  GA · 8 km
+      Warm-up 1.0 km HR ≤162 → Run 6.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Wed 2027-01-13  VO2 6×2 min uphill · 11.5 km
+      Warm-up 3.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 6 × [Hill effort 2:00, Recovery until lap] (none after the last) → Cool-down 3.6 km HR ≤155
+  Thu 2027-01-14  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Sat 2027-01-16  Endurance · 16 km
+      Warm-up 1.0 km HR ≤162 → Run 14.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Winter 8
+  Mon 2027-01-18  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2027-01-20  GA + 5 strides · 8.5 km
+      Warm-up 1.0 km HR ≤162 → Run 5.5 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sat 2027-01-23  Endurance · 12 km
+      Warm-up 1.0 km HR ≤162 → Run 10.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 1
+  Mon 2027-01-25  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Wed 2027-01-27  Tempo 2×10+5 min · 11 km
+      Warm-up 3.0 km HR ≤162 → 2 × [Interval 10:00 @ 5:31-5:45/km, Jog 2:30] → Interval 5:00 @ 5:31-5:45/km → Cool-down 2.9 km HR ≤155
+  Fri 2027-01-29  GA + 8 strides · 8.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.9 km HR ≤162 → 8 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sun 2027-01-31  Endurance · 14.5 km
+      Warm-up 1.0 km HR ≤162 → Run 12.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 2
+  Mon 2027-02-01  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Wed 2027-02-03  GA + 2×5 strides · 10.5 km
+      Warm-up 1.0 km HR ≤162 → Run 6.1 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Jog 3:00 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Fri 2027-02-05  Tempo 16+8 min · 11.5 km
+      Warm-up 3.5 km HR ≤162 → Interval 16:00 @ 5:31-5:45/km → Jog 3:30 → Interval 8:00 @ 5:31-5:45/km → Cool-down 3.3 km HR ≤155
+  Sun 2027-02-07  Endurance · 15 km
+      Warm-up 1.0 km HR ≤162 → Run 13.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 3
+  Mon 2027-02-08  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Wed 2027-02-10  VO2 6×800 m · 12 km
+      Warm-up 2.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 6 × [Interval 800 m @ 5:02-5:14/km, Jog 3:05] (none after the last) → Cool-down 2.5 km HR ≤155
+  Fri 2027-02-12  GA · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 7.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-02-14  Endurance · 17 km
+      Warm-up 1.0 km HR ≤162 → Run 15.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 4
+  Mon 2027-02-15  GA + 5 strides · 8.5 km
+      Warm-up 1.0 km HR ≤162 → Run 5.5 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Wed 2027-02-17  Tempo 2×15 min · 12.5 km
+      Warm-up 3.5 km HR ≤162 → 2 × [Interval 15:00 @ 5:31-5:45/km, Jog 3:00] (none after the last) → Cool-down 3.3 km HR ≤155
+  Fri 2027-02-19  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Sun 2027-02-21  Progression · 16.5 km, last 4 km @ LT
+      Progression 12.5 km: 4 × 3.1 km, 7:02 → 5:59 → Interval 4.0 km @ 5:31-5:45/km
+
+Half 5 (easy)
+  Wed 2027-02-24  GA · 9.5 km
+      Warm-up 1.0 km HR ≤162 → Run 7.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Fri 2027-02-26  GA · 8 km
+      Warm-up 1.0 km HR ≤162 → Run 6.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-02-28  GA · 13 km
+      Warm-up 1.0 km HR ≤162 → Run 11.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Half 6
+  Mon 2027-03-01  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2027-03-03  GA + 5 strides · 10.5 km
+      Warm-up 1.0 km HR ≤162 → Run 7.5 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Fri 2027-03-05  Recovery + 4 strides · 4.5 km
+      Run 3.7 km HR ≤155 → 4 × [Stride 100 m, Jog 100 m]
+  Sat 2027-03-06  Race 5K · 11 km
+      Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Race 5.0 km → Cool-down 2.7 km HR ≤155
+  Sun 2027-03-07  Endurance · 14.5 km
+      Warm-up 1.0 km HR ≤162 → Run 12.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 7
+  Mon 2027-03-08  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Wed 2027-03-10  Tempo 32 min · 13 km
+      Warm-up 3.5 km HR ≤162 → Interval 32:00 @ 5:31-5:45/km → Cool-down 3.8 km HR ≤155
+  Fri 2027-03-12  GA · 10 km
+      Warm-up 1.0 km HR ≤162 → Run 8.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-03-14  Endurance · 19.5 km
+      Warm-up 1.0 km HR ≤162 → Run 17.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 8
+  Mon 2027-03-15  GA + 8×10s hills + 5 strides · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 5.2 km HR ≤162 → 8 × [Hill sprint 0:10, Recovery until lap] → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Wed 2027-03-17  VO2 2×(1000-600-400 m) · 13.5 km
+      Warm-up 3.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 2 × [Interval 1.0 km @ 5:02-5:14/km, Jog 2:45, Interval 600 m @ 5:02-5:14/km, Jog 1:45, Interval 400 m @ 5:02-5:14/km, Jog 1:45] (none after the last) → Cool-down 3.8 km HR ≤155
+  Fri 2027-03-19  Recovery · 7.5 km
+      Run 7.5 km HR ≤155
+  Sun 2027-03-21  Progression · 18.5 km, last 6 km @ LT
+      Progression 12.5 km: 4 × 3.1 km, 7:02 → 5:59 → Interval 6.0 km @ 5:31-5:45/km
+
+Half 9
+  Mon 2027-03-22  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Wed 2027-03-24  GA · 11 km
+      Warm-up 1.0 km HR ≤162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Fri 2027-03-26  Recovery + 4 strides · 5.5 km
+      Run 4.7 km HR ≤155 → 4 × [Stride 100 m, Jog 100 m]
+  Sat 2027-03-27  Race 10K · 15.5 km
+      Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Race 10.0 km → Cool-down 2.2 km HR ≤155
+  Sun 2027-03-28  Endurance · 15 km
+      Warm-up 1.0 km HR ≤162 → Run 13.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half 10
+  Mon 2027-03-29  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2027-03-31  VO2 5×1000 m · 12.5 km
+      Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 5 × [Interval 1.0 km @ 5:02-5:14/km, Jog 3:50] (none after the last) → Cool-down 2.3 km HR ≤155
+  Fri 2027-04-02  GA + 2×4×120 m strides · 8.5 km
+      Warm-up 1.0 km HR ≤162 → Run 4.4 km HR ≤162 → 4 × [Stride 120 m, Jog 100 m] → Jog 3:00 → 4 × [Stride 120 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sun 2027-04-04  Endurance · 15.5 km
+      Warm-up 1.0 km HR ≤162 → Run 13.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Half race week
+  Mon 2027-04-05  Recovery · 5.5 km
+      Run 5.5 km HR ≤155
+  Wed 2027-04-07  Race pace + speed 2.5 km @ HMP · 9.5 km
+      Warm-up 4.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Interval 2.5 km @ 5:41-5:53/km → Cool-down 2.2 km HR ≤155
+  Fri 2027-04-09  Recovery · 5.5 km
+      Run 5.5 km HR ≤155
+  Sat 2027-04-10  Recovery + 4 strides · 4 km
+      Run 3.2 km HR ≤155 → 4 × [Stride 100 m, Jog 100 m]
+  Sun 2027-04-11  Race half marathon · 25 km
+      Warm-up 1.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Race 21.1 km → Cool-down 1.6 km HR ≤155
+
+Half recovery
+  Mon 2027-04-12  Recovery · 4 km
+      Run 4.0 km HR ≤155
+  Wed 2027-04-14  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Fri 2027-04-16  Recovery · 7.5 km
+      Run 7.5 km HR ≤155
+  Sun 2027-04-18  GA · 11 km
+      Warm-up 1.0 km HR ≤162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+
+Half to marathon
+  Mon 2027-04-19  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Wed 2027-04-21  GA + 5 strides · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 6.0 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Fri 2027-04-23  GA · 10 km
+      Warm-up 1.0 km HR ≤162 → Run 8.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-04-25  Endurance · 13.5 km
+      Warm-up 1.0 km HR ≤162 → Run 11.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 1
+  Mon 2027-04-26  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Tue 2027-04-27  Tempo 18 min · 11.5 km
+      Warm-up 4.0 km HR ≤162 → Interval 18:00 @ 5:31-5:45/km → Cool-down 4.3 km HR ≤155
+  Thu 2027-04-29  GA · 11 km
+      Warm-up 1.0 km HR ≤162 → Run 9.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-05-02  Medium-long · 17.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.8 km HR ≤167 → Run 7.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 2
+  Mon 2027-05-03  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Tue 2027-05-04  GA + 8×10s hills + 5 strides · 10.5 km
+      Warm-up 1.0 km HR ≤162 → Run 6.7 km HR ≤162 → 8 × [Hill sprint 0:10, Recovery until lap] → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2027-05-06  GA · 12 km
+      Warm-up 1.0 km HR ≤162 → Run 10.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-05-09  MP run 10 km @ MP · 18 km
+      Warm-up 4.0 km HR ≤162 → Interval 10.0 km @ 5:57-6:11/km → Cool-down 4.0 km HR ≤155
+
+Marathon 3
+  Mon 2027-05-10  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Tue 2027-05-11  VO2 6×800 m · 12.5 km
+      Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 6 × [Interval 800 m @ 5:02-5:14/km, Jog 3:05] (none after the last) → Cool-down 2.5 km HR ≤155
+  Thu 2027-05-13  Medium-long · 15.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 5.8 km HR ≤167 → Run 6.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sun 2027-05-16  Long run · 21.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 8.8 km HR ≤167 → Run 9.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 4
+  Mon 2027-05-17  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Tue 2027-05-18  GA + 8 strides · 9.5 km
+      Warm-up 1.0 km HR ≤162 → Run 5.9 km HR ≤162 → 8 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2027-05-20  GA · 11.5 km
+      Warm-up 1.0 km HR ≤162 → Run 9.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-05-23  Medium-long · 16.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 5
+  Mon 2027-05-24  Recovery · 7.5 km
+      Run 7.5 km HR ≤155
+  Tue 2027-05-25  Tempo 2×15 min · 13.5 km
+      Warm-up 4.0 km HR ≤162 → 2 × [Interval 15:00 @ 5:31-5:45/km, Jog 3:00] (none after the last) → Cool-down 3.8 km HR ≤155
+  Thu 2027-05-27  Medium-long · 16.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sun 2027-05-30  Long run · 24 km ½
+      Warm-up 2.0 km HR ≤162 → Run 10.0 km HR ≤167 → Run 11.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 6
+  Mon 2027-05-31  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Tue 2027-06-01  GA + 2×5 strides · 11 km
+      Warm-up 1.0 km HR ≤162 → Run 6.6 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Jog 3:00 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2027-06-03  Medium-long · 17.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.8 km HR ≤167 → Run 7.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sat 2027-06-05  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Sun 2027-06-06  MP run 14 km @ MP · 21 km
+      Warm-up 3.5 km HR ≤162 → Interval 14.0 km @ 5:57-6:11/km → Cool-down 3.5 km HR ≤155
+
+Marathon 7
+  Mon 2027-06-07  Recovery · 8 km
+      Run 8.0 km HR ≤155
+  Tue 2027-06-08  VO2 5×1000 m · 13.5 km
+      Warm-up 3.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 5 × [Interval 1.0 km @ 5:02-5:14/km, Jog 3:50] (none after the last) → Cool-down 2.8 km HR ≤155
+  Thu 2027-06-10  Medium-long · 17 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.5 km HR ≤167 → Run 7.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sat 2027-06-12  GA + 5 strides · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 6.0 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sun 2027-06-13  Long run · 26.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 11.2 km HR ≤167 → Run 12.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 8
+  Mon 2027-06-14  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Tue 2027-06-15  GA · 10 km
+      Warm-up 1.0 km HR ≤162 → Run 8.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Thu 2027-06-17  GA · 12.5 km
+      Warm-up 1.0 km HR ≤162 → Run 10.5 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Sun 2027-06-20  Medium-long · 18.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 7.2 km HR ≤167 → Run 8.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 9
+  Mon 2027-06-21  Recovery · 7.5 km
+      Run 7.5 km HR ≤155
+  Tue 2027-06-22  Tempo 34 min · 14.5 km
+      Warm-up 4.0 km HR ≤162 → Interval 34:00 @ 5:31-5:45/km → Cool-down 4.5 km HR ≤155
+  Thu 2027-06-24  Medium-long · 17 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.5 km HR ≤167 → Run 7.5 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sat 2027-06-26  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Sun 2027-06-27  Long run · 28.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 12.2 km HR ≤167 → Run 13.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 10
+  Mon 2027-06-28  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Tue 2027-06-29  VO2 7×500 m · 11.5 km
+      Warm-up 3.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 7 × [Interval 500 m @ 5:02-5:14/km, Jog 1:55] (none after the last) → Cool-down 2.7 km HR ≤155
+  Thu 2027-07-01  Recovery + 5 strides · 8 km
+      Run 7.0 km HR ≤155 → 5 × [Stride 100 m, Jog 100 m]
+  Sat 2027-07-03  Race 10K · 15 km
+      Warm-up 2.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Race 10.0 km → Cool-down 2.2 km HR ≤155
+  Sun 2027-07-04  Long run · 23.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 9.8 km HR ≤167 → Run 10.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 11
+  Mon 2027-07-05  Recovery · 8 km
+      Run 8.0 km HR ≤155
+  Tue 2027-07-06  GA · 12 km
+      Warm-up 1.0 km HR ≤162 → Run 10.0 km HR ≤162 → Cool-down 1.0 km HR ≤155
+  Thu 2027-07-08  Medium-long · 18.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 7.2 km HR ≤167 → Run 8.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sat 2027-07-10  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Sun 2027-07-11  MP run 18 km @ MP · 24.5 km
+      Warm-up 3.5 km HR ≤162 → Interval 18.0 km @ 5:57-6:11/km → Cool-down 3.0 km HR ≤155
+
+Marathon 12
+  Mon 2027-07-12  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Tue 2027-07-13  Tempo 3×12 min · 15 km
+      Warm-up 4.0 km HR ≤162 → 3 × [Interval 12:00 @ 5:31-5:45/km, Jog 2:25] (none after the last) → Cool-down 4.0 km HR ≤155
+  Thu 2027-07-15  Medium-long · 16.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sat 2027-07-17  GA + 5 strides · 9.5 km
+      Warm-up 1.0 km HR ≤162 → Run 6.5 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sun 2027-07-18  Long run · 30.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 13.2 km HR ≤167 → Run 14.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 13
+  Mon 2027-07-19  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Tue 2027-07-20  VO2 5×700 m · 12 km
+      Warm-up 3.0 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 5 × [Interval 700 m @ 5:02-5:14/km, Jog 2:40] (none after the last) → Cool-down 3.4 km HR ≤155
+  Thu 2027-07-22  Recovery + 5 strides · 8.5 km
+      Run 7.5 km HR ≤155 → 5 × [Stride 100 m, Jog 100 m]
+  Sat 2027-07-24  Race 15K · 21 km
+      Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → Race 15.0 km → Cool-down 2.7 km HR ≤155
+  Sun 2027-07-25  Long run · 21.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 8.8 km HR ≤167 → Run 9.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 14
+  Mon 2027-07-26  Recovery · 7 km
+      Run 7.0 km HR ≤155
+  Tue 2027-07-27  GA + 8×10s hills + 5 strides · 11.5 km
+      Warm-up 1.0 km HR ≤162 → Run 7.7 km HR ≤162 → 8 × [Hill sprint 0:10, Recovery until lap] → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Thu 2027-07-29  Medium-long · 15.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 5.8 km HR ≤167 → Run 6.8 km HR ≤167 → Cool-down 1.0 km HR ≤155
+  Sat 2027-07-31  Recovery · 5.5 km
+      Run 5.5 km HR ≤155
+  Sun 2027-08-01  Long run · 22 km ½
+      Warm-up 2.0 km HR ≤162 → Run 9.0 km HR ≤167 → Run 10.0 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon 15
+  Mon 2027-08-02  Recovery · 6 km
+      Run 6.0 km HR ≤155
+  Tue 2027-08-03  VO2 4×1000 m · 11 km
+      Warm-up 2.5 km HR ≤162 → 4 × [Stride 100 m, Jog 100 m] → 4 × [Interval 1.0 km @ 5:02-5:14/km, Jog 3:50] (none after the last) → Cool-down 2.2 km HR ≤155
+  Thu 2027-08-05  GA + 5 strides · 9 km
+      Warm-up 1.0 km HR ≤162 → Run 6.0 km HR ≤162 → 5 × [Stride 100 m, Jog 100 m] → Cool-down 1.0 km HR ≤155
+  Sun 2027-08-08  Medium-long · 16.5 km ½
+      Warm-up 2.0 km HR ≤162 → Run 6.2 km HR ≤167 → Run 7.2 km HR ≤167 → Cool-down 1.0 km HR ≤155
+
+Marathon race week
+  Mon 2027-08-09  Recovery · 6.5 km
+      Run 6.5 km HR ≤155
+  Tue 2027-08-10  MP run 2.5 km @ MP · 8.5 km
+      Warm-up 3.0 km HR ≤162 → Interval 2.5 km @ 5:57-6:11/km → Cool-down 3.0 km HR ≤155
+  Fri 2027-08-13  Recovery + 5 strides · 5.5 km
+      Run 4.5 km HR ≤155 → 5 × [Stride 100 m, Jog 100 m]
+  Sat 2027-08-14  Recovery · 4 km
+      Run 4.0 km HR ≤155
+  Sun 2027-08-15  Goal marathon · 42.2 km
+      Race 42.2 km
+
+OK: 183 runs, 105 distinct Garmin workouts, 2000 km.

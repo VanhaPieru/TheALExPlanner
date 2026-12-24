@@ -1,0 +1,240 @@
+{
+  "schema": 3,
+  "settings": {
+    "workspace_name": "Sample season",
+    "garmin_prefix": "ALEX · ",
+    "garmin_tag": "ALEX",
+    "fill_round_km": 0.5,
+    "fill_min_km": 1.5,
+    "progression_stage_km": 3,
+    "hr_cap_floor_bpm": 100,
+    "default_pace_tolerance": {"s": 5},
+    "default_pace": "6:40",
+    "week_starts": "Mon",
+    "units": "metric",
+    "language": "en",
+    "ics_auto_export": false
+  },
+  "profile": {
+    "name": "Sample Runner",
+    "hr": {"max": 185, "rest": 52, "lthr": null},
+    "run": {
+      "paces": {"easy": "6:00", "lt": "4:50", "vo2": "4:20", "5k": "4:25", "mp": "5:20", "hmp": "5:00"},
+      "race_results": [
+        {"distance_km": 10, "time": "47:30", "date": "2026-08-30"},
+        {"distance_km": 42.2, "time": "3:35:10", "date": null}
+      ],
+      "zone_mode": "pace"
+    }
+  },
+  "zones": [
+    {"key": "rec_cap", "name": "Rec cap", "sport": "run",
+     "hr": {"basis": "hrr", "low_pct": null, "high_pct": 70}, "mode": "hr", "assumed_pace": "6:20"},
+    {"key": "ga_cap", "name": "GA cap", "sport": "run",
+     "hr": {"basis": "hrr", "low_pct": null, "high_pct": 75}, "mode": "hr", "assumed_pace": "6:05"},
+    {"key": "end_hr", "name": "End HR", "sport": "run",
+     "hr": {"basis": "lthr", "low_pct": 95, "high_pct": 100}, "assumed_pace": {"from_profile": "mp", "offset_s": -10}},
+    {"key": "lt", "name": "LT", "sport": "run",
+     "hr": {"basis": "max", "low_pct": 86, "high_pct": 91},
+     "pace": {"centre": {"from_profile": "lt"}, "faster": {"s": 10}, "slower": {"s": 10}}},
+    {"key": "easy", "name": "Easy pace", "sport": "run",
+     "pace": {"centre": {"from_profile": "easy"}, "faster": {"s": 0}, "slower": {"pct": 5}}},
+    {"key": "vo2", "name": "VO2 pace", "sport": "run",
+     "pace": {"centre": {"from_profile": "vo2"}}},
+    {"key": "tempo_hm", "name": "Tempo (HM-ish)", "sport": "run",
+     "pace": {"centre": {"pct_of": "lt", "pct": 103}, "faster": {"pct": 1.5}, "slower": {"pct": 1.5}}},
+    {"key": "race_start", "name": "Race start", "sport": "run",
+     "pace": {"centre": {"from_profile": "mp", "offset_s": 5}, "faster": {"s": 0}, "slower": {"s": 5}}},
+    {"key": "fixed", "name": "Fixed 5:00", "sport": "run",
+     "pace": {"centre": {"pace": "5:00"}, "faster": {"s": 3}, "slower": {"s": 3}}, "mode": "pace"},
+    {"key": "jog", "name": "Jog", "sport": "run", "assumed_pace": "6:30"},
+    {"key": "stride", "name": "Stride", "sport": "run"}
+  ],
+  "types": [
+    {"key": "ga", "name": "GA", "sport": "run", "color": "#C6EFCE", "quality": false, "default_zone": "ga_cap", "speed_type": "ga_speed"},
+    {"key": "ga_speed", "name": "GA + speed", "sport": "run", "color": "#D9E1F2", "quality": false, "default_zone": "ga_cap"},
+    {"key": "vo2max", "name": "VO2max", "sport": "run", "color": "#FF9999", "quality": true, "default_zone": "ga_cap", "main_kinds": ["VO2max"]},
+    {"key": "long", "name": "Long", "sport": "run", "color": "#9BC2E6", "quality": false, "default_zone": "ga_cap"},
+    {"key": "race", "name": "Race", "sport": "run", "color": "#FFD966", "quality": true, "default_zone": null, "main_kinds": ["Race", "Race pace"]}
+  ],
+  "sets": [
+    {"id": "set_vo2_reps", "name": "VO2 reps", "sport": "run", "kind": "VO2max", "pattern": true,
+     "sets": 1, "skip_last_recovery": true, "between_sets": null, "name_override": null,
+     "segments": [{"reps": null, "length": null, "unit": "m", "target": "vo2", "note": "{length} at 3K-5K pace",
+                   "recovery": {"by": "% of rep", "pct": 70, "target": "jog", "note": "Easy jog"}}]},
+    {"id": "set_ladder", "name": "Ladder", "sport": "run", "kind": "VO2max", "pattern": false,
+     "sets": 2, "skip_last_recovery": false, "between_sets": "4:00", "name_override": null,
+     "segments": [
+       {"reps": 1, "length": 1200, "unit": "m", "target": "vo2", "note": null,
+        "recovery": {"by": "Time", "time": "3:00", "target": "jog"}},
+       {"reps": 2, "length": 800, "unit": "m", "target": "vo2", "note": null,
+        "recovery": {"by": "Distance", "km": 0.4, "target": "jog"}},
+       {"reps": 1, "length": 3, "unit": "min", "target": "fixed", "note": "Float",
+        "recovery": {"by": "Lap button", "lap_km": 0.2}}
+     ]},
+    {"id": "set_str_4x100", "name": "4 strides", "sport": "run", "kind": "Strides", "pattern": false,
+     "sets": 1, "skip_last_recovery": true, "between_sets": null, "name_override": "4 strides",
+     "segments": [{"reps": 4, "length": 100, "unit": "m", "target": "stride", "note": null,
+                   "recovery": {"by": "Distance", "km": 0.1, "target": "jog", "note": "Walk back"}}]},
+    {"id": "set_strides", "name": "Strides (pattern)", "sport": "run", "kind": "Strides", "pattern": true,
+     "sets": 1, "skip_last_recovery": true, "between_sets": null, "name_override": null,
+     "segments": [{"reps": null, "length": null, "unit": "m", "target": "stride", "note": null,
+                   "recovery": {"by": "Distance", "km": 0.1, "target": "jog", "note": "Jog back"}}]},
+    {"id": "set_hills_6x12", "name": "Hill sprints 6×12 s", "sport": "run", "kind": "Hill sprints", "pattern": false,
+     "sets": 1, "skip_last_recovery": false, "between_sets": null, "name_override": null,
+     "segments": [{"reps": 6, "length": 12, "unit": "s", "target": null, "note": null, "recovery": null}]},
+    {"id": "set_hill_sprints", "name": "Hill sprints (pattern)", "sport": "run", "kind": "Hill sprints", "pattern": true,
+     "sets": 1, "skip_last_recovery": false, "between_sets": null, "name_override": null,
+     "segments": [{"reps": null, "length": null, "unit": "s", "target": null, "note": "Steep hill, all out",
+                   "recovery": {"by": "Lap button", "lap_km": 0.1, "target": "jog", "note": "Walk down, lap when ready"}}]},
+    {"id": "set_race", "name": "Race", "sport": "run", "kind": "Race", "pattern": true,
+     "sets": 1, "skip_last_recovery": false, "between_sets": null, "name_override": null,
+     "segments": [{"reps": null, "length": null, "unit": "km", "target": "race_start", "note": null, "recovery": null}]}
+  ],
+  "workouts": [
+    {"id": "wo_ga", "name": "General aerobic", "sport": "run", "type": "ga",
+     "name_pattern": "GA{extras} · {km} km", "description": "Steady {km} km under the GA cap.",
+     "fill_min_km": null, "halfway": false,
+     "blocks": [
+       {"id": "b1", "kind": "step", "type": "Run", "ends": "Fill", "share": 1, "target": "ga_cap"}
+     ]},
+    {"id": "wo_vo2", "name": "VO2", "sport": "run", "type": "vo2max",
+     "name_pattern": "VO2 {main}{extras} · {km} km", "description": "Intervals at VO2 pace.",
+     "fill_min_km": 1.0, "halfway": false,
+     "blocks": [
+       {"id": "b1", "kind": "step", "type": "Warm-up", "ends": "Fill", "share": 1, "target": "ga_cap", "note": "Easy warm-up"},
+       {"id": "b2", "kind": "set", "set": "set_str_4x100"},
+       {"id": "b3", "kind": "set", "set": "set_vo2_reps", "params": {"reps": 5, "length": 1000}, "main": true},
+       {"id": "b4", "kind": "step", "type": "Cool-down", "ends": "Fill", "share": 1, "target": "rec_cap", "note": "Easy cool-down"}
+     ]},
+    {"id": "wo_long_prog", "name": "Long progression", "sport": "run", "type": "long",
+     "name_pattern": "Long prog · {km} km", "description": "",
+     "fill_min_km": null, "halfway": true,
+     "blocks": [
+       {"id": "b1", "kind": "step", "type": "Warm-up", "ends": "Distance", "km": 2, "target": "ga_cap"},
+       {"id": "b2", "kind": "step", "type": "Progression", "ends": "Fill", "share": 1, "target": "easy", "progress_to": "lt"},
+       {"id": "b4", "kind": "repeat", "reps": 3, "skip_last": true, "blocks": [
+         {"id": "b5", "kind": "step", "type": "Run", "ends": "Time", "time": "1:00", "target": "lt"},
+         {"id": "b6", "kind": "step", "type": "Recovery", "ends": "Lap button", "lap_km": 0.2, "target": "jog"}
+       ]},
+       {"id": "b7", "kind": "step", "type": "Run", "ends": "Distance", "km": 1},
+       {"id": "b8", "kind": "step", "type": "Cool-down", "ends": "Fill", "share": 0.5, "target": "rec_cap"}
+     ]},
+    {"id": "wo_race", "name": "Race", "sport": "run", "type": "race",
+     "name_pattern": "{main}", "description": "Race day.",
+     "fill_min_km": 0, "halfway": false,
+     "blocks": [
+       {"id": "b1", "kind": "step", "type": "Warm-up", "ends": "Fill", "target": "jog"},
+       {"id": "b2", "kind": "set", "set": "set_race", "params": {"length": 10}, "main": true},
+       {"id": "b3", "kind": "step", "type": "Cool-down", "ends": "Fill", "target": "none"}
+     ]}
+  ],
+  "plans": [
+    {"id": "plan_10k_4w", "name": "10K in 4 weeks (sample)", "sport": "run", "weeks": 4, "anchor": "race",
+     "days": [
+       {"id": "pd_w1tue", "week": 1, "weekday": "Tue", "workout": "wo_vo2", "km": 11,
+        "overrides": {"b3": {"params": {"reps": 6, "length": 800}}}},
+       {"id": "pd_w1thu", "week": 1, "weekday": "Thu", "workout": "wo_ga", "km": 8, "strength": "A",
+        "added": [{"after": "b1", "block": {"id": "d1", "kind": "set", "set": "set_strides", "params": {"reps": 6, "length": 100}}}]},
+       {"id": "pd_w1sun", "week": 1, "weekday": "Sun", "workout": "wo_long_prog", "km": 16, "halfway": false},
+       {"id": "pd_w2wed", "week": 2, "weekday": "Wed", "workout": "wo_vo2", "km": 9, "removed": ["b2"]},
+       {"id": "pd_w2sat", "week": 2, "weekday": "Sat", "workout": "wo_vo2", "km": 12,
+        "local_blocks": [
+          {"id": "b1", "kind": "step", "type": "Warm-up", "ends": "Fill", "share": 1, "target": "ga_cap", "note": "Easy warm-up"},
+          {"id": "b3", "kind": "set", "set": "set_vo2_reps", "params": {"reps": 5, "length": 1000}, "main": true},
+          {"id": "b2", "kind": "set", "set": "set_str_4x100"},
+          {"id": "b4", "kind": "step", "type": "Cool-down", "ends": "Fill", "share": 1, "target": "rec_cap", "note": "Easy cool-down"}
+        ]},
+       {"id": "pd_w3sat", "week": 3, "weekday": "Sat", "workout": "wo_race", "km": 9,
+        "overrides": {"b2": {"params": {"length": 5, "unit": "km"}}}, "race": "tune_up"},
+       {"id": "pd_w4sat", "week": 4, "weekday": "Sat", "workout": "wo_ga", "km": 5, "note": "Shakeout"},
+       {"id": "pd_w4sun", "week": 4, "weekday": "Sun", "workout": "wo_race", "km": 14,
+        "overrides": {"b2": {"params": {"length": 10, "unit": "km"}}}, "race": "final"}
+     ],
+     "week_labels": ["10K 4", "10K 3", "10K 2", "10K race"],
+     "week_phases": ["Base", "Base", "Sharpen", null],
+     "phase": "10K block", "notes": "Original sample plan."}
+  ],
+  "calendar": [
+    {"id": "c_3k9x2m", "date": "2026-11-01", "sport": "run", "workout": "wo_ga", "km": 10,
+     "overrides": {}, "removed": [], "added": [], "local_blocks": null,
+     "strength": null, "note": null, "halfway": null,
+     "week": "Recovery 3", "phase": "Recovery", "from_plan": null,
+     "garmin": {"workout_id": 1000000001, "calendar_item_id": 2000000001, "pushed_hash": "0a1b2c3d",
+                "pushed_at": "2026-10-25T08:12:00",
+                "pushed_snapshot": {"date": "2026-11-01", "name": "ALEX · GA · 10 km",
+                                    "steps": [{"kind": "step", "step_type": "interval", "end": "distance", "end_value": 10000,
+                                               "target": {"type": "hr", "low": 100, "high": 152}}]}},
+     "frozen": true,
+     "frozen_snapshot": {"frozen_at": "2026-11-02T06:00:00", "name": "ALEX · GA · 10 km", "km": 10, "hash": "0a1b2c3d",
+                         "summary": "Run 10.0 km HR ≤152",
+                         "steps": [{"kind": "step", "step_type": "interval", "end": "distance", "end_value": 10000,
+                                    "target": {"type": "hr", "low": 100, "high": 152}}]},
+     "custom_steps": null,
+     "actual": {"activity_id": 3000000001, "linked_at": "2026-11-02T06:00:00", "distance_km": 10.04, "duration_s": 3655, "avg_hr": 141}},
+    {"id": "c_7f3a9c01", "date": "2026-11-23", "sport": "run", "workout": "wo_vo2", "km": 11,
+     "overrides": {"b3": {"params": {"recovery_pct": 65}}}, "removed": ["b2"], "added": [], "local_blocks": null,
+     "strength": "A", "note": "Track", "halfway": null,
+     "week": "10K 4", "phase": "Base",
+     "from_plan": {"instance": "pi_01", "plan": "plan_10k_4w", "day": "pd_w1tue", "week": 1, "weekday": "Tue"},
+     "garmin": {"workout_id": 1000000002, "calendar_item_id": 2000000002, "pushed_hash": "deadbeef",
+                "pushed_at": "2026-11-20T19:00:00",
+                "pushed_snapshot": {"date": "2026-11-23", "name": "ALEX · VO2 5×1000 m (65% rec) (no strides) · 11 km",
+                                    "steps": [
+                                      {"kind": "step", "step_type": "warmup", "end": "distance", "end_value": 3000,
+                                       "target": {"type": "hr", "low": 100, "high": 152}, "note": "Easy warm-up"},
+                                      {"kind": "repeat", "count": 5, "skip_last": true, "steps": [
+                                        {"kind": "step", "step_type": "interval", "end": "distance", "end_value": 1000,
+                                         "target": {"type": "pace", "low": 255, "high": 265}},
+                                        {"kind": "step", "step_type": "recovery", "end": "time", "end_value": 170,
+                                         "target": {"type": "none"}}]},
+                                      {"kind": "step", "step_type": "cooldown", "end": "lap", "target": {"type": "none"}}
+                                    ]}},
+     "frozen": false, "custom_steps": null, "actual": null},
+    {"id": "c_q1w2e3", "date": "2026-11-25", "sport": "run", "workout": "wo_ga", "km": 8,
+     "overrides": {}, "removed": [],
+     "added": [{"after": "b1", "block": {"id": "d1", "kind": "set", "set": "set_hills_6x12"}},
+               {"after": "b1", "block": {"id": "d2", "kind": "set", "set": "set_str_4x100"}}],
+     "local_blocks": null,
+     "strength": null, "note": null,
+     "halfway": true, "week": "10K 4", "phase": "Base",
+     "from_plan": {"instance": "pi_01", "plan": "plan_10k_4w", "day": "pd_w1thu", "week": 1, "weekday": "Thu"},
+     "garmin": null, "frozen": false,
+     "custom_steps": [{"kind": "step", "step_type": "interval", "end": "time", "end_value": 2700,
+                       "target": {"type": "none"}, "note": "Changed on the watch"}],
+     "actual": null},
+    {"id": "c_l0c4lb01", "date": "2026-12-05", "sport": "run", "workout": "wo_vo2", "km": 12,
+     "overrides": {}, "removed": [], "added": [],
+     "local_blocks": [
+       {"id": "b1", "kind": "step", "type": "Warm-up", "ends": "Fill", "share": 1, "target": "ga_cap", "note": "Easy warm-up"},
+       {"id": "b3", "kind": "set", "set": "set_vo2_reps", "params": {"reps": 5, "length": 1000}, "main": true},
+       {"id": "b2", "kind": "set", "set": "set_str_4x100"},
+       {"id": "d1", "kind": "step", "type": "Run", "ends": "Distance", "km": 1, "target": "easy"},
+       {"id": "b4", "kind": "step", "type": "Cool-down", "ends": "Fill", "share": 1, "target": "rec_cap", "note": "Easy cool-down"}
+     ],
+     "strength": null, "note": "Strides after the reps", "halfway": null,
+     "week": "10K 3", "phase": "Base",
+     "from_plan": {"instance": "pi_01", "plan": "plan_10k_4w", "day": "pd_w2sat", "week": 2, "weekday": "Sat"},
+     "garmin": null, "frozen": false, "custom_steps": null, "actual": null},
+    {"id": "c_z9y8x7", "date": "2026-12-20", "sport": "run", "workout": "wo_race", "km": 14,
+     "overrides": {"b2": {"set": "set_race", "params": {"length": 10, "unit": "km"}}}, "removed": [], "added": [],
+     "local_blocks": null,
+     "strength": null, "note": null, "halfway": null, "week": "10K race", "phase": null,
+     "from_plan": {"instance": "pi_01", "plan": "plan_10k_4w", "day": "pd_w4sun", "week": 4, "weekday": "Sun"},
+     "garmin": null, "frozen": false, "custom_steps": null, "actual": null}
+  ],
+  "calendar_weeks": [
+    {"week_start": "2026-11-23", "label": "10K 4", "phase": "Base"},
+    {"week_start": "2026-12-28", "label": "Holiday week", "phase": null}
+  ],
+  "plan_instances": [
+    {"id": "pi_01", "plan": "plan_10k_4w", "anchor_date": "2026-12-20", "anchor": "race", "day_shift": -1,
+     "applied": "2026-10-21",
+     "overrides": [{"day": "pd_w4sat", "action": "keep_original_day"},
+                   {"day": "pd_w2wed", "action": "move_to", "date": "2026-12-01"}]}
+  ],
+  "garmin_sync": {"last_push": "2026-11-20T19:00:00", "last_pull": null},
+  "strength_phases": [
+    {"key": "A", "phase": "Foundation", "when": "Weeks 1-4", "how_often": "2× / week", "exercises": "Squat, lunge, plank", "notes": null}
+  ]
+}
